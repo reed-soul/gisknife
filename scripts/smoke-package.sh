@@ -1,25 +1,53 @@
 #!/usr/bin/env bash
 set -euo pipefail
+
+to_native_path() {
+  if command -v cygpath >/dev/null 2>&1; then
+    cygpath -w "$1"
+  else
+    printf '%s\n' "$1"
+  fi
+}
+
 packages=$(cd "${1:?Provide the directory made by pack-candidate.sh}" && pwd)
-(cd "$packages" && shasum -a 256 -c SHA256SUMS)
+if command -v sha256sum >/dev/null 2>&1; then
+  (cd "$packages" && sha256sum --strict --check SHA256SUMS)
+else
+  (cd "$packages" && shasum -a 256 -c SHA256SUMS)
+fi
+
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 cd "$work"
-npm install --ignore-scripts --no-fund --no-audit "$packages"/*.tgz
+
+tgzs=()
+for f in "$packages"/*.tgz; do
+  tgzs+=("$(to_native_path "$f")")
+done
+npm install --ignore-scripts --no-fund --no-audit "${tgzs[@]}"
+
 cli="$work/node_modules/.bin/gisknife"
 node_bin=$(command -v node)
+node_entry=$(to_native_path "$work/node_modules/gisknife/dist/index.js")
 mkdir empty-path
-ln -s "$node_bin" empty-path/node
 printf '%s\n' 'id,x,y' '样点,500000,2500000' '空行,,0' > survey.csv
-PATH="$work/empty-path" "$cli" crs convert --csv survey.csv --from 4547 --to 84 -o survey-wgs84.csv > crs.json
-PATH="$work/empty-path" "$cli" convert survey-wgs84.csv -o points.geojson > points.json
-if PATH="$work/empty-path" "$cli" convert points.geojson -o missing.gpkg 2> missing-uv.json; then
-  echo 'Expected GeoPackage conversion to fail without uv.' >&2
-  exit 1
-fi
+(
+  unset Path 2>/dev/null || true
+  export PATH="$work/empty-path"
+  "$node_bin" "$node_entry" crs convert --csv survey.csv --from 4547 --to 84 -o survey-wgs84.csv > crs.json
+  "$node_bin" "$node_entry" convert survey-wgs84.csv -o points.geojson > points.json
+  if "$node_bin" "$node_entry" convert points.geojson -o missing.gpkg 2> missing-uv.json; then
+    echo 'Expected GeoPackage conversion to fail without uv.' >&2
+    exit 1
+  fi
+)
 test ! -e missing.gpkg
-export UV_FIND_LINKS="$packages" UV_TOOL_DIR="$work/uv-tools"
-uv tool run --from "$packages"/*.whl gisknife-engine --capabilities
+
+wheels=("$packages"/*.whl)
+native_whl=$(to_native_path "${wheels[0]}")
+export UV_FIND_LINKS="$(to_native_path "$packages")"
+export UV_TOOL_DIR="$(to_native_path "$work/uv-tools")"
+uv tool run --from "$native_whl" gisknife-engine --capabilities
 "$cli" doctor > doctor.json
 cat > parcel.geojson <<'JSON'
 {"type":"FeatureCollection","features":[{"type":"Feature","properties":{"name":"acceptance-parcel"},"geometry":{"type":"Polygon","coordinates":[[[114,22],[114.01,22],[114.01,22.01],[114,22.01],[114,22]]]}}]}

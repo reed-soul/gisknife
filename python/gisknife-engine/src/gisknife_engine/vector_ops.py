@@ -31,7 +31,7 @@ def read_vector_smart(input_path: str) -> gpd.GeoDataFrame:
     if ext in (".parquet", ".geoparquet"):
         return gpd.read_parquet(path)
 
-    target = f"/vsizip/{path}" if ext == ".zip" else str(path)
+    target = f"/vsizip/{path.as_posix()}" if ext == ".zip" else str(path)
 
     if ext in (".shp", ".zip"):
         for encoding in ("UTF-8", "GB18030", "GBK", "LATIN1"):

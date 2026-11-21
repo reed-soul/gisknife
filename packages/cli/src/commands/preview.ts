@@ -1,6 +1,7 @@
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
+import { pathToFileURL } from 'node:url'
 import {
   detectFormatFromPath,
   assertDistinctOutput,
@@ -51,7 +52,7 @@ export function registerPreviewCommand(program: Command): void {
         })
 
         if (opts.open) {
-          openUrlInBrowser(`file://${written}`)
+          openUrlInBrowser(pathToFileURL(written).href)
         }
 
         console.log(

@@ -29,7 +29,11 @@ export async function runGisMcpStdio(options: CreateGisMcpServerOptions = {}): P
 function isExecutedDirectly(): boolean {
   if (!process.argv[1]) return false
   try {
-    return fs.realpathSync(process.argv[1]) === fs.realpathSync(fileURLToPath(import.meta.url))
+    const normalize = (p: string) => (process.platform === 'win32' ? p.toLowerCase() : p)
+    return (
+      normalize(fs.realpathSync.native(process.argv[1])) ===
+      normalize(fs.realpathSync.native(fileURLToPath(import.meta.url)))
+    )
   } catch {
     return false
   }

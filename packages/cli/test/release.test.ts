@@ -18,9 +18,16 @@ function run(args: string[], env = process.env) {
 }
 
 it('refuses a conversion through an alias of the original', () => {
-  fs.symlinkSync('source.json', path.join(cwd, 'alias.geojson'))
+  const sourcePath = path.join(cwd, 'source.json')
+  const aliasPath = path.join(cwd, 'alias.geojson')
+  try {
+    fs.symlinkSync('source.json', aliasPath)
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code !== 'EPERM') throw err
+    fs.linkSync(sourcePath, aliasPath)
+  }
   expect(run(['crs', 'convert', '--file', 'source.json', '--from', '84', '--to', '3857', '-o', 'alias.geojson']).status).toBe(1)
-  expect(fs.readFileSync(path.join(cwd, 'source.json'), 'utf8')).toBe(input)
+  expect(fs.readFileSync(sourcePath, 'utf8')).toBe(input)
 })
 
 it('never resolves a qualified district to its parent or a namesake', () => {
@@ -50,7 +57,12 @@ it('leaves the Python RPC working directory unchanged', () => {
 })
 
 it('fails without creating an Overture artifact when uv is unavailable', () => {
-  const res = run(['fetch', 'osm', '--source', 'overture', '--place', 'Silicon Valley', '-o', 'out.parquet'], { ...process.env, PATH: cwd })
+  const envWithoutPath: NodeJS.ProcessEnv = { ...process.env }
+  for (const key of Object.keys(envWithoutPath)) {
+    if (/^path$/i.test(key)) delete envWithoutPath[key]
+  }
+  envWithoutPath.PATH = cwd
+  const res = run(['fetch', 'osm', '--source', 'overture', '--place', 'Silicon Valley', '-o', 'out.parquet'], envWithoutPath)
   expect(res.status).toBe(1)
   expect(JSON.parse(res.stderr).ok).toBe(false)
   expect(fs.existsSync(path.join(cwd, 'out.parquet'))).toBe(false)

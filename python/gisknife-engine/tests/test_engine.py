@@ -29,7 +29,7 @@ def test_us_survey_feet_are_not_metres(tmp_path):
     dispatch_rpc({'op': 'analyze', 'params': {**params, 'analysisOp': 'buffer', 'distanceMeters': 304.8, 'outputPath': str(target)}})
     assert gpd.read_file(target).total_bounds[0] == pytest.approx(999000, abs=0.01)
     sql_out = tmp_path / 'sql.gpkg'
-    result = dispatch_rpc({'op': 'sql', 'params': {'sql': f"select geom from st_read('{source}')", 'outputPath': str(sql_out)}})
+    result = dispatch_rpc({'op': 'sql', 'params': {'sql': f"select geom from st_read('{source.as_posix()}')", 'outputPath': str(sql_out)}})
     assert gpd.read_file(sql_out).crs.to_epsg() == 2263
     assert result['featureCount'] == 1
     with pytest.raises(ValueError, match='no CRS'):
@@ -134,7 +134,7 @@ def test_duckdb_spatial_sql_and_qa_make_valid(tmp_path: Path):
         {
             "op": "sql",
             "params": {
-                "sql": f"SELECT name, ST_Area_Spheroid(geom) AS area_m2, geom FROM ST_Read('{fixed_path}')",
+                "sql": f"SELECT name, ST_Area_Spheroid(geom) AS area_m2, geom FROM ST_Read('{fixed_path.as_posix()}')",
                 "outputPath": str(sql_out),
             },
         }
