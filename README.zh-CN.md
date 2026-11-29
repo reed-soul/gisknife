@@ -4,7 +4,7 @@
 
 **面向 AI 时代的泛 GIS 瑞士军刀** —— 单入口 Agent Skill + 双引擎 CLI（Node/TS + Python `uvx`）+ MCP Apps + A2UI 1.0 + WebMCP。
 
-它让 AI 助手在本机交付 GIS 文件，而不是把整份空间数据塞进对话。Skill 是操作说明；真正取数、转换和检查文件的是另装的 CLI。**当前版本：0.2.0**（npm 包 `gisknife` / `@gisknife/*` 配合 PyPI `gisknife-engine==0.1.0` 发布）。变更与发包清单见 [0.2.0 发布说明](docs/release/0.2.0.md) 与 [0.1.0 发布验收单](docs/release/0.1.0.md)。
+它让 AI 助手在本机交付 GIS 文件，而不是把整份空间数据塞进对话。Skill 自带 GeoLibre 制图和地形计算脚本；取数、转换和检查等其他操作使用另装的 CLI。**当前版本：0.2.0**（npm 包 `gisknife` / `@gisknife/*` 配合 PyPI `gisknife-engine==0.1.0` 发布）。变更与发包清单见 [0.2.0 发布说明](docs/release/0.2.0.md) 与 [0.1.0 发布验收单](docs/release/0.1.0.md)。
 
 首发以处理已有文件为主：坐标转换、格式转换、检查和空间分析。**联网取数为 Beta（试用）功能。** 能否取到数据、能取到哪些范围，由数据源决定。复用或对外分发前，请核对来源和使用条款。
 
@@ -31,12 +31,15 @@
 ### 1. 作为 Agent Skill 安装
 
 ```bash
-npx skills add . --agent codex  # 在当前源码目录安装说明，不会安装 CLI
+npx skills add reed-soul/gisknife --agent codex --skill gisknife --global --copy
+# 在干净的源码目录：npx skills add . --agent codex --skill gisknife --global --copy
 ```
+
+本机有 [`uv`](https://docs.astral.sh/uv/) 就可以让助手把 WGS84 GeoJSON 做成可编辑的 GeoLibre 地图，或从高程数据（DEM）计算坡度、坡向和山体阴影。安装时已带上[制图和地形脚本](references/geolibre.md)，生成文件无需再配 MCP、模型密钥，也不用安装 GeoLibre 或 GISKnife CLI。首次运行可能需要联网下载依赖，原始 GIS 文件不上传。
 
 ### 2. 本地源码构建与双引擎检查
 
-前置依赖：Node.js 22.12+（源码构建推荐 Node 24）、`pnpm`、以及重算任务需要的 [`uv`](https://docs.astral.sh/uv/)。安装 Skill 只安装指令，不会替用户安装 CLI 或 `uv`。
+前置依赖：Node.js 22.12+（源码构建推荐 Node 24）、`pnpm`，以及重算任务需要的 `uv`。安装 Skill 不会替用户安装 CLI 或 `uv`。
 
 安装工具、首次准备 Python 引擎或 DuckDB 扩展时可能需要联网。处理已有文件不依赖在线取数；打开预览页仍需联网加载 MapLibre 和底图瓦片。
 

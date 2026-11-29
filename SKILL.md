@@ -5,10 +5,10 @@ description: >-
   asks to convert coordinates or batch-rewrite CSV/GeoJSON files (WGS84, EPSG, UTM,
   CGCS2000 EPSG:4547/4526, GCJ-02, BD-09), convert GIS formats (GeoJSON, CSV,
   KML, GPX, WKT, TopoJSON, Shapefile, GeoPackage, GeoParquet, FlatGeobuf, DXF,
-  inspect GeoTIFF metadata), run spatial analysis or DuckDB Spatial SQL, inspect/QA topology, or
-  generate visual HTML map previews. Also use for Beta online fetching of administrative
-  boundaries (global, US, China province/city/district/street), OSM or Overture data
-  (by place name, bbox, or interactive map pick).
+  inspect GeoTIFF metadata), run spatial analysis or DuckDB Spatial SQL, inspect/QA topology,
+  preview maps, author editable GeoLibre projects, or calculate DEM slope, aspect, and hillshade.
+  Also use for Beta online fetching of administrative boundaries (global, US, China
+  province/city/district/street), OSM or Overture data (by place name, bbox, or interactive map pick).
 license: MIT
 metadata:
   author: reed-soul
@@ -18,7 +18,7 @@ metadata:
 
 # gisknife — AI-Native GIS Swiss Army Knife
 
-One root skill, a separately installed CLI (`gisknife` / `gk`), and an optional MCP server (`gisknife mcp`).
+The Skill bundles local GeoLibre map and terrain scripts. Run them with `uv` from the installed Skill directory; they need neither the GISKnife CLI nor MCP. Other workflows use the separately installed CLI (`gisknife` / `gk`) or its optional MCP server.
 Node/TS handles light operations. Heavy formats (SHP/GPKG/GeoParquet/FGB/DXF), GeoTIFF metadata inspection, Spatial SQL, and Overture extraction need `uv` for the Python engine. Initial setup can require network access.
 
 **Online data fetching is Beta.** Do not promise provider availability, coverage, or reuse rights. If a download fails, report it and offer to process a user-provided file. Do not pass off a stale output file or a different administrative level as the requested result.
@@ -40,13 +40,14 @@ Node/TS handles light operations. Heavy formats (SHP/GPKG/GeoParquet/FGB/DXF), G
 
 Load ONLY the reference file needed for the current task:
 
-| User Intent / Domain | CLI Entry | Load Reference |
+| User Intent / Domain | Entry Point | Load Reference |
 |---|---|---|
 | Coordinate string / CSV batch rewrite / EPSG search / `4547`↔`84` / GCJ-02 | `gisknife crs` | [references/crs.md](references/crs.md) |
 | Online boundaries (global, US, China city/street), OSM, or Overture (Beta) | `gisknife fetch` | [references/fetch.md](references/fetch.md) |
 | Drivable road networks, OSM signals & turn restrictions, SUMO plain XML | `gisknife roadnet` | [references/roadnet.md](references/roadnet.md) |
 | Format convert (SHP/GPKG/Parquet/KML/DXF) / inspect / topology QA & fix | `gisknife convert`, `inspect`, `qa` | [references/convert-qa.md](references/convert-qa.md) |
 | Buffer, clip, union, dissolve, Spatial SQL (DuckDB), raster metadata | `gisknife analyze`, `sql`, `inspect` | [references/analyze-sql.md](references/analyze-sql.md) |
+| Editable GeoLibre map from local GeoJSON; slope, aspect, or hillshade from DEM GeoTIFF | Bundled `scripts/geolibre_map.py` or `scripts/geolibre_terrain.py` via `uv`, no MCP | [references/geolibre.md](references/geolibre.md) |
 | Interactive map box pick, local file drop, MCP Apps, A2UI, WebMCP handoff | `gisknife pick`, `preview`, `mcp` | [references/hitl-ui.md](references/hitl-ui.md) |
 | End-to-end recipes & `gis.taoliapp.com` workbench handoff (`#wf=`) | Multi-step pipelines | [references/recipes.md](references/recipes.md) |
 
@@ -81,4 +82,4 @@ gisknife roadnet validate ./palo.roadnet.json
 
 ## Runtime Invocation Fallback
 
-Before public release use `node packages/cli/dist/index.js` from a built checkout or the verified candidate tarballs. Do not fetch an unverified package by name. The Skill installer does not install Node, CLI or `uv`. Without `uv`, light operations still work; heavy formats, SQL and Overture do not. Map previews embed the data but load MapLibre and tiles over the network. See `references/hitl-ui.md` for workbench handoff.
+For unreleased CLI changes, use `node packages/cli/dist/index.js` from a built checkout or the verified candidate tarballs. Do not fetch an unverified package by name. The Skill installer copies its scripts but does not install Node, the CLI, or `uv`. Without `uv`, light CLI operations still work; the bundled GeoLibre scripts and the CLI's Python operations do not. CLI HTML map previews embed the data but load MapLibre and tiles over the network. See `references/hitl-ui.md` for workbench handoff.
