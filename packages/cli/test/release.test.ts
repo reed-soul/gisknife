@@ -56,6 +56,17 @@ it('fails without creating an Overture artifact when uv is unavailable', () => {
   expect(fs.existsSync(path.join(cwd, 'out.parquet'))).toBe(false)
 })
 
+it('fails map and terrain without uv and does not write output', () => {
+  const map = run(['map', 'source.json', '-o', 'out.geolibre.json'], { ...process.env, PATH: cwd })
+  expect(map.status).toBe(1)
+  expect(JSON.parse(map.stderr).error).toMatch(/uv is not installed/)
+  expect(fs.existsSync(path.join(cwd, 'out.geolibre.json'))).toBe(false)
+  const terrain = run(['terrain', 'slope', 'source.json', '-o', 'slope.tif'], { ...process.env, PATH: cwd })
+  expect(terrain.status).toBe(1)
+  expect(JSON.parse(terrain.stderr).error).toMatch(/uv is not installed/)
+  expect(fs.existsSync(path.join(cwd, 'slope.tif'))).toBe(false)
+})
+
 it('renders external properties as text in preview popups', () => {
   expect(run(['preview', 'source.json', '-o', 'map.html']).status).toBe(0)
   expect(fs.readFileSync(path.join(cwd, 'map.html'), 'utf8')).toContain('.setDOMContent(')

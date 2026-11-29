@@ -1,26 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
-repo=$(cd "$(dirname "$0")/.." && pwd)
-uv_bin=$(command -v uv)
+cli=$(cd "$(dirname "${1:?Provide the gisknife executable}")" && pwd)/$(basename "$1")
+test -e "$cli"
+command -v uv >/dev/null
+command -v node >/dev/null
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-mkdir -p "$work/source/scripts" "$work/home" "$work/consumer" "$work/bin"
-cp "$repo/SKILL.md" "$work/source/"
-cp -R "$repo/references" "$work/source/"
-cp "$repo/scripts/"geolibre_*.py "$work/source/scripts/"
-ln -s "$uv_bin" "$work/bin/uv"
-(cd "$work/source" && env HOME="$work/home" CODEX_HOME="$work/codex" XDG_CONFIG_HOME="$work/config" \
-  DISABLE_TELEMETRY=1 npm_config_cache="$work/npm" npx --yes skills@1.9.1 add . \
-  --agent codex --skill gisknife --global --copy --yes)
-installed="$work/home/.agents/skills/gisknife"
-test -f "$installed/SKILL.md"
-test -f "$installed/references/geolibre.md"
-test ! -e "$work/codex/config.toml"
-mv "$work/source" "$work/not-on-install-path"
-cd "$work/consumer"
+cd "$work"
+mkdir -p results
 
-env -i HOME="$work/home" CODEX_HOME="$work/codex" PATH="$work/bin" UV_CACHE_DIR="$work/uv-cache" \
-  uv run --no-project --python 3.12 --with 'numpy==2.5.5' --with 'rasterio==1.5.2' python - "$installed" <<'PY'
+uv run --no-project --python 3.12 --with 'numpy==2.5.5' --with 'rasterio==1.5.2' python - "$cli" <<'PY'
 import json
 from pathlib import Path
 import subprocess
@@ -30,20 +19,18 @@ import numpy as np
 import rasterio
 from rasterio.transform import from_origin
 
-scripts = Path(sys.argv[1]) / "scripts"
+cli = sys.argv[1]
 
 
-def run(name, *args, error=None):
-    call = subprocess.run(
-        ["uv", "run", "--no-project", "--python", "3.12", "--script", str(scripts / f"geolibre_{name}.py"), *args],
-        capture_output=True, text=True, timeout=240,
-    )
+def run(*args, error=None):
+    call = subprocess.run([cli, *args], capture_output=True, text=True, timeout=600)
     if error is not None:
         assert call.returncode != 0 and error in call.stderr, call.stdout + call.stderr
         return
     assert call.returncode == 0, call.stderr
     result = json.loads(call.stdout)
     assert result["ok"] and Path(result["outputPath"]).is_file(), result
+    assert result["command"] in {"map", "terrain"} and result["engine"] == "geolibre"
     return result
 
 
@@ -113,5 +100,5 @@ run("terrain", "slope", "dem.tif", "-o", "results/slope.tif", error="already exi
 assert Path("results/slope.tif").read_bytes() == slope
 run("terrain", "slope", "dem.tif", "-o", "bad.tif", "--z-factor", "0", error="finite positive")
 assert not Path("bad.tif").exists()
-print("PASS: installed Skill wrote and verified two map layers, a thematic legend, and three terrain GeoTIFFs without MCP.")
+print("PASS: CLI wrote and verified two map layers, a thematic legend, and three terrain GeoTIFFs.")
 PY

@@ -44,7 +44,14 @@ gisknife crs convert --csv survey_4547.csv -o survey_wgs84.csv --from EPSG:4547 
 # 3. Convert CSV points to GeoJSON and inspect visually on a map
 gisknife convert survey_wgs84.csv -o survey_wgs84.geojson
 gisknife preview survey_wgs84.geojson -o survey_check.html
+gisknife map survey_wgs84.geojson -o survey.geolibre.json --title 'Survey' --classify elevation --legend 'Elevation (m)'
 ```
 
-## Recipe 5: Hand off a local-file centroid workflow
+## Recipe 5: DEM slope from a local GeoTIFF
+```bash
+gisknife inspect dem.tif
+gisknife terrain slope dem.tif -o slope.tif
+```
+
+## Recipe 6: Hand off a local-file centroid workflow
 Run `gisknife handoff centroid` (or `bbox`, or `buffer --distance 500`). Open the resulting `/tools/workflow#wf=...` URL on the compatible workbench, select a local GeoJSON file, run, and download. The CLI includes no file path or coordinates in the link. A result is not present until the browser actually runs the workflow. Print layout and 3D rendering are not handoff operators in 0.1.0.

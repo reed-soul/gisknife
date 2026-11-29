@@ -18,7 +18,8 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "scripts"
   ],
   "scripts": {
     "build": "tsc -b && node -e \"require('fs').chmodSync('dist/index.js', 0o755)\"",
