@@ -9,17 +9,19 @@ import { registerCrsCommand } from './commands/crs.js'
 import { registerDoctorCommand } from './commands/doctor.js'
 import { registerFetchCommand } from './commands/fetch.js'
 import { registerInspectCommands } from './commands/inspect.js'
+import { registerMapCommand } from './commands/map.js'
 import { registerMcpCommand } from './commands/mcp.js'
 import { registerPickCommand } from './commands/pick.js'
 import { registerPreviewCommand } from './commands/preview.js'
 import { registerRoadnetCommand } from './commands/roadnet.js'
+import { registerTerrainCommand } from './commands/terrain.js'
 
 export function buildProgram(): Command {
   const program = new Command()
   program
     .name('gisknife')
     .description(
-      'The AI-native GIS Swiss Army Knife — CRS, Format Convert, Spatial SQL, QA, Picker, MCP & Online Fetch (Beta)',
+      'Local GIS CLI — CRS, convert, QA, preview, GeoLibre map/terrain; online fetch and roadnet are Beta',
     )
     .version('0.2.0')
 
@@ -30,6 +32,8 @@ export function buildProgram(): Command {
   registerInspectCommands(program)
   registerAnalyzeCommands(program)
   registerPreviewCommand(program)
+  registerMapCommand(program)
+  registerTerrainCommand(program)
   registerPickCommand(program)
   registerRoadnetCommand(program)
   registerMcpCommand(program)

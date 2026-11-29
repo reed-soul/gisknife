@@ -1,7 +1,7 @@
 # Roadmap & `gis.taoliapp.com` Synergy
 
 ## Phase 1: MVP (Implemented in Initial Release)
-- Root `SKILL.md` + 6 progressive-disclosure `references/*.md` guides (`npx skills add` compatible).
+- Root `SKILL.md` + progressive-disclosure `references/*.md` guides (`npx skills add` compatible). The Skill is policy; the CLI is the runtime.
 - `@gisknife/core`: Full EPSG catalog + CGCS2000/GCJ-02/BD-09, `EPSG:4547` vs `4526` & surveying X/Y axis sniffer, string/CSV/GeoJSON transform, multi-source boundary & OSM router, Overpass relation ring stitcher, light formats, QA, Turf ops, standalone MapLibre preview.
 - `python/gisknife-engine`: `uv` / Python 3.12 heavy engine with DuckDB Spatial + `httpfs` (Overture S3), GeoPandas/Pyogrio (SHP GBK `.cpg` + `.zip`, GPKG, GeoParquet, FGB, DXF), `make_valid`, optional Rasterio.
 - `@gisknife/picker`, `@gisknife/mcp`, `@gisknife/mcp-apps`, `@gisknife/a2ui-catalog`, `@gisknife/webmcp-bridge`, and `gisknife` CLI (`doctor`, `crs`, `fetch`, `convert`, `inspect`, `qa`, `analyze`, `sql`, `preview`, `pick`, `mcp`).

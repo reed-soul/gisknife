@@ -9,8 +9,8 @@ Most existing geospatial AI repositories fail everyday GIS practitioners in one 
 2. **Heavy-install MCP Servers**: Monolithic Python servers dumping 90+ tool schemas into the LLM context window and failing on messy local GDAL environments.
 
 `gisknife` solves both with four principles:
-- **Thin Skill + Progressive Disclosure**: A single root [`SKILL.md`](../../SKILL.md) (< 200 lines) keeps token footprint minimal, lazily loading [`references/*.md`](../../references/) only for the active GIS workflow.
-- **Dual-Engine Local Execution**: Fast path runs natively in **Node/TypeScript** (`proj4`, GCJ-02/BD-09, `@turf/turf`, `papaparse`, multi-source fetchers); heavy formats, Overture S3 Parquet, and Spatial SQL transparently dispatch over JSON-stdio RPC to **`uvx gisknife-engine`** (DuckDB Spatial, GeoPandas, PyProj, Shapely, Pyogrio, optional Rasterio/PySAL).
+- **Thin Skill + Progressive Disclosure**: A single root [`SKILL.md`](../../SKILL.md) (< 200 lines) keeps token footprint minimal, lazily loading [`references/*.md`](../../references/) only for the active GIS workflow. The Skill does not execute GIS work; the CLI is the only runtime.
+- **Dual-Engine Local Execution**: Fast path runs natively in **Node/TypeScript** (`proj4`, GCJ-02/BD-09, `@turf/turf`, `papaparse`, multi-source fetchers); heavy formats, Overture S3 Parquet, and Spatial SQL transparently dispatch over JSON-stdio RPC to **`uvx gisknife-engine`**. GeoLibre map/terrain are CLI subcommands that spawn packaged `uv` scripts; agents never invoke those scripts from the Skill directory.
 - **Compact-Envelope Rule (Context Window Protection)**: Spatial tools **always write full datasets to disk** and return ONLY a compact JSON envelope (`path`, `crs`, `feature_count`, `bbox`, `geometry_types`, `sample_properties`, `warnings`, `source`, `compliance_note`) to the agent.
 - **Zero Heavy Backend**: All spatial computation stays on the user's machine. Interactive browser UIs (Ephemeral Picker, MCP Apps, `gis.taoliapp.com` WebMCP/WASM workbench) act purely as client-side HITL surfaces.
 
