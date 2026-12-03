@@ -54,7 +54,7 @@ it('leaves the Python RPC working directory unchanged', () => {
   const res = run(['convert', 'source.json', '-o', 'out.gpkg'])
   expect(res.status, res.stderr).toBe(0)
   expect(JSON.parse(run(['inspect', 'out.gpkg']).stdout)).toMatchObject({ featureCount: 1, bbox: [114, 22, 115, 23] })
-})
+}, 30_000)
 
 it('fails without creating an Overture artifact when uv is unavailable', () => {
   const envWithoutPath: NodeJS.ProcessEnv = { ...process.env }

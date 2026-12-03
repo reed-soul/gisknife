@@ -133,5 +133,5 @@ assert.equal(existsSync('sample_sumo/sample.tll.xml'), true)
 assert.equal(existsSync('sample.roadnet.geojson'), true)
 assert.equal(read('roadnet-validate.json').ok, true)
 JS
-bash "$here/smoke-geolibre-cli.sh" "$cli"
+bash "$here/smoke-geolibre-cli.sh" "$(to_native_path "$node_bin")" "$node_entry"
 echo 'PASS: installed CLI, CSV/CRS, GeoPackage, QA, SQL, preview, roadnet, map and terrain (no online map data).'

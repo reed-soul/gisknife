@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cli=$(cd "$(dirname "${1:?Provide the gisknife executable}")" && pwd)/$(basename "$1")
-test -e "$cli"
+node_bin=${1:?Provide the Node.js executable}
+cli=${2:?Provide the installed gisknife JavaScript entry point}
+test -f "$cli"
 command -v uv >/dev/null
-command -v node >/dev/null
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 cd "$work"
 mkdir -p results
 
-uv run --no-project --python 3.12 --with 'numpy==2.5.5' --with 'rasterio==1.5.2' python - "$cli" <<'PY'
+uv run --no-project --python 3.12 --with 'numpy==2.5.5' --with 'rasterio==1.5.2' python - "$node_bin" "$cli" <<'PY'
 import json
 from pathlib import Path
 import subprocess
@@ -19,11 +19,11 @@ import numpy as np
 import rasterio
 from rasterio.transform import from_origin
 
-cli = sys.argv[1]
+node_bin, cli = sys.argv[1:]
 
 
 def run(*args, error=None):
-    call = subprocess.run([cli, *args], capture_output=True, text=True, timeout=600)
+    call = subprocess.run([node_bin, cli, *args], capture_output=True, text=True, timeout=600)
     if error is not None:
         assert call.returncode != 0 and error in call.stderr, call.stdout + call.stderr
         return
