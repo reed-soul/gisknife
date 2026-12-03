@@ -1,62 +1,50 @@
-# gisknife
+# GISKnife
 
 [English](./README.md) | 简体中文
 
-**面向 AI 时代的泛 GIS 瑞士军刀** —— 单入口 Agent Skill + 双引擎 CLI（Node/TS + Python `uvx`）+ MCP Apps + A2UI 1.0 + WebMCP。
+GISKnife 是一个在本机整理 GIS 文件的开源命令行工具。给它一份测量点 CSV 和已知的坐标系，它能生成 GeoJSON、报告跳过了几行，还能输出一张 HTML 地图，方便检查点是否落在预期位置。相同的命令也可以交给脚本或编程助手执行。
 
-它让 AI 助手在本机交付 GIS 文件，而不是把整份空间数据塞进对话。Skill 只负责路由和约束；真正写文件的是另装的 CLI。**当前版本：0.2.0**（npm 包 `gisknife` / `@gisknife/*` 配合 PyPI `gisknife-engine==0.1.0` 发布）。变更与发包清单见 [0.2.0 发布说明](docs/release/0.2.0.md) 与 [0.1.0 发布验收单](docs/release/0.1.0.md)。
+## 用三行样例试一下
 
-首发以处理已有文件为主：坐标转换、格式转换、检查和空间分析。**联网取数为 Beta（试用）功能。** 能否取到数据、能取到哪些范围，由数据源决定。复用或对外分发前，请核对来源和使用条款。
+需要 Node.js 22.12 或以上版本。在空目录里运行下面的命令。`npx` 首次会下载 [npm 的公开版本](https://www.npmjs.com/package/gisknife/v/0.1.0)。这个例子不需要 Python 或 API 密钥。
 
----
+```bash
+cat > survey.csv <<'CSV'
+id,x,y
+P1,500000,2500000
+P2,501000,2501000
+P3,,2502000
+CSV
+npx --yes gisknife@0.1.0 crs convert --csv survey.csv --from EPSG:4547 --to WGS84 -o survey-wgs84.csv
+npx --yes gisknife@0.1.0 convert survey-wgs84.csv -o survey.geojson
+npx --yes gisknife@0.1.0 preview survey.geojson -o survey.html
+```
 
-## 核心特性
+坐标转换会报告 `transformedCount: 2` 和 `skippedCount: 1`。缺坐标的那行保留在 CSV 里，新坐标为空。`survey.geojson` 包含两个点，P1 的坐标为 `[114, 22.5978229]`。打开 `survey.html` 可以查看图层，文件内嵌了要素，显示时会联网加载 MapLibre 和底图。
 
-- **从指令到 GIS 文件**：[`SKILL.md`](./SKILL.md) 引导 AI 助手调用 CLI，实际转换和处理文件。
-- **Node 和 Python 双引擎**：
-  - **Node/TS（`@gisknife/core`）**：坐标与 CSV 批量转换、中国测绘坐标检查、轻量格式互转、Turf 空间分析、生成单文件 HTML 地图预览。
-  - **Python（`python/gisknife-engine`）**：处理 Shapefile（包括 GBK `.cpg` 和 `.zip`）、GeoPackage、GeoParquet、FlatGeobuf、DXF、DuckDB Spatial SQL，以及可选的 GeoTIFF 元数据检查。Overture 按范围取数也使用该引擎，属于 Beta 功能。
-- **GIS 防静默翻车内核**：
-  - **大几何不进上下文**：永远把结果落盘，仅向 Agent 返回精简 JSON 摘要（文件路径、CRS、要素数、BBox、警告与合规声明）。
-  - **中国测绘高频坑自动嗅探**：精准识别 `EPSG:4547`（不带 38 带号，6 位东坐标）vs `EPSG:4526`（带 38 带号，8 位东坐标）混用、测量习惯 X=北/Y=东轴反写、以及 WGS84 / CGCS2000 / GCJ-02 / BD-09 偏移提醒。
-  - **禁止在经纬度下裸算米级缓冲区**：自动采用测地线或投影转换。
-- **默认零浏览器，只在必要时唤起交互**：
-  - 需要用户手绘框选（如“硅谷”）或拖入本地文件时，按客户端自动选用 **MCP Apps（`ui://` 内嵌地图）** 或 **一次性 `127.0.0.1` 选区页（`gisknife pick`）**。
-  - `gisknife handoff centroid|bbox|buffer` 生成只含步骤的工作流链接。浏览器中再选本地文件；候选工作台已在本机测试，尚未部署到线上。底图、公开数据源和首次安装需要联网。
+## 安装到本机
 
----
+```bash
+npm install -g gisknife@0.1.0
+```
 
-## 快速开始
+运行 `gisknife --help` 查看命令。坐标转换、CSV 和 GeoJSON 互转、几何检查和生成 HTML 预览由 Node 完成。GeoPackage、Shapefile 和空间 SQL 需要 [`uv`](https://docs.astral.sh/uv/) 启动 Python 引擎，首次调用可能需要下载依赖。可以用 `gisknife doctor` 检查引擎是否就绪。
 
-### 1. 作为 Agent Skill 安装（只含策略）
+如果你用 Codex，也可以安装 Skill。它帮助 Codex 选命令、回报输出文件和警告。处理文件需要先安装上面的 CLI。
 
 ```bash
 npx skills add reed-soul/gisknife --agent codex --skill gisknife --global --copy
-# 在干净的源码目录：npx skills add . --agent codex --skill gisknife --global --copy
 ```
 
-Skill 告诉助手该跑哪条 `gisknife` 命令、摘要里必须有什么。它本身不转换文件。安装 Skill 不会安装 Node、CLI 或 `uv`。
+## 试用 master 上的新功能
 
-| 已安装 | 能否写出 GIS 文件 |
-|---|---|
-| 仅 Skill | 不能。助手必须停下并说明缺少 `gisknife`。 |
-| Skill + CLI（`gisknife` / `gk`） | 可以做本地坐标转换、格式转换、检查和 HTML 预览。 |
-| Skill + CLI + [`uv`](https://docs.astral.sh/uv/) | 还可做重格式、Spatial SQL，以及 [GeoLibre 制图和地形](references/geolibre.md)。首次运行可能下载 Python 3.12 和引擎；原始 GIS 文件留在本机。 |
+npm 公开版为 `0.1.0`。路网、可编辑的 GeoLibre 地图和 DEM 地形工具可从 `master` 源码构建后试用。参见 [0.2.0 候选发布说明](docs/release/0.2.0.md)和 [GeoLibre 用法](references/geolibre.md)。联网取数处于 Beta，覆盖与可用性取决于数据源。
 
-### 2. CLI（运行时）
-
-前置依赖：Node.js 22.12+（源码构建推荐 Node 24）、`pnpm`，以及 Python 相关命令（含制图和地形）需要的 `uv`。
-
-安装工具、首次准备 Python 引擎或 DuckDB 扩展时可能需要联网。处理已有文件不依赖在线取数；打开预览页仍需联网加载 MapLibre 和底图瓦片。
+在源码目录使用 Node.js 22.12 或以上版本（推荐 Node 24）和 `pnpm` 构建。涉及 Python 的功能还需要 `uv`。
 
 ```bash
-pnpm install
+pnpm install --frozen-lockfile
 pnpm build
-
-# 同步 Python 重算引擎（通过 .python-version 自动选用 Python 3.12 预编译轮子）
-cd python/gisknife-engine && uv sync --extra dev && cd ../..
-
-# 检查双引擎与环境变量状态
 node packages/cli/dist/index.js doctor
 ```
 
@@ -80,7 +68,6 @@ gisknife convert ./parcels.geojson -o ./parcels.gpkg
 gisknife qa ./parcels.geojson --fix -o ./parcels_clean.geojson
 gisknife sql "SELECT name, ST_Area_Spheroid(geom) AS area_m2, geom FROM ST_Read('./parcels_clean.geojson')" -o ./areas.geojson
 gisknife preview ./parcels_clean.geojson -o ./parcels_preview.html --open
-gisknife map ./parcels_clean.geojson -o ./parcels.geolibre.json --title '地块'
 ```
 
 ### 联网取数（Beta）
@@ -101,7 +88,7 @@ gisknife fetch boundary "深圳南山区" --level street -o ./nanshan_streets.ge
 gisknife fetch osm --bbox "-122.18,37.41,-122.14,37.44" --layers roads,buildings -o ./palo_alto.geojson
 gisknife fetch osm --place "Silicon Valley" --layers roads --source overture -o ./sv_roads.parquet
 
-# 抓取或构建带红绿灯（highway=traffic_signals）与禁转/强制转向关系的可仿真路网
+# 需要 master 源码构建：导出供 SUMO 使用的路网
 gisknife roadnet fetch --bbox "-122.18,37.41,-122.14,37.44" -o ./palo.roadnet.json --plain-dir ./palo_sumo
 gisknife roadnet validate ./palo.roadnet.json
 ```

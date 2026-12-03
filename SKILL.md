@@ -24,10 +24,12 @@ This Skill is policy: when to stop, which `gisknife` command to run, and what to
 | What is installed | What the agent may do | What it must not do |
 |---|---|---|
 | Skill only (`npx skills add`) | Read this file and the matching `references/*.md`. Report that `gisknife` is required. | Convert, QA, preview, map, terrain, fetch, or claim a GIS file was written. |
-| Skill + `gisknife` / `gk` on `PATH` | Local CRS, convert, inspect, QA, preview, map, terrain. Return the compact JSON envelope. | Invent success when the command is missing, exits nonzero, or leaves the output path untouched. |
-| Skill + CLI + `uv` on `PATH` | Heavy formats (SHP/GPKG/GeoParquet/FGB/DXF), GeoTIFF inspect, Spatial SQL, Overture, `gisknife map`, `gisknife terrain`. | Run map/terrain/heavy ops if `uv` is missing. Light TS commands may still work. |
+| Skill + `gisknife` / `gk` on `PATH` | Local CRS, light formats, vector inspection, QA and preview. Return the compact JSON summary. | Invent success when the command is missing, exits nonzero, or leaves the output path untouched. |
+| Skill + CLI + `uv` on `PATH` | Heavy formats (SHP/GPKG/GeoParquet/FGB/DXF), GeoTIFF inspect, Spatial SQL and Overture. Map and terrain also require a CLI built from `master`. | Run map/terrain/heavy ops if `uv` is missing. Light TS commands may still work. |
 
 If `gisknife` is not on `PATH`, say so and stop. Do not install Node, the CLI, or `uv` unless the user asked. Do not treat a previous file on disk as the result of a failed run.
+
+The public npm CLI is `0.1.0`. Check `gisknife --help` for supported commands. Roadnet, map and terrain are available from a [source build](./README.md#try-features-on-the-development-branch).
 
 ## Mandatory Spatial Guardrails
 

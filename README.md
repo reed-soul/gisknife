@@ -1,63 +1,51 @@
-# gisknife
+# GISKnife
 
 English | [简体中文](./README.zh-CN.md)
 
-**The AI-native GIS Swiss Army Knife** — One Agent Skill + Dual-Engine CLI (Node/TS + Python `uvx`) + MCP Apps + A2UI 1.0 + WebMCP.
+GISKnife is an open-source CLI for preparing GIS files on your computer. Give it a CSV of survey points and a known coordinate system. It can make a GeoJSON layer, report how many rows it skipped, and write an HTML map for a quick check. The same commands work in a script or with a coding agent.
 
-The Skill is routing and policy for a separately installed CLI. Most operations return a summary and a local file rather than sending a dataset to the model. **Current release: 0.2.0** (npm CLI `gisknife` & `@gisknife/*` packages paired with PyPI `gisknife-engine==0.1.0`). See [0.2.0 release notes](docs/release/0.2.0.md) and [0.1.0 release acceptance](docs/release/0.1.0.md).
+## Try it with three rows
 
-The first release focuses on processing files you already have: coordinate transforms, format conversion, inspection, and spatial analysis. **Online data fetching is Beta.** Availability and coverage depend on the provider. Check the source and its terms before reusing or distributing fetched data.
+Use Node.js 22.12 or later. The following example runs the [public npm package](https://www.npmjs.com/package/gisknife/v/0.1.0) in an empty directory. `npx` downloads it on the first run. This example needs neither Python nor an API key.
 
----
+```bash
+cat > survey.csv <<'CSV'
+id,x,y
+P1,500000,2500000
+P2,501000,2501000
+P3,,2502000
+CSV
+npx --yes gisknife@0.1.0 crs convert --csv survey.csv --from EPSG:4547 --to WGS84 -o survey-wgs84.csv
+npx --yes gisknife@0.1.0 convert survey-wgs84.csv -o survey.geojson
+npx --yes gisknife@0.1.0 preview survey.geojson -o survey.html
+```
 
-## Why `gisknife`?
+The first command reports `transformedCount: 2` and `skippedCount: 1`. The incomplete row stays in the CSV with empty output coordinates. `survey.geojson` contains two points, with P1 at `[114, 22.5978229]`. Open `survey.html` to see the layer. The file embeds the features and loads MapLibre and basemap tiles online.
 
-- **End-to-End Execution, Not Just Guidelines**: Unlike doc-only skill packs, `gisknife` pairs a concise [`SKILL.md`](./SKILL.md) router with a real dual-engine CLI (`gisknife` / `gk`) and MCP server.
-- **Node and Python engines**:
-  - **Node/TS (`@gisknife/core`)** handles coordinate transforms, China surveying checks, light formats, Turf analysis, and MapLibre preview generation.
-  - **Python (`python/gisknife-engine`)** handles Shapefile (including GBK `.cpg` and `.zip`), GeoPackage, GeoParquet, FlatGeobuf, DXF, DuckDB Spatial SQL, and optional GeoTIFF metadata inspection. It also powers Overture extraction (Beta).
-- **Built-in Spatial Guardrails**:
-  - Writes large outputs to disk and returns a **compact JSON envelope** (`path`, `crs`, `featureCount`, `bbox`, `warnings`, `complianceNote`) so large geometries never blow up chat context.
-  - Automatically catches **CGCS2000 zone-prefix mismatches** (`EPSG:4547` 6-digit vs `EPSG:4526` 8-digit zone 38), **China surveying X=North / Y=East axis swaps**, **WGS84/GCJ-02/BD-09 offsets**, and **unprojected metric buffers**.
-- **Works Headless by Default, Interactive Only When Needed**:
-  - Launches an ephemeral `127.0.0.1` MapLibre picker (`gisknife pick`) or sandboxed **MCP Apps** widget (`ui://gisknife/picker`) only when human visual selection or file drop is needed.
-  - Ships **A2UI 1.0 + AG-UI + `@ui-sdk/core`** catalog bindings and **WebMCP** descriptors aligned with [gis.taoliapp.com](https://gis.taoliapp.com).
+## Install for regular use
 
----
+```bash
+npm install -g gisknife@0.1.0
+```
 
-## Quick Start
+Run `gisknife --help` to list the commands. CSV and GeoJSON conversion, coordinate transforms, geometry checks, and HTML preview run in Node. GeoPackage, Shapefile, and Spatial SQL use [`uv`](https://docs.astral.sh/uv/) to run a Python engine. The first call can take time to download dependencies. Check whether the engine is ready with `gisknife doctor`.
 
-### 1. Agent Skill (policy only)
+If you use Codex, you can also install the Skill. It helps Codex pick the CLI command and report the output file and any warnings. Install the CLI above to process files.
 
 ```bash
 npx skills add reed-soul/gisknife --agent codex --skill gisknife --global --copy
-# from a clean checkout: npx skills add . --agent codex --skill gisknife --global --copy
 ```
 
-The Skill tells the agent which `gisknife` command to run and what must be in the summary. It does not convert files. Installing it does not install Node, the CLI, or `uv`.
+## Try features on the development branch
 
-| Installed | Can produce GIS files |
-|---|---|
-| Skill only | No. The agent must stop and say `gisknife` is missing. |
-| Skill + CLI (`gisknife` / `gk`) | Yes, for local CRS, convert, QA, and HTML preview. |
-| Skill + CLI + [`uv`](https://docs.astral.sh/uv/) | Also heavy formats, Spatial SQL, [GeoLibre map and terrain](references/geolibre.md). First runs may download Python 3.12 and engines; source GIS files stay local. |
+The npm package is `0.1.0`. Roadnet, editable GeoLibre maps, and DEM tools are available from a build of `master`. See the [0.2.0 candidate notes](docs/release/0.2.0.md) and the [GeoLibre reference](references/geolibre.md). Fetching boundaries or OSM data is Beta and depends on the upstream provider.
 
-### 2. CLI (runtime)
-
-Requirements: Node.js 22.12+ (Node 24 recommended for source builds), `pnpm`, and `uv` for Python-backed commands including map and terrain.
-
-Installing the tooling and initializing the engine or DuckDB extensions may require network access. Local file processing does not require fetching GIS data; the preview page still loads MapLibre and basemap tiles online.
+From a checkout, use Node.js 22.12+ (Node 24 recommended), `pnpm` and `uv` for Python-backed commands.
 
 ```bash
-pnpm install
+pnpm install --frozen-lockfile
 pnpm build
-
-# Sync the Python heavy compute engine (auto-uses Python 3.12 via .python-version)
-cd python/gisknife-engine && uv sync --extra dev && cd ../..
-
-# Check both engines
 node packages/cli/dist/index.js doctor
-node packages/cli/dist/index.js handoff centroid
 ```
 
 ---
@@ -80,7 +68,6 @@ gisknife convert ./parcels.geojson -o ./parcels.gpkg
 gisknife qa ./parcels.geojson --fix -o ./parcels_clean.geojson
 gisknife sql "SELECT name, ST_Area_Spheroid(geom) AS area_m2, geom FROM ST_Read('./parcels_clean.geojson')" -o ./areas.geojson
 gisknife preview ./parcels_clean.geojson -o ./parcels_preview.html --open
-gisknife map ./parcels_clean.geojson -o ./parcels.geolibre.json --title 'Parcels'
 ```
 
 ### Fetch online data (Beta)
@@ -101,7 +88,7 @@ gisknife fetch boundary "深圳南山区" --level street -o ./nanshan_streets.ge
 gisknife fetch osm --bbox "-122.18,37.41,-122.14,37.44" --layers roads,buildings -o ./palo_alto.geojson
 gisknife fetch osm --place "Silicon Valley" --layers roads --source overture -o ./sv_roads.parquet
 
-# Fetch or build a drivable road network with OSM signals & turn restrictions -> SUMO plain XML / GeoJSON
+# Requires a build of master: export a road network to SUMO plain XML
 gisknife roadnet fetch --bbox "-122.18,37.41,-122.14,37.44" -o ./palo.roadnet.json --plain-dir ./palo_sumo
 gisknife roadnet validate ./palo.roadnet.json
 ```
