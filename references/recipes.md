@@ -18,7 +18,7 @@ gisknife preview ./dc.geojson -o ./dc.html
 # City boundary (DataV GeoAtlas, de-offset to WGS84)
 gisknife fetch boundary "佛山" --subdivisions --to-wgs84 -o ./foshan_districts.geojson
 
-# District subdistricts / streets (OSM Overpass ADM4)
+# Nanshan subdistricts (versioned Overture/OSM snapshot, or verified live fallback)
 gisknife fetch boundary "深圳南山区" --level street -o ./nanshan_streets.geojson
 gisknife qa ./nanshan_streets.geojson --fix -o ./nanshan_streets_clean.geojson
 gisknife preview ./nanshan_streets_clean.geojson -o ./nanshan_streets.html

@@ -46,11 +46,20 @@ export interface ResultEnvelope {
   geometryTypes?: string[]
   sampleProperties?: string[]
   source?: string
+  provenance?: BoundaryProvenance
   warnings?: GisknifeWarning[]
   complianceNote?: string
   candidates?: DisambiguationCandidate[]
   data?: unknown
   error?: string
+}
+
+export interface BoundaryProvenance {
+  url: string
+  version: string
+  license: string
+  attribution: string
+  rosterUrl?: string
 }
 
 export interface ProviderConfig {

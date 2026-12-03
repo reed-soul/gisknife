@@ -9,6 +9,8 @@ export const DEFAULT_OVERPASS_MIRRORS = [
   'https://overpass.private.coffee/api/interpreter',
 ]
 
+export class OverpassUnavailableError extends Error {}
+
 function toOverpassBBox(bbox: BBox): string {
   // Overpass expects (south,west,north,east)
   const [minLon, minLat, maxLon, maxLat] = bbox
@@ -27,6 +29,7 @@ export async function queryOverpassWithMirrors(
   const fetchFn = config.fetchImpl ?? fetch
   const mirrors = config.overpassMirrors?.length ? config.overpassMirrors : DEFAULT_OVERPASS_MIRRORS
   const errors: string[] = []
+  let allUnavailable = true
 
   for (let i = 0; i < mirrors.length; i += 1) {
     const mirror = mirrors[i]
@@ -43,8 +46,10 @@ export async function queryOverpassWithMirrors(
         body: `data=${encodeURIComponent(ql)}`,
       })
       if (!res.ok) {
+        if (![429, 502, 503, 504].includes(res.status)) allUnavailable = false
         errors.push(`${mirror}: HTTP ${res.status} ${res.statusText}`)
       } else {
+        allUnavailable = false
         const json = (await res.json()) as OverpassResponse & { remark?: string }
         if (json?.remark) throw new Error(`Incomplete Overpass response: ${json.remark}`)
         if (json && Array.isArray(json.elements)) {
@@ -63,7 +68,9 @@ export async function queryOverpassWithMirrors(
     }
   }
 
-  throw new Error(`All Overpass mirrors failed: ${errors.join('; ')}`)
+  const message = `All Overpass mirrors failed: ${errors.join('; ')}`
+  if (allUnavailable) throw new OverpassUnavailableError(message)
+  throw new Error(message)
 }
 
 export async function fetchOverpassSubdivisions(
@@ -109,6 +116,10 @@ out geom;`
     geojson,
     crs: 'EPSG:4326',
     source: 'osm-overpass',
+    ...(raw.osm3s?.timestamp_osm_base ? { provenance: {
+      url: 'https://www.openstreetmap.org', version: raw.osm3s.timestamp_osm_base,
+      license: 'ODbL-1.0', attribution: '© OpenStreetMap contributors',
+    } } : {}),
     complianceNote: COMPLIANCE_NOTES.osm,
     warnings: [
       {

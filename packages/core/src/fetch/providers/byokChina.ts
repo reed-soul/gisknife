@@ -64,6 +64,8 @@ export async function fetchAmapBoundary(
   if (data.status !== '1' || !data.districts?.length) {
     return null
   }
+  if (params.subdistrict && /^\d{6}$/.test(params.keywords) &&
+    (data.districts.length !== 1 || data.districts[0].adcode !== params.keywords)) return null
 
   const features: Array<Feature<Geometry, GeoJsonProperties>> = []
   const targetList =
@@ -81,6 +83,7 @@ export async function fetchAmapBoundary(
         name: item.name,
         adcode: item.adcode,
         level: item.level,
+        ...(params.subdistrict ? { parentAdcode: data.districts[0].adcode } : {}),
       },
       geometry: geom,
     })

@@ -36,7 +36,7 @@ export function registerFetchCommand(program: Command): void {
     .option('--subdivisions', 'Fetch child subdivisions (e.g., districts of Foshan)', false)
     .option('--to-wgs84', 'Convert GCJ-02 results (e.g., DataV) to WGS84', true)
     .option('--no-to-wgs84', 'Keep native GCJ-02 coordinates when fetched from DataV')
-    .option('--source <source>', 'Provider: auto|datav|overpass|nominatim|tiger|geoboundaries|index|amap|tianditu', 'auto')
+    .option('--source <source>', 'Provider: auto|datav|overpass|overture|nominatim|tiger|geoboundaries|index|amap|tianditu (overture: indexed street snapshots)', 'auto')
     .option('--iso3 <code>', 'ISO3 country code hint for geoBoundaries (e.g. USA, CHN, FRA)')
     .option('--pick-first', 'Auto-select first candidate if place name is ambiguous', false)
     .option('--no-cache', 'Bypass local disk cache')

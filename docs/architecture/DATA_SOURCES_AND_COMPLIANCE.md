@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | **United States (State / DC / County)** | US Census TIGERweb REST | geoBoundaries | OSM Nominatim | `EPSG:4326` (`WGS84`) |
 | **China ADM1–ADM3 (Province / City / District)** | Aliyun DataV GeoAtlas v3 | Remote Static Index (`GISKNIFE_INDEX_URL`) | Tianditu (`TIANDITU_TOKEN`) / Amap (`AMAP_KEY`) / Nominatim | DataV = `GCJ02` (or `WGS84` when `--to-wgs84` is passed) |
-| **China ADM4 (Subdistrict / Street / Town)** | Remote Static Index (`GISKNIFE_INDEX_URL`) | OSM Overpass (`admin_level=8\|9` inside parent area) | Amap / Tianditu BYOK | `EPSG:4326` (`WGS84`) |
+| **China ADM4 (Subdistrict / Street / Town)** | Configured index, then a pinned Overture snapshot for Shenzhen Nanshan | OSM Overpass by child code, then by verified parent polygon | Amap BYOK if street polygons exist | Snapshot/OSM: `EPSG:4326`; custom index: declared CRS |
 | **Global ADM0–ADM4** | geoBoundaries REST API | OSM Nominatim (`polygon_geojson=1`) | OSM Overpass (`admin_level`) | `EPSG:4326` (`WGS84`) |
 
 ## 2. OSM & Overture Extraction Policy
@@ -24,6 +24,7 @@
 ```json
 {
   "version": 1,
+  "datasetVersion": "2026-09",
   "name": "community-admin-index",
   "license": "ODbL-1.0",
   "crs": "EPSG:4326",
@@ -36,6 +37,8 @@
 ```
 
 When configured, `staticIndexProvider` checks `templates.china_adm4_geojson` (or matching template), fetches only the tiny target shard, caches it in `~/.cache/gisknife`, and stamps provenance onto the `ResultEnvelope`.
+
+The built-in Nanshan index is separate: it stores a roster, stable Overture feature IDs and a physical row window, not coordinates. See the [sources and coverage contract](../../references/fetch.md). When updating the snapshot, update the release, object key, object size and row window together from the STAC item and GeoParquet rows. Cross-check names, OSM relation IDs and child codes against the district roster and relation membership. Repeat the cold-cache diagnostic and validate every output polygon before changing the pin. Never silently relabel a newer cloud object as the old release.
 
 ## 4. Disk Caching & Rate-Limit Etiquette
 

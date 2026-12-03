@@ -30,6 +30,8 @@
     "@turf/turf": "^7.4.0",
     "@types/geojson": "^7946.0.16",
     "@xmldom/xmldom": "^0.9.12",
+    "fzstd": "^0.1.1",
+    "hyparquet": "^1.33.2",
     "papaparse": "^5.7.1",
     "proj4": "^2.23.0",
     "topojson-client": "^3.1.0",

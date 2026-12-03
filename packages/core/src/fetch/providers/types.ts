@@ -1,10 +1,11 @@
 import type { FeatureCollection, GeoJsonProperties, Geometry } from 'geojson'
-import type { BBox, GisknifeWarning, ProviderConfig } from '../../types.js'
+import type { BBox, BoundaryProvenance, GisknifeWarning, ProviderConfig } from '../../types.js'
 
 export interface FetchedBoundary {
   geojson: FeatureCollection<Geometry, GeoJsonProperties>
   crs: string
   source: string
+  provenance?: BoundaryProvenance
   complianceNote: string
   warnings: GisknifeWarning[]
 }

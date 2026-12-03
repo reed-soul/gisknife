@@ -7,6 +7,7 @@ export interface StaticIndexManifest {
   name?: string
   license?: string
   crs?: string
+  datasetVersion?: string
   templates?: {
     china_adm4_geojson?: string
     china_adm3_geojson?: string
@@ -41,8 +42,11 @@ export async function fetchFromStaticIndex(
 
   const tpl = manifest.templates?.[params.templateKey]
   if (!tpl) return null
+  if (params.templateKey === 'china_adm4_geojson' && (manifest.version !== 1 || !manifest.crs?.trim() || !manifest.license?.trim())) {
+    throw new Error('Street index requires schema version 1, an explicit CRS and a data license.')
+  }
 
-  const shardUrl = interpolateTemplate(tpl, params.vars)
+  const shardUrl = new URL(interpolateTemplate(tpl, params.vars), indexUrl).href
   const fc = (await fetchJsonWithTimeout(shardUrl, {
     fetchImpl: config.fetchImpl,
     timeoutMs: 20_000,
@@ -56,6 +60,9 @@ export async function fetchFromStaticIndex(
     geojson: fc,
     crs: manifest.crs || 'EPSG:4326',
     source: `static-index:${manifest.name ?? 'custom'}`,
+    ...(manifest.datasetVersion && manifest.license ? { provenance: {
+      version: manifest.datasetVersion, url: new URL(shardUrl).origin, license: manifest.license, attribution: manifest.name ?? 'Configured static index',
+    } } : {}),
     complianceNote: `${COMPLIANCE_NOTES.staticIndex}${manifest.license ? ` (${manifest.license})` : ''}`,
     warnings: [],
   }

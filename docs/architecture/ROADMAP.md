@@ -10,7 +10,7 @@
 - Publish `@gisknife/*` to npm and `gisknife-engine` to PyPI for true one-line zero-clone `npx gisknife` / `uvx gisknife-engine`.
 - STAC catalog search (Planetary Computer / Earth Search) + AWS Terrarium / Copernicus GLO-30 COG elevation slice fetching.
 - Native FlatGeobuf HTTP Range partial reads in `@gisknife/core`.
-- Community-maintained static ADM4 index connectors (zero repo bloat).
+- A pinned, zero-bundled-vector street snapshot is available in the source tree for Shenzhen Nanshan (`440305`); extend to further districts only after checking their roster, geometry, provenance and license. See [boundary fetching](../../references/fetch.md).
 
 ## Phase 3: Deep Integration with `gis.taoliapp.com`
 - Adopt `@gisknife/core` inside `gis.taoliapp.com` as the shared browser/CLI GIS kernel.

@@ -5,6 +5,8 @@ import { readGeoJsonFile, summarizeGeoJson, writeGeoJsonFile } from '../convert/
 import type { BBox, GisknifeWarning, ProviderConfig, ResultEnvelope } from '../types.js'
 import { getOrFetchCached } from './cache.js'
 import { resolvePlaceIntent } from './disambiguate.js'
+import { fetchOvertureStreets } from './providers/overtureStreets.js'
+import { checkStreetCoverage, nanshanSnapshot } from './streetCoverage.js'
 import {
   fetchAmapBoundary,
   fetchCensusTigerBoundary,
@@ -15,6 +17,7 @@ import {
   fetchOverpassLayers,
   fetchOverpassSubdivisions,
   fetchTiandituBoundary,
+  OverpassUnavailableError,
   type FetchedBoundary,
   type OsmLayerType,
 } from './providers/index.js'
@@ -23,6 +26,7 @@ export type BoundarySourcePreference =
   | 'auto'
   | 'datav'
   | 'overpass'
+  | 'overture'
   | 'nominatim'
   | 'tiger'
   | 'geoboundaries'
@@ -97,9 +101,12 @@ function buildResultEnvelope(
   outputPath?: string,
   extraWarnings: GisknifeWarning[] = [],
 ): ResultEnvelope {
+  const geojson = fetched.provenance ? {
+    ...fetched.geojson, source: fetched.source, sourceCrs: fetched.crs, provenance: fetched.provenance,
+  } : fetched.geojson
   let finalPath = outputPath
   if (outputPath) {
-    finalPath = writeGeoJsonFile(outputPath, fetched.geojson)
+    finalPath = writeGeoJsonFile(outputPath, geojson)
   }
   const summary = summarizeGeoJson(fetched.geojson)
   return {
@@ -114,9 +121,10 @@ function buildResultEnvelope(
     geometryTypes: summary.geometryTypes,
     sampleProperties: summary.sampleProperties,
     source: fetched.source,
+    provenance: fetched.provenance,
     warnings: [...fetched.warnings, ...extraWarnings],
     complianceNote: fetched.complianceNote,
-    data: outputPath ? undefined : fetched.geojson,
+    data: outputPath ? undefined : geojson,
   }
 }
 
@@ -128,7 +136,7 @@ export async function fetchBoundary(
     pickFirst: options.pickFirst,
     level: options.level,
   })
-  if (options.source && !['auto', 'tiger', 'datav', 'overpass', 'nominatim', 'index', 'amap', 'tianditu', 'geoboundaries'].includes(options.source)) throw new Error('Unknown boundary source')
+  if (options.source && !['auto', 'tiger', 'datav', 'overpass', 'overture', 'nominatim', 'index', 'amap', 'tianditu', 'geoboundaries'].includes(options.source)) throw new Error('Unknown boundary source')
 
   if (resolution.status === 'disambiguation_required') {
     return {
@@ -150,6 +158,11 @@ export async function fetchBoundary(
     return { ok: false, status: 'error', command: 'fetch boundary', engine: 'ts-core', error: `Requested ${options.level}, but ${query} resolves to ${resolution.chinaMatch.level}.` }
   }
 
+  const chineseStreets = resolution.regionGroup === 'china' && options.level === 'street'
+  const parentCode = resolution.chinaMatch?.adcode
+  if (chineseStreets && resolution.chinaMatch?.level !== 'district') {
+    return { ok: false, status: 'error', command: 'fetch boundary', engine: 'ts-core', error: `Cannot verify the parent district for street boundaries in "${query}". Use a supported district name or six-digit code.` }
+  }
   const cacheKey = {
     query: resolution.canonicalQuery,
     adcode: resolution.chinaMatch?.adcode,
@@ -158,29 +171,69 @@ export async function fetchBoundary(
     toWgs84: options.toWgs84,
     source: options.source ?? 'auto',
     iso3: options.iso3,
+    indexUrl: !options.source || ['auto', 'index'].includes(options.source) ? options.staticIndexUrl || process.env.GISKNIFE_INDEX_URL : undefined,
+    snapshot: chineseStreets && parentCode === nanshanSnapshot.parent ? nanshanSnapshot.version : undefined,
   }
 
   const { value: fetched, cacheHit } = await getOrFetchCached<FetchedBoundary | null>(
-    'boundary-v3',
+    chineseStreets ? 'street-v1' : 'boundary-v3',
     cacheKey,
     async () => {
       const srcPref = options.source ?? 'auto'
       const errors: string[] = []
+      let overpassUnavailable = false
 
       const tryProvider = async (label: string, fn: () => Promise<FetchedBoundary | null>) => {
         try {
           return await fn()
         } catch (err) {
+          if (err instanceof OverpassUnavailableError) overpassUnavailable = true
           errors.push(`${label}: ${err instanceof Error ? err.message : String(err)}`)
           return null
         }
       }
 
+      if (chineseStreets && parentCode) {
+        const tryStreets = (label: string, read: () => Promise<FetchedBoundary | null>, spatiallyMatched = false) =>
+          tryProvider(label, async () => checkStreetCoverage(await read(), parentCode, spatiallyMatched))
+        const fromIndex = () => fetchFromStaticIndex({ templateKey: 'china_adm4_geojson', vars: { adcode: parentCode } }, options)
+        const fromAmap = () => fetchAmapBoundary({ keywords: parentCode, subdistrict: 1, toWgs84: options.toWgs84 ?? true }, options)
+        if (srcPref === 'index' || srcPref === 'auto') {
+          const indexed = await tryStreets('index', fromIndex)
+          if (indexed) return indexed
+        }
+        if (srcPref === 'overture' || srcPref === 'auto') {
+          const snapshot = await tryStreets('overture', () => fetchOvertureStreets(parentCode, options))
+          if (snapshot) return snapshot
+        }
+        if (srcPref === 'overpass' || srcPref === 'auto') {
+          const coded = await tryStreets('overpass-adcode', () => fetchOverpassSubdivisions({ parentAdcode: parentCode }, options))
+          if (coded) return coded
+          if (!overpassUnavailable) {
+            const bounded = await tryStreets('overpass-bbox', async () => {
+              const parent = await fetchDataVBoundary({ adcode: parentCode, subdivisions: false, toWgs84: true }, options)
+              const bbox = parent && summarizeGeoJson(parent.geojson).bbox
+              if (!parent || !bbox || !parent.geojson.features.every(feature => String(feature.properties?.adcode) === parentCode)) return null
+              const streets = await fetchOverpassSubdivisions({ bbox, adminLevels: ['8', '9'] }, options)
+              return streets && { ...streets, geojson: filterFeaturesInsideParent(streets.geojson, parent.geojson, parentCode) }
+            }, true)
+            if (bounded) return bounded
+          }
+        }
+        if (srcPref === 'amap' || srcPref === 'auto') {
+          const amap = await tryStreets('amap', fromAmap)
+          if (amap) return amap
+        }
+        if (errors.length) throw new Error(`No verified street boundaries for ${query} (${parentCode}). ${errors.join(' | ')}`)
+        return null
+      }
+      if (srcPref === 'overture') return null
+
       // Explicit source overrides
       if (resolution.regionGroup === 'china' && !resolution.chinaMatch && /[区县]$/.test(query.trim())) throw new Error(`Cannot verify the parent district for "${query}". Use a supported, qualified district name.`)
       const geoBoundary = () => fetchGeoBoundaries({ iso3: options.iso3!, admLevel: ({ country: 0, province: 1, state: 1, city: 2, county: 2, district: 3, street: 4 })[options.level ?? 'country'], filterName: resolution.canonicalQuery }, options)
       if (srcPref === 'geoboundaries') return options.iso3 && !options.subdivisions ? geoBoundary() : null
-      if (srcPref === 'index') return resolution.chinaMatch && (!options.subdivisions || options.level === 'street') ? fetchFromStaticIndex({ templateKey: options.level === 'street' ? 'china_adm4_geojson' : 'china_adm3_geojson', vars: { adcode: resolution.chinaMatch.adcode } }, options) : null
+      if (srcPref === 'index') return resolution.chinaMatch && !options.subdivisions ? fetchFromStaticIndex({ templateKey: 'china_adm3_geojson', vars: { adcode: resolution.chinaMatch.adcode } }, options) : null
       if (srcPref === 'tianditu') return !options.subdivisions && options.level !== 'street' ? fetchTiandituBoundary({ keyword: query }, options) : null
       if (srcPref === 'amap') {
         const result = await fetchAmapBoundary({ keywords: resolution.chinaMatch?.adcode ?? query, subdistrict: options.subdivisions || options.level === 'street' ? 1 : 0, toWgs84: options.toWgs84 }, options)
@@ -218,8 +271,7 @@ export async function fetchBoundary(
           fetchNominatimBoundary(resolution.chinaMatch ? query : resolution.canonicalQuery, options, { countrycodes: resolution.regionGroup === 'china' ? 'cn' : resolution.regionGroup === 'us' ? 'us' : undefined }),
         )
       }
-      const chineseStreets = resolution.regionGroup === 'china' && options.level === 'street'
-      if (srcPref === 'overpass' && !chineseStreets) {
+      if (srcPref === 'overpass') {
         if (!options.subdivisions) return null
         return tryProvider('overpass', () =>
           fetchOverpassSubdivisions(
@@ -242,76 +294,6 @@ export async function fetchBoundary(
         )
         if (tiger) return tiger
         if (options.subdivisions) return null
-      }
-
-      // Auto routing: 2. China street / ADM4 subdivisions
-      if (resolution.regionGroup === 'china' && options.level === 'street') {
-        if (resolution.chinaMatch) {
-          const fromIdx = srcPref === 'overpass' ? null : await tryProvider('staticIndex', () =>
-            fetchFromStaticIndex(
-              { templateKey: 'china_adm4_geojson', vars: { adcode: resolution.chinaMatch!.adcode } },
-              options,
-            ),
-          )
-          if (fromIdx) return fromIdx
-
-          // Resolve parent district polygon + WGS84 bbox via DataV first so Overpass is bounded and accurate
-          const parent = await tryProvider('datav-parent', () =>
-            fetchDataVBoundary(
-              { adcode: resolution.chinaMatch!.adcode, subdivisions: false, toWgs84: true },
-              options,
-            ),
-          )
-          if (parent) {
-            const parentSummary = summarizeGeoJson(parent.geojson)
-            if (parentSummary.bbox) {
-              const streets = await tryProvider('overpass-bbox', () =>
-                fetchOverpassSubdivisions(
-                  { bbox: parentSummary.bbox, adminLevels: ['8', '9'] },
-                  options,
-                ),
-              )
-              if (streets) {
-                const contained = filterFeaturesInsideParent(streets.geojson, parent.geojson, resolution.chinaMatch.adcode)
-                if (contained.features.length) return {
-                  ...streets,
-                  geojson: contained,
-                }
-              }
-            }
-          }
-          const coded = await tryProvider('overpass-adcode', () => fetchOverpassSubdivisions({ parentAdcode: resolution.chinaMatch!.adcode }, options))
-          if (coded) return coded
-        }
-
-        if (srcPref === 'overpass') {
-          if (errors.length) throw new Error(errors.join(' | '))
-          return null
-        }
-        const amapSub = await tryProvider('amap', () =>
-          fetchAmapBoundary(
-            {
-              keywords: resolution.chinaMatch?.adcode ?? resolution.canonicalQuery,
-              subdistrict: 1,
-              toWgs84: options.toWgs84 ?? true,
-            },
-            options,
-          ),
-        )
-        if (amapSub && amapSub.geojson.features.every(feature => feature.properties?.level === 'street')) return amapSub
-
-        if (resolution.chinaMatch) {
-          if (errors.length) throw new Error(errors.join(' | '))
-          return null
-        }
-        const overpassByName = await tryProvider('overpass-name', () =>
-          fetchOverpassSubdivisions(
-            { areaName: resolution.chinaMatch?.name ?? resolution.canonicalQuery, adminLevels: ['8', '9'] },
-            options,
-          ),
-        )
-        if (overpassByName && !resolution.chinaMatch) return overpassByName
-        return null
       }
 
       // Auto routing: 3. China province / city / district
@@ -390,7 +372,7 @@ export async function fetchBoundary(
       status: 'error',
       command: 'fetch boundary',
       engine: 'ts-core',
-      error: `Could not locate administrative boundary for "${query}".`,
+      error: chineseStreets ? `No verified street coverage for "${query}" (${parentCode}) from ${options.source ?? 'auto'}.` : `Could not locate administrative boundary for "${query}".`,
     }
   }
 

@@ -160,7 +160,7 @@ export function registerGisMcpCapabilities(
         subdivisions: z.boolean().optional().default(false),
         toWgs84: z.boolean().optional().default(true),
         pickFirst: z.boolean().optional().default(false),
-        source: z.enum(['auto', 'datav', 'overpass', 'nominatim', 'tiger', 'geoboundaries', 'index', 'amap', 'tianditu']).optional(),
+        source: z.enum(['auto', 'datav', 'overpass', 'overture', 'nominatim', 'tiger', 'geoboundaries', 'index', 'amap', 'tianditu']).optional(),
         iso3: z.string().optional(),
         noCache: z.boolean().optional(),
       },

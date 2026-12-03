@@ -26,6 +26,7 @@ export interface OverpassElement {
 
 export interface OverpassResponse {
   elements: OverpassElement[]
+  osm3s?: { timestamp_osm_base?: string }
 }
 
 const EPS = 1e-7

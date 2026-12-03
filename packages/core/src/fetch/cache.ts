@@ -40,7 +40,7 @@ export async function getOrFetchCached<T>(
   }
 
   const value = await fetcher()
-  if (!options.noCache) {
+  if (!options.noCache && value != null) {
     try {
       fs.mkdirSync(cacheDir, { recursive: true })
       fs.writeFileSync(filePath, JSON.stringify(value), 'utf8')

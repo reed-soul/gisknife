@@ -1,5 +1,5 @@
 import type { BBox, DisambiguationCandidate } from '../types.js'
-import { lookupChinaAdmin, type ChinaAdminEntry } from './chinaAdcodes.js'
+import { lookupChinaAdmin, normalizeChinaQuery, type ChinaAdminEntry } from './chinaAdcodes.js'
 
 export interface UsRegionMatch {
   fips: string
@@ -123,6 +123,13 @@ export function resolvePlaceIntent(
 ): PlaceResolution {
   const cleaned = rawQuery.trim()
   const norm = cleaned.toLowerCase().replace(/\s+/g, ' ')
+  if (options.level === 'street' && ['南山', '南山区', 'nanshan'].includes(normalizeChinaQuery(cleaned))) {
+    if (options.pickFirst) return resolvePlaceIntent('深圳市南山区', { level: options.level })
+    return { status: 'disambiguation_required', canonicalQuery: cleaned, regionGroup: 'china', candidates: [
+      { id: '440305', label: '深圳市南山区', description: '广东省深圳市', queryHint: '深圳市南山区' },
+      { id: '230404', label: '鹤岗市南山区', description: '黑龙江省鹤岗市', queryHint: '鹤岗市南山区' },
+    ] }
+  }
   if (['朝阳区', '朝阳', 'chaoyang'].includes(norm)) {
     if (!options.pickFirst) return { status: 'disambiguation_required', canonicalQuery: cleaned, regionGroup: 'china', candidates: [
       { id: '110105', label: '北京市朝阳区', description: '北京', queryHint: '北京市朝阳区' },
@@ -194,7 +201,7 @@ export function resolvePlaceIntent(
 
   // 4. China administrative division match or CJK heuristic
   const china = lookupChinaAdmin(cleaned)
-  if (china || /[\u4e00-\u9fff]/.test(cleaned)) {
+  if (china || /[\u4e00-\u9fff]/.test(cleaned) || (options.level === 'street' && /^\d{6}$/.test(cleaned))) {
     return {
       status: 'resolved',
       regionGroup: 'china',

@@ -29,6 +29,7 @@ export const CHINA_ADMIN_INDEX: ChinaAdminEntry[] = [
   { adcode: '430000', name: '湖南省', english: 'Hunan', level: 'province', parentAdcode: '100000', aliases: ['湖南', 'hunan'] },
   // Major Prefectures / Cities
   { adcode: '220100', name: '长春市', english: 'Changchun', level: 'city', parentAdcode: '220000', aliases: ['长春'] },
+  { adcode: '230400', name: '鹤岗市', english: 'Hegang', level: 'city', parentAdcode: '230000', aliases: ['鹤岗'] },
   { adcode: '440100', name: '广州市', english: 'Guangzhou', level: 'city', parentAdcode: '440000', aliases: ['广州', 'guangzhou'] },
   { adcode: '440300', name: '深圳市', english: 'Shenzhen', level: 'city', parentAdcode: '440000', aliases: ['深圳', 'shenzhen'] },
   { adcode: '440600', name: '佛山市', english: 'Foshan', level: 'city', parentAdcode: '440000', aliases: ['佛山', 'foshan'] },
@@ -47,6 +48,7 @@ export const CHINA_ADMIN_INDEX: ChinaAdminEntry[] = [
   { adcode: '440303', name: '罗湖区', english: 'Luohu', level: 'district', parentAdcode: '440300', aliases: ['罗湖', '深圳罗湖', '深圳罗湖区', 'luohu'] },
   { adcode: '440304', name: '福田区', english: 'Futian', level: 'district', parentAdcode: '440300', aliases: ['福田', '深圳福田', '深圳福田区', 'futian'] },
   { adcode: '440305', name: '南山区', english: 'Nanshan', level: 'district', parentAdcode: '440300', aliases: ['南山', '南山区', '深圳南山', '深圳南山区', 'nanshan', 'nanshan shenzhen'] },
+  { adcode: '230404', name: '南山区', english: 'Nanshan, Hegang', level: 'district', parentAdcode: '230400', aliases: ['鹤岗南山', '鹤岗南山区'] },
   { adcode: '440306', name: '宝安区', english: 'Baoan', level: 'district', parentAdcode: '440300', aliases: ['宝安', '深圳宝安', 'baoan'] },
   { adcode: '440307', name: '龙岗区', english: 'Longgang', level: 'district', parentAdcode: '440300', aliases: ['龙岗', '深圳龙岗', 'longgang'] },
   { adcode: '440604', name: '禅城区', english: 'Chancheng', level: 'district', parentAdcode: '440600', aliases: ['禅城', '佛山禅城', 'chancheng'] },
