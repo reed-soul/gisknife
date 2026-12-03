@@ -4,7 +4,7 @@ English | [简体中文](./README.zh-CN.md)
 
 **The AI-native GIS Swiss Army Knife** — One Agent Skill + Dual-Engine CLI (Node/TS + Python `uvx`) + MCP Apps + A2UI 1.0 + WebMCP.
 
-The Skill teaches an agent to use a separately installed CLI. Most operations return a summary and a local file rather than sending a dataset to the model. **0.1.0 is a local release candidate, not a published package.** See the [release decision and installation matrix](docs/release/0.1.0.md).
+The Skill is routing and policy for a separately installed CLI. Most operations return a summary and a local file rather than sending a dataset to the model. **Current release: 0.2.0** (npm CLI `gisknife` & `@gisknife/*` packages paired with PyPI `gisknife-engine==0.1.0`). See [0.2.0 release notes](docs/release/0.2.0.md) and [0.1.0 release acceptance](docs/release/0.1.0.md).
 
 The first release focuses on processing files you already have: coordinate transforms, format conversion, inspection, and spatial analysis. **Online data fetching is Beta.** Availability and coverage depend on the provider. Check the source and its terms before reusing or distributing fetched data.
 
@@ -27,15 +27,24 @@ The first release focuses on processing files you already have: coordinate trans
 
 ## Quick Start
 
-### 1. Install as an Agent Skill
+### 1. Agent Skill (policy only)
 
 ```bash
-npx skills add . --agent codex  # from this checkout; installs instructions, not the CLI
+npx skills add reed-soul/gisknife --agent codex --skill gisknife --global --copy
+# from a clean checkout: npx skills add . --agent codex --skill gisknife --global --copy
 ```
 
-### 2. Local Workspace Development & CLI
+The Skill tells the agent which `gisknife` command to run and what must be in the summary. It does not convert files. Installing it does not install Node, the CLI, or `uv`.
 
-Requirements: Node.js 22.12+ (Node 24 recommended for source builds), `pnpm`, and [`uv`](https://docs.astral.sh/uv/) for the Python heavy engine. The Skill provides instructions; it does not install the CLI or `uv`.
+| Installed | Can produce GIS files |
+|---|---|
+| Skill only | No. The agent must stop and say `gisknife` is missing. |
+| Skill + CLI (`gisknife` / `gk`) | Yes, for local CRS, convert, QA, and HTML preview. |
+| Skill + CLI + [`uv`](https://docs.astral.sh/uv/) | Also heavy formats, Spatial SQL, [GeoLibre map and terrain](references/geolibre.md). First runs may download Python 3.12 and engines; source GIS files stay local. |
+
+### 2. CLI (runtime)
+
+Requirements: Node.js 22.12+ (Node 24 recommended for source builds), `pnpm`, and `uv` for Python-backed commands including map and terrain.
 
 Installing the tooling and initializing the engine or DuckDB extensions may require network access. Local file processing does not require fetching GIS data; the preview page still loads MapLibre and basemap tiles online.
 
@@ -71,6 +80,7 @@ gisknife convert ./parcels.geojson -o ./parcels.gpkg
 gisknife qa ./parcels.geojson --fix -o ./parcels_clean.geojson
 gisknife sql "SELECT name, ST_Area_Spheroid(geom) AS area_m2, geom FROM ST_Read('./parcels_clean.geojson')" -o ./areas.geojson
 gisknife preview ./parcels_clean.geojson -o ./parcels_preview.html --open
+gisknife map ./parcels_clean.geojson -o ./parcels.geolibre.json --title 'Parcels'
 ```
 
 ### Fetch online data (Beta)

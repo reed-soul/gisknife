@@ -9,6 +9,7 @@ to_native_path() {
   fi
 }
 
+here=$(cd "$(dirname "$0")" && pwd)
 packages=$(cd "${1:?Provide the directory made by pack-candidate.sh}" && pwd)
 if command -v sha256sum >/dev/null 2>&1; then
   (cd "$packages" && sha256sum --strict --check SHA256SUMS)
@@ -40,8 +41,13 @@ printf '%s\n' 'id,x,y' '样点,500000,2500000' '空行,,0' > survey.csv
     echo 'Expected GeoPackage conversion to fail without uv.' >&2
     exit 1
   fi
+  if "$node_bin" "$node_entry" map points.geojson -o missing.geolibre.json 2> missing-map-uv.json; then
+    echo 'Expected GeoLibre map to fail without uv.' >&2
+    exit 1
+  fi
 )
 test ! -e missing.gpkg
+test ! -e missing.geolibre.json
 
 wheels=("$packages"/*.whl)
 native_whl=$(to_native_path "${wheels[0]}")
@@ -101,7 +107,10 @@ assert.equal(points.length, 1)
 assert.equal(points[0].properties.id, '样点')
 assert.deepEqual(points[0].geometry.coordinates, [114, 22.5978229])
 assert.match(read('missing-uv.json').error, /uv is not installed/)
+assert.match(read('missing-map-uv.json').error, /uv is not installed/)
 assert.equal(read('doctor.json').pythonEngine.available, true)
+assert.match(String(read('doctor.json').geolibre.mapScript), /geolibre_map\.py$/)
+assert.match(String(read('doctor.json').geolibre.terrainScript), /geolibre_terrain\.py$/)
 const inspected = read('inspect.json')
 assert.equal(inspected.featureCount, 1)
 assert.deepEqual(inspected.bbox, [114, 22, 114.01, 22.01])
@@ -124,4 +133,5 @@ assert.equal(existsSync('sample_sumo/sample.tll.xml'), true)
 assert.equal(existsSync('sample.roadnet.geojson'), true)
 assert.equal(read('roadnet-validate.json').ok, true)
 JS
-echo 'PASS: installed CLI, CSV/CRS, GeoPackage, QA, SQL, preview and roadnet (no online map data).'
+bash "$here/smoke-geolibre-cli.sh" "$cli"
+echo 'PASS: installed CLI, CSV/CRS, GeoPackage, QA, SQL, preview, roadnet, map and terrain (no online map data).'

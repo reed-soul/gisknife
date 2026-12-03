@@ -28,6 +28,8 @@ describe('gisknife CLI', () => {
       'analyze',
       'sql',
       'preview',
+      'map',
+      'terrain',
       'pick',
       'roadnet',
       'mcp',
@@ -38,7 +40,7 @@ describe('gisknife CLI', () => {
   it('labels online data fetching as Beta in CLI help', () => {
     const program = buildProgram()
     const fetchCommand = program.commands.find(command => command.name() === 'fetch')!
-    expect(program.helpInformation()).toContain('Online Fetch (Beta)')
+    expect(program.helpInformation()).toMatch(/online fetch[\s\S]*roadnet are Beta/)
     expect(fetchCommand.description()).toContain('coverage depend on providers')
     expect(fetchCommand.commands.map(command => command.name())).toEqual(['boundary', 'osm'])
     for (const command of fetchCommand.commands) {

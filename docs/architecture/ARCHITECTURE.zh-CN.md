@@ -9,8 +9,8 @@
 2. **重环境型 MCP**：把几十上百个 Python 工具定义全塞进 LLM 上下文，而且强依赖本地复杂环境。
 
 `gisknife` 的核心解法坚持四条原则：
-- **薄 Skill + 渐进披露**：根目录仅放 1 个精简 [`SKILL.md`](../../SKILL.md)（< 200 行），只在需要时按需加载 [`references/*.md`](../../references/)。
-- **TS + Python `uvx` 双引擎**：高频轻量操作（点/CSV 坐标转换与 `4547`/`4526` 嗅探、多源数据拉取、轻格式互转、单文件 HTML 地图预览）全部在 Node/TS 毫秒级完成；重格式（SHP/GPKG/GeoParquet/FGB/DXF/GeoTIFF）、Overture S3 远程裁剪、DuckDB Spatial SQL 通过 JSON-stdio RPC 自动调度至 `uvx gisknife-engine`。
+- **薄 Skill + 渐进披露**：根目录仅放 1 个精简 [`SKILL.md`](../../SKILL.md)（< 200 行），只在需要时按需加载 [`references/*.md`](../../references/)。Skill 不执行 GIS；唯一运行时是 CLI。
+- **TS + Python `uvx` 双引擎**：高频轻量操作（点/CSV 坐标转换与 `4547`/`4526` 嗅探、多源数据拉取、轻格式互转、单文件 HTML 地图预览）全部在 Node/TS 毫秒级完成；重格式（SHP/GPKG/GeoParquet/FGB/DXF/GeoTIFF）、Overture S3 远程裁剪、DuckDB Spatial SQL 通过 JSON-stdio RPC 自动调度至 `uvx gisknife-engine`。GeoLibre 制图/地形是 CLI 子命令，通过封装的 `uv` 脚本执行；禁止从 Skill 目录直接跑这些脚本。
 - **大几何不进上下文（Compact-Envelope 铁律）**：空间数据一律写盘，CLI/MCP 只返回极简 JSON 摘要（`outputPath`、`crs`、`featureCount`、`bbox`、`geometryTypes`、`sampleProperties`、`warnings`、`source`、`complianceNote`）。
 - **零重服务端**：所有计算和文件均留在用户本地，浏览器只承担必要的“人机交互（框选/上传/视觉核验）”和 `gis.taoliapp.com` 高级制图交付。
 
