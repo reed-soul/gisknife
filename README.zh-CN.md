@@ -1,6 +1,6 @@
 # GISKnife
 
-[English](./README.md) | 简体中文
+[中文官网](https://reed-soul.github.io/gisknife/zh.html) · [运行样例](#用三行样例试一下) · [English](./README.md)
 
 GISKnife 是一个在本机整理 GIS 文件的开源命令行工具。给它一份测量点 CSV 和已知的坐标系，它能生成 GeoJSON、报告跳过了几行，还能输出一张 HTML 地图，方便检查点是否落在预期位置。相同的命令也可以交给脚本或编程助手执行。
 
@@ -21,6 +21,8 @@ npx --yes gisknife@0.1.0 preview survey.geojson -o survey.html
 ```
 
 坐标转换会报告 `transformedCount: 2` 和 `skippedCount: 1`。缺坐标的那行保留在 CSV 里，新坐标为空。`survey.geojson` 包含两个点，P1 的坐标为 `[114, 22.5978229]`。打开 `survey.html` 可以查看图层，文件内嵌了要素，显示时会联网加载 MapLibre 和底图。
+
+换成自己的 CSV 时，把 `--from` 设为数据来源记录的坐标系。如果坐标列叫 `easting` 和 `northing`，可以加上 `--x-col easting --y-col northing` 指定列名。其他输入格式见[坐标转换说明](./references/crs.md)。
 
 ## 安装到本机
 

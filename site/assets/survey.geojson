@@ -1,0 +1,39 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "P1",
+        "x": "500000",
+        "y": "2500000",
+        "wgs84_lon": "114",
+        "wgs84_lat": "22.5978229"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114,
+          22.5978229
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "P2",
+        "x": "501000",
+        "y": "2501000",
+        "wgs84_lon": "114.009726",
+        "wgs84_lat": "22.6068529"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114.009726,
+          22.6068529
+        ]
+      }
+    }
+  ]
+}

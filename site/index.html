@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f5ed" />
+    <meta
+      name="description"
+      content="Reproject survey CSVs, check geometries, and export GIS files with an open-source CLI. Try it with three rows."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="GISKnife — Prepare GIS files locally" />
+    <meta
+      property="og:description"
+      content="Reproject survey CSVs, check geometries, and export GIS files with an open-source CLI. Try it with three rows."
+    />
+    <meta property="og:url" content="https://reed-soul.github.io/gisknife/" />
+    <meta property="og:image" content="https://reed-soul.github.io/gisknife/assets/social.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://reed-soul.github.io/gisknife/" />
+    <link rel="alternate" hreflang="en" href="https://reed-soul.github.io/gisknife/" />
+    <link rel="alternate" hreflang="zh-CN" href="https://reed-soul.github.io/gisknife/zh.html" />
+    <link rel="icon" href="./assets/icon.png" type="image/png" />
+    <link rel="preload" href="./assets/chivo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./site.js" defer></script>
+    <title>GISKnife — Prepare GIS files locally</title>
+  </head>
+  <body data-copied="Copied" data-copy-error="Select the command and copy it manually.">
+    <a href="#main" class="skip">Skip to content</a>
+    <header class="site-header wrap">
+      <a href="./index.html" class="brand"
+        ><span class="mark" aria-hidden="true"><i></i><i></i></span>GISKnife</a
+      >
+      <nav aria-label="Main navigation">
+        <a href="#capabilities">Capabilities</a><a href="#demo">Example</a><a href="#install">Install</a>
+      </nav>
+      <div class="header-links">
+        <a href="./zh.html" lang="zh-CN" hreflang="zh-CN">中文</a
+        ><a href="https://github.com/reed-soul/gisknife"
+          >GitHub<span class="arrow" aria-hidden="true"></span
+        ></a>
+      </div>
+    </header>
+    <main id="main">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="intro">
+          <h1 id="hero-title"><span>From CSV</span> <span>to GIS files.</span></h1>
+          <p>
+            Reproject a survey CSV, check what was skipped, and export a map layer. GISKnife is an open-source
+            command-line tool that runs on your machine.
+          </p>
+          <div class="hero-links">
+            <a class="button" href="#demo">Try the example<span class="arrow" aria-hidden="true"></span></a
+            ><a class="text-link" href="#install">Install the CLI</a>
+          </div>
+          <p class="requirement">npm 0.1.0 · Node.js 22.12+</p>
+        </div>
+        <figure class="survey" data-ui>
+          <div class="figure-bar">
+            <span
+              ><i class="file-dot" aria-hidden="true"></i><span id="figure-file">survey.geojson</span></span
+            >
+            <div class="views" data-views hidden role="group" aria-label="Preview view">
+              <button
+                type="button"
+                data-view="csv"
+                data-file="survey.csv"
+                aria-controls="panel-csv"
+                aria-pressed="false"
+              >
+                CSV</button
+              ><button
+                type="button"
+                data-view="map"
+                data-file="survey.geojson"
+                aria-controls="panel-map"
+                aria-pressed="true"
+              >
+                Map</button
+              ><button
+                type="button"
+                data-view="report"
+                data-file="crs convert"
+                aria-controls="panel-report"
+                aria-pressed="false"
+              >
+                CLI report
+              </button>
+            </div>
+          </div>
+          <div id="panel-map" class="panel" data-panel="map">
+            <div class="map">
+              <img
+                src="./assets/survey-map.webp"
+                width="1040"
+                height="680"
+                fetchpriority="high"
+                alt="Terrain contours behind the two sample points"
+              />
+              <span class="map-coordinate">22.60° N / 114.00° E</span>
+              <span class="north" aria-label="North is up"><i aria-hidden="true"></i>N</span>
+              <div class="points" aria-label="Converted points" role="group">
+                <button
+                  type="button"
+                  class="point p1"
+                  data-point
+                  disabled
+                  data-coordinates="114.0000000, 22.5978229"
+                  aria-pressed="true"
+                >
+                  P1
+                </button>
+                <button
+                  type="button"
+                  class="point p2"
+                  data-point
+                  disabled
+                  data-coordinates="114.0097260, 22.6068529"
+                  aria-pressed="false"
+                >
+                  P2
+                </button>
+              </div>
+              <span class="map-credit"
+                ><a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
+                  >Mapzen Terrain</a
+                ></span
+              >
+            </div>
+            <div class="point-readout" aria-live="polite">
+              <strong data-point-label>P1</strong><span data-point-coordinates>114.0000000, 22.5978229</span>
+            </div>
+            <noscript
+              ><div class="point-readout">
+                <strong>P2</strong><span>114.0097260, 22.6068529</span>
+              </div></noscript
+            >
+          </div>
+          <div id="panel-csv" class="panel file-panel" data-panel="csv">
+            <table>
+              <caption>
+                Survey points · EPSG:4547
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">id</th>
+                  <th scope="col">x</th>
+                  <th scope="col">y</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">P1</th>
+                  <td>500000</td>
+                  <td>2500000</td>
+                </tr>
+                <tr>
+                  <th scope="row">P2</th>
+                  <td>501000</td>
+                  <td>2501000</td>
+                </tr>
+                <tr>
+                  <th scope="row">P3</th>
+                  <td class="missing">Missing</td>
+                  <td>2502000</td>
+                </tr>
+              </tbody>
+            </table>
+            <p>The source CRS is declared. Row P3 has no easting.</p>
+          </div>
+          <div id="panel-report" class="panel file-panel" data-panel="report">
+            <pre aria-label="Selected fields from CLI output"><code>{
+  "fromCrs": "EPSG:4547",
+  "toCrs": "EPSG:4326",
+  "rowCount": 3,
+  "transformedCount": 2,
+  "skippedCount": 1
+}</code></pre>
+            <p>Selected fields from the actual conversion report.</p>
+          </div>
+          <figcaption>Sample coordinates visualized from GISKnife output.</figcaption>
+        </figure>
+        <dl class="facts">
+          <div>
+            <dt>Input</dt>
+            <dd>EPSG:4547</dd>
+          </div>
+          <div>
+            <dt>Output</dt>
+            <dd>WGS84 · GeoJSON</dd>
+          </div>
+          <div>
+            <dt>Result</dt>
+            <dd>2 points · 1 skipped</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="capabilities" class="capabilities wrap" aria-labelledby="capabilities-title">
+        <div class="section-intro">
+          <h2 id="capabilities-title">What it does.</h2>
+          <p>Use the same commands at a terminal, in a batch script, or from a coding agent.</p>
+        </div>
+        <dl class="capability-list">
+          <div>
+            <dt>Transform coordinates</dt>
+            <dd>
+              Reproject points and CSV or GeoJSON files. Get warnings for common CGCS2000 zone-prefix and
+              axis-order mismatches.
+            </dd>
+            <dd class="format">EPSG · WGS84 · CGCS2000</dd>
+          </div>
+          <div>
+            <dt>Convert and check layers</dt>
+            <dd>
+              Convert formats, inspect extent and feature counts, and report geometry problems. Generate an
+              HTML map to check the result.
+            </dd>
+            <dd class="format">GeoJSON · CSV · KML · GPX</dd>
+          </div>
+          <div>
+            <dt>Analyze spatial data</dt>
+            <dd>
+              Buffer, clip, dissolve or join layers. Add uv for DuckDB Spatial SQL and files such as
+              GeoPackage, Shapefile and GeoParquet.
+            </dd>
+            <dd class="format">buffer · clip · spatial-join</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="demo" class="demo" aria-labelledby="demo-title">
+        <div class="wrap demo-inner">
+          <div>
+            <h2 id="demo-title">Try it with three rows.</h2>
+            <p>
+              Run the example with <code>sh</code> on macOS, Linux, or Git Bash on Windows. It creates a
+              temporary folder and writes a GeoJSON layer and an HTML map.
+            </p>
+            <div class="download-links">
+              <a class="button" href="./assets/run-example.sh" download
+                >Download run script<span class="down" aria-hidden="true"></span></a
+              ><a href="./assets/survey.csv" download>Input CSV</a
+              ><a href="./assets/survey.geojson" download>Output GeoJSON</a>
+            </div>
+          </div>
+          <div class="example-code" data-ui>
+            <div class="code-title"><span>terminal</span><span>Node.js 22.12+</span></div>
+            <div class="command" data-copy-block>
+              <code>sh run-example.sh</code
+              ><button type="button" class="copy" data-copy hidden>
+                <span class="copy-icon" aria-hidden="true"></span><span>Copy</span>
+              </button>
+            </div>
+            <div class="terminal-output">
+              <span>$</span> sh run-example.sh<br /><span> </span> transformedCount: 2<br /><span> </span>
+              skippedCount: 1<br /><span> </span> survey-wgs84.csv<br /><span> </span>
+              survey.geojson<br /><span> </span> survey.html
+            </div>
+            <p class="terminal-note">
+              Abbreviated output. Run in the download directory.
+              <a href="https://github.com/reed-soul/gisknife#try-it-with-three-rows"
+                >View the full commands</a
+              >
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="install" class="install wrap" aria-labelledby="install-title">
+        <div class="section-intro">
+          <h2 id="install-title">Make it part<br />of your workflow.</h2>
+          <p>Install the CLI first. Add the tools you need for your files.</p>
+        </div>
+        <ol class="install-list">
+          <li>
+            <div>
+              <h3>Install the CLI.</h3>
+              <p>The public package runs on Node.js 22.12 or later.</p>
+            </div>
+            <div class="command" data-copy-block>
+              <code>npm install -g gisknife@0.1.0</code
+              ><button type="button" class="copy" data-copy hidden>
+                <span class="copy-icon" aria-hidden="true"></span><span>Copy</span>
+              </button>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Add Python support when needed.</h3>
+              <p>
+                Install <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> for
+                GeoPackage, Shapefile, GeoParquet and spatial SQL. The first run downloads dependencies.
+              </p>
+            </div>
+            <div class="command" data-copy-block>
+              <code>gisknife doctor</code
+              ><button type="button" class="copy" data-copy hidden>
+                <span class="copy-icon" aria-hidden="true"></span><span>Copy</span>
+              </button>
+            </div>
+          </li>
+          <li>
+            <div>
+              <h3>Use it with Codex.</h3>
+              <p>
+                The optional Skill helps Codex choose a CLI command and check its output. For compatible MCP
+                clients, <code>gisknife mcp</code> starts a local stdio server.
+              </p>
+            </div>
+            <div class="command" data-copy-block>
+              <code>npx skills add reed-soul/gisknife --agent codex --skill gisknife --global --copy</code
+              ><button type="button" class="copy" data-copy hidden>
+                <span class="copy-icon" aria-hidden="true"></span><span>Copy</span>
+              </button>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="field" aria-labelledby="field-title">
+        <div class="wrap field-inner">
+          <div class="section-intro">
+            <h2 id="field-title">More to try<br />from source.</h2>
+            <p>
+              Build master for editable GeoLibre projects, DEM terrain derivatives, and OSM-to-SUMO road
+              networks.
+              <a
+                href="https://github.com/reed-soul/gisknife/tree/master#try-features-on-the-development-branch"
+                >Build from source<span class="arrow" aria-hidden="true"></span
+              ></a>
+            </p>
+          </div>
+          <div class="terrain-plates">
+            <figure>
+              <img
+                src="./assets/hillshade.webp"
+                width="620"
+                height="410"
+                loading="lazy"
+                alt="A hillshade raster of the same terrain"
+              />
+              <figcaption><span>Hillshade</span><code>terrain hillshade</code></figcaption>
+            </figure>
+            <figure>
+              <img
+                src="./assets/slope.webp"
+                width="620"
+                height="410"
+                loading="lazy"
+                alt="A slope raster of the same terrain"
+              />
+              <figcaption><span>Slope</span><code>terrain slope</code></figcaption>
+            </figure>
+          </div>
+          <p class="attribution">
+            Rendered from GeoTIFFs produced by GISKnife. Elevation data:
+            <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen Terrain</a>
+            (land elevation from USGS SRTM, bathymetry from NOAA ETOPO1).
+          </p>
+        </div>
+      </section>
+
+      <section class="questions wrap" aria-labelledby="questions-title">
+        <h2 id="questions-title">A few practical details.</h2>
+        <div>
+          <details>
+            <summary>Where do my files go?</summary>
+            <p>
+              Local conversions, geometry checks and exports read and write files on your machine.
+              Installation and the initial engine setup need network access. HTML previews embed your data and
+              load MapLibre and basemap tiles online, so share the HTML only if you can share its data.
+            </p>
+          </details>
+          <details>
+            <summary>What can online fetching return?</summary>
+            <p>
+              The CLI can request administrative boundaries and OSM or Overture data. Fetching is in beta.
+              Coverage and uptime depend on the source, especially for street boundaries. Check the returned
+              source and terms before reuse.
+            </p>
+          </details>
+          <details>
+            <summary>Which features need a source build?</summary>
+            <p>
+              Build <a href="https://github.com/reed-soul/gisknife/tree/master">master</a> to try editable
+              GeoLibre maps, DEM slope, aspect and hillshade, and local OSM road-network export to SUMO. These
+              commands will not appear in npm 0.1.0.
+            </p>
+          </details>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div class="footer-top">
+          <a href="./index.html" class="brand"
+            ><span class="mark" aria-hidden="true"><i></i><i></i></span>GISKnife</a
+          ><a href="https://github.com/reed-soul/gisknife/blob/master/LICENSE">MIT License</a
+          ><a href="https://github.com/reed-soul/gisknife/issues"
+            >Report an issue<span class="arrow" aria-hidden="true"></span
+          ></a>
+        </div>
+        <div class="footer-end">
+          <p>Open-source tools for local GIS work.</p>
+          <a href="#install" class="button">Get GISKnife<span class="arrow" aria-hidden="true"></span></a>
+        </div>
+      </div>
+    </footer>
+    <div class="visually-hidden" role="status" data-copy-status></div>
+  </body>
+</html>

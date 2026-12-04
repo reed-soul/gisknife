@@ -1,6 +1,6 @@
 # GISKnife
 
-English | [简体中文](./README.zh-CN.md)
+[Website](https://reed-soul.github.io/gisknife/) · [Try the example](#try-it-with-three-rows) · [简体中文](./README.zh-CN.md)
 
 GISKnife is an open-source CLI for preparing GIS files on your computer. Give it a CSV of survey points and a known coordinate system. It can make a GeoJSON layer, report how many rows it skipped, and write an HTML map for a quick check. The same commands work in a script or with a coding agent.
 
@@ -21,6 +21,8 @@ npx --yes gisknife@0.1.0 preview survey.geojson -o survey.html
 ```
 
 The first command reports `transformedCount: 2` and `skippedCount: 1`. The incomplete row stays in the CSV with empty output coordinates. `survey.geojson` contains two points, with P1 at `[114, 22.5978229]`. Open `survey.html` to see the layer. The file embeds the features and loads MapLibre and basemap tiles online.
+
+To use your own CSV, set `--from` to the coordinate system recorded by the data provider. If your columns have names such as `easting` and `northing`, you can select them explicitly with `--x-col easting --y-col northing`. See the [coordinate conversion reference](./references/crs.md) for accepted inputs.
 
 ## Install for regular use
 
