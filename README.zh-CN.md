@@ -1,8 +1,22 @@
 # GISKnife
 
-[中文官网](https://reed-soul.github.io/gisknife/zh.html) · [运行样例](#用三行样例试一下) · [English](./README.md)
+[中文官网](https://reed-soul.github.io/gisknife/zh.html) · [功能索引](#gis-工具箱) · [运行样例](#用三行样例试一下) · [English](./README.md)
 
-GISKnife 是一个在本机整理 GIS 文件的开源命令行工具。给它一份测量点 CSV 和已知的坐标系，它能生成 GeoJSON、报告跳过了几行，还能输出一张 HTML 地图，方便检查点是否落在预期位置。相同的命令也可以交给脚本或编程助手执行。
+GISKnife 是一把开源 GIS 瑞士军刀。你可以转坐标、换格式、修几何、做空间分析、取数和看地图。相同的命令可以在终端里跑、写进批处理脚本，也可以交给编程助手。命令把结果写到本地文件，并返回 JSON 摘要，方便检查结果或接着处理。
+
+## GIS 工具箱
+
+| 想做什么 | npm 0.1.0 的命令 |
+|---|---|
+| 查询坐标系，转换点坐标、CSV 或 GeoJSON | [`crs`](./references/crs.md) |
+| 转换 GeoJSON、CSV、KML、GPX 等矢量格式 | [`convert`](./references/convert-qa.md) |
+| 查看图层信息，检查和修复几何 | [`inspect`、`qa`](./references/convert-qa.md#commands) |
+| 做缓冲区、测量、叠加分析，或用 DuckDB 空间 SQL 查图层 | [`analyze`、`sql`](./references/analyze-sql.md) |
+| 获取行政边界、OpenStreetMap 或 Overture 数据（Beta） | [`fetch`](./references/fetch.md) |
+| 导出 HTML 地图，或在浏览器里选一个范围 | [`preview`、`pick`](./references/hitl-ui.md) |
+| 从 MCP 客户端调用 GIS 工具，或生成网页工作台的操作链接 | [`mcp`、`handoff`](./references/hitl-ui.md) |
+
+GeoPackage、Shapefile、GeoParquet、GeoTIFF 元数据查看和空间 SQL 需要 `uv`。可编辑的 GeoLibre 地图、DEM 坡度／坡向／山体阴影和 SUMO 路网可[从源码构建试用](#试用-master-上的新功能)。
 
 ## 用三行样例试一下
 
@@ -23,6 +37,18 @@ npx --yes gisknife@0.1.0 preview survey.geojson -o survey.html
 坐标转换会报告 `transformedCount: 2` 和 `skippedCount: 1`。缺坐标的那行保留在 CSV 里，新坐标为空。`survey.geojson` 包含两个点，P1 的坐标为 `[114, 22.5978229]`。打开 `survey.html` 可以查看图层，文件内嵌了要素，显示时会联网加载 MapLibre 和底图。
 
 换成自己的 CSV 时，把 `--from` 设为数据来源记录的坐标系。如果坐标列叫 `easting` 和 `northing`，可以加上 `--x-col easting --y-col northing` 指定列名。其他输入格式见[坐标转换说明](./references/crs.md)。
+
+### 检查样例点，生成缓冲区并导出 KML
+
+在刚才的目录继续运行，输入是上一步生成的 `survey.geojson`。
+
+```bash
+npx --yes gisknife@0.1.0 qa survey.geojson
+npx --yes gisknife@0.1.0 analyze buffer survey.geojson --distance 500 -o buffers.geojson
+npx --yes gisknife@0.1.0 convert buffers.geojson -o buffers.kml
+```
+
+几何检查会报告两个有效点。分析命令在每个点周围生成一个 500 米缓冲区，再把两个面导出到 `buffers.kml`。
 
 ## 安装到本机
 

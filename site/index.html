@@ -3,16 +3,16 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f5f5ed" />
+    <meta name="theme-color" content="#f2f6f3" />
     <meta
       name="description"
-      content="Reproject survey CSVs, check geometries, and export GIS files with an open-source CLI. Try it with three rows."
+      content="An open-source GIS toolkit for reprojection, file conversion, geometry repair, spatial analysis, online data and maps."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="GISKnife — Prepare GIS files locally" />
+    <meta property="og:title" content="GISKnife — A Swiss Army knife for GIS" />
     <meta
       property="og:description"
-      content="Reproject survey CSVs, check geometries, and export GIS files with an open-source CLI. Try it with three rows."
+      content="An open-source GIS toolkit for reprojection, file conversion, geometry repair, spatial analysis, online data and maps."
     />
     <meta property="og:url" content="https://reed-soul.github.io/gisknife/" />
     <meta property="og:image" content="https://reed-soul.github.io/gisknife/assets/social.png" />
@@ -26,7 +26,7 @@
     <link rel="preload" href="./assets/chivo.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="./style.css" />
     <script src="./site.js" defer></script>
-    <title>GISKnife — Prepare GIS files locally</title>
+    <title>GISKnife — A Swiss Army knife for GIS</title>
   </head>
   <body data-copied="Copied" data-copy-error="Select the command and copy it manually.">
     <a href="#main" class="skip">Skip to content</a>
@@ -47,13 +47,13 @@
     <main id="main">
       <section class="hero wrap" aria-labelledby="hero-title">
         <div class="intro">
-          <h1 id="hero-title"><span>From CSV</span> <span>to GIS files.</span></h1>
+          <h1 id="hero-title"><span>A Swiss Army</span> <span>knife for GIS.</span></h1>
           <p>
-            Reproject a survey CSV, check what was skipped, and export a map layer. GISKnife is an open-source
-            command-line tool that runs on your machine.
+            Reproject coordinates, convert and repair layers, run spatial analysis, fetch data, and preview
+            maps. GISKnife is an open-source CLI you can run locally, script, or use from a coding agent.
           </p>
           <div class="hero-links">
-            <a class="button" href="#demo">Try the example<span class="arrow" aria-hidden="true"></span></a
+            <a class="button" href="#capabilities">Explore the tools<span class="arrow" aria-hidden="true"></span></a
             ><a class="text-link" href="#install">Install the CLI</a>
           </div>
           <p class="requirement">npm 0.1.0 · Node.js 22.12+</p>
@@ -181,7 +181,7 @@
 }</code></pre>
             <p>Selected fields from the actual conversion report.</p>
           </div>
-          <figcaption>Sample coordinates visualized from GISKnife output.</figcaption>
+          <figcaption>Example workflow: reproject a survey CSV and check the result on a map.</figcaption>
         </figure>
         <dl class="facts">
           <div>
@@ -201,33 +201,53 @@
 
       <section id="capabilities" class="capabilities wrap" aria-labelledby="capabilities-title">
         <div class="section-intro">
-          <h2 id="capabilities-title">What it does.</h2>
-          <p>Use the same commands at a terminal, in a batch script, or from a coding agent.</p>
+          <h2 id="capabilities-title">The GIS toolkit</h2>
+          <p>These commands ship in npm 0.1.0. For editable maps, DEM tools and SUMO export, see <a href="#source-tools">the source build</a>.</p>
         </div>
         <dl class="capability-list">
           <div>
             <dt>Transform coordinates</dt>
             <dd>
-              Reproject points and CSV or GeoJSON files. Get warnings for common CGCS2000 zone-prefix and
-              axis-order mismatches.
+              Look up coordinate systems and reproject points, CSVs or GeoJSON. Work with WGS84, CGCS2000,
+              UTM, GCJ-02 and BD-09, with warnings for common survey axis-order and zone-prefix mismatches.
             </dd>
-            <dd class="format">EPSG · WGS84 · CGCS2000</dd>
+            <dd><a href="https://github.com/reed-soul/gisknife/blob/master/references/crs.md"><code>crs</code></a></dd>
           </div>
           <div>
-            <dt>Convert and check layers</dt>
+            <dt>Convert file formats</dt>
             <dd>
-              Convert formats, inspect extent and feature counts, and report geometry problems. Generate an
-              HTML map to check the result.
+              Work with GeoJSON, CSV, KML, GPX, WKT and TopoJSON. Add <code>uv</code> for Shapefile, GeoPackage,
+              GeoParquet, FlatGeobuf and DXF.
             </dd>
-            <dd class="format">GeoJSON · CSV · KML · GPX</dd>
+            <dd><a href="https://github.com/reed-soul/gisknife/blob/master/references/convert-qa.md"><code>convert</code></a></dd>
+          </div>
+          <div>
+            <dt>Inspect and repair</dt>
+            <dd>Read the CRS hint, extent, feature count and geometry types. Flag topology issues and repair supported problems. Inspect GeoTIFF metadata with <code>uv</code>.</dd>
+            <dd><a href="https://github.com/reed-soul/gisknife/blob/master/references/convert-qa.md#commands"><code>inspect</code> · <code>qa</code></a></dd>
           </div>
           <div>
             <dt>Analyze spatial data</dt>
             <dd>
-              Buffer, clip, dissolve or join layers. Add uv for DuckDB Spatial SQL and files such as
-              GeoPackage, Shapefile and GeoParquet.
+              Buffer points in metres, measure features, intersect or dissolve polygons, and generate grids.
+              Add <code>uv</code> for clipping, spatial joins and DuckDB Spatial SQL.
             </dd>
-            <dd class="format">buffer · clip · spatial-join</dd>
+            <dd><a href="https://github.com/reed-soul/gisknife/blob/master/references/analyze-sql.md"><code>analyze</code> · <code>sql</code></a></dd>
+          </div>
+          <div>
+            <dt>Fetch map data</dt>
+            <dd>Look up administrative boundaries or extract OpenStreetMap and Overture features for an area. Fetching is in Beta and coverage depends on the provider.</dd>
+            <dd><a href="https://github.com/reed-soul/gisknife/blob/master/references/fetch.md"><code>fetch</code></a></dd>
+          </div>
+          <div>
+            <dt>Preview maps and pick areas</dt>
+            <dd>Write an HTML map to check a layer, or open a local browser picker to draw a bounding box or polygon and save it as GeoJSON.</dd>
+            <dd><a href="https://github.com/reed-soul/gisknife/blob/master/references/hitl-ui.md"><code>preview</code> · <code>pick</code></a></dd>
+          </div>
+          <div>
+            <dt>Use GIS from an agent</dt>
+            <dd>Give a compatible client access to GIS tools over local MCP, or generate a workbench recipe link for a browser workflow.</dd>
+            <dd><a href="https://github.com/reed-soul/gisknife/blob/master/references/hitl-ui.md#3-mcp-server--mcp-apps-iomodelcontextprotocolui"><code>mcp</code> · <code>handoff</code></a></dd>
           </div>
         </dl>
       </section>
@@ -267,6 +287,13 @@
               >
             </p>
           </div>
+          <div class="example-next">
+            <h3>Make a 500 m buffer around each point</h3>
+            <p>Use the <a href="./assets/survey.geojson" download>sample GeoJSON</a> in your current directory. With the CLI installed, check the layer, create two buffer polygons, then export both to KML.</p>
+          </div>
+          <pre class="example-code example-commands"><code>gisknife qa survey.geojson
+gisknife analyze buffer survey.geojson --distance 500 -o buffers.geojson
+gisknife convert buffers.geojson -o buffers.kml</code></pre>
         </div>
       </section>
 
@@ -321,19 +348,35 @@
         </ol>
       </section>
 
-      <section class="field" aria-labelledby="field-title">
+      <section id="source-tools" class="field" aria-labelledby="field-title">
         <div class="wrap field-inner">
           <div class="section-intro">
-            <h2 id="field-title">More to try<br />from source.</h2>
+            <h2 id="field-title">Build from source</h2>
             <p>
-              Build master for editable GeoLibre projects, DEM terrain derivatives, and OSM-to-SUMO road
-              networks.
+              Try these commands with a build of <code>master</code>.
               <a
                 href="https://github.com/reed-soul/gisknife/tree/master#try-features-on-the-development-branch"
-                >Build from source<span class="arrow" aria-hidden="true"></span
+                >Build instructions<span class="arrow" aria-hidden="true"></span
               ></a>
             </p>
           </div>
+          <dl class="capability-list source-capabilities">
+            <div>
+              <dt>Make an editable map</dt>
+              <dd>Turn local GeoJSON layers into a GeoLibre project with styling and an optional classified legend. Requires <code>uv</code>.</dd>
+              <dd><a href="https://github.com/reed-soul/gisknife/blob/master/references/geolibre.md#create-an-editable-map"><code>map</code></a></dd>
+            </div>
+            <div>
+              <dt>Derive terrain rasters</dt>
+              <dd>Calculate slope, aspect or hillshade from a projected DEM GeoTIFF. Requires <code>uv</code>.</dd>
+              <dd><a href="https://github.com/reed-soul/gisknife/blob/master/references/geolibre.md#derive-terrain-from-a-dem"><code>terrain</code></a></dd>
+            </div>
+            <div>
+              <dt>Build simulation road networks</dt>
+              <dd>Build and validate a road network from local OSM data, preserving supported signals and turn restrictions, and export to SUMO plain XML. Roadnet is in Beta.</dd>
+              <dd><a href="https://github.com/reed-soul/gisknife/blob/master/references/roadnet.md"><code>roadnet</code></a></dd>
+            </div>
+          </dl>
           <div class="terrain-plates">
             <figure>
               <img

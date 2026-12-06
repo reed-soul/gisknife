@@ -1,8 +1,22 @@
 # GISKnife
 
-[Website](https://reed-soul.github.io/gisknife/) · [Try the example](#try-it-with-three-rows) · [简体中文](./README.zh-CN.md)
+[Website](https://reed-soul.github.io/gisknife/) · [Toolbox](#toolbox) · [Try the example](#try-it-with-three-rows) · [简体中文](./README.zh-CN.md)
 
-GISKnife is an open-source CLI for preparing GIS files on your computer. Give it a CSV of survey points and a known coordinate system. It can make a GeoJSON layer, report how many rows it skipped, and write an HTML map for a quick check. The same commands work in a script or with a coding agent.
+GISKnife is an open-source Swiss Army knife for GIS. Reproject coordinates, convert and repair layers, run spatial analysis, fetch data, and check the result on a map. Use the same CLI from a terminal, a batch script, or a coding agent. Commands write GIS files to your machine and return JSON summaries you can check or pass to the next step.
+
+## Toolbox
+
+| What you need to do | Commands in npm 0.1.0 |
+|---|---|
+| Look up coordinate systems and reproject points, CSV or GeoJSON | [`crs`](./references/crs.md) |
+| Convert GeoJSON, CSV, KML, GPX and other vector formats | [`convert`](./references/convert-qa.md) |
+| Inspect layers and check or repair geometries | [`inspect`, `qa`](./references/convert-qa.md#commands) |
+| Buffer, measure or overlay features, or query layers with DuckDB Spatial | [`analyze`, `sql`](./references/analyze-sql.md) |
+| Get administrative boundaries, OpenStreetMap or Overture data (Beta) | [`fetch`](./references/fetch.md) |
+| Preview a layer in HTML or draw an area in a browser | [`preview`, `pick`](./references/hitl-ui.md) |
+| Call GIS tools from an MCP client or send a recipe to the web workbench | [`mcp`, `handoff`](./references/hitl-ui.md) |
+
+GeoPackage, Shapefile, GeoParquet, GeoTIFF inspection and Spatial SQL require `uv`. [Build from source](#try-features-on-the-development-branch) for editable GeoLibre maps, DEM slope/aspect/hillshade and SUMO road networks.
 
 ## Try it with three rows
 
@@ -23,6 +37,18 @@ npx --yes gisknife@0.1.0 preview survey.geojson -o survey.html
 The first command reports `transformedCount: 2` and `skippedCount: 1`. The incomplete row stays in the CSV with empty output coordinates. `survey.geojson` contains two points, with P1 at `[114, 22.5978229]`. Open `survey.html` to see the layer. The file embeds the features and loads MapLibre and basemap tiles online.
 
 To use your own CSV, set `--from` to the coordinate system recorded by the data provider. If your columns have names such as `easting` and `northing`, you can select them explicitly with `--x-col easting --y-col northing`. See the [coordinate conversion reference](./references/crs.md) for accepted inputs.
+
+### Check, buffer and export the sample points
+
+Run these in the same directory, using the `survey.geojson` you just created.
+
+```bash
+npx --yes gisknife@0.1.0 qa survey.geojson
+npx --yes gisknife@0.1.0 analyze buffer survey.geojson --distance 500 -o buffers.geojson
+npx --yes gisknife@0.1.0 convert buffers.geojson -o buffers.kml
+```
+
+The geometry check reports two valid points. The analysis writes one 500 m buffer around each point, and the export puts both polygons in `buffers.kml`.
 
 ## Install for regular use
 

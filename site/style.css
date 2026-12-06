@@ -68,6 +68,7 @@ code, pre { font-family: var(--mono); }
 .hero { display: grid; grid-template-columns: minmax(0, .87fr) minmax(0, 1.13fr); column-gap: clamp(2.25rem, 4.5vw, 4.75rem); align-items: center; padding-top: clamp(1.75rem, 4vw, 4.5rem); }
 .intro { padding-bottom: 1rem; }
 .intro h1 { font-size: clamp(2.65rem, 1rem + 5vw, 6rem); }
+:lang(en) .intro h1 { font-size: clamp(2.45rem, 5.4vw, 5.5rem); }
 .intro h1 span { display: block; }
 .intro > p:not(.requirement) { max-width: 37ch; margin-top: clamp(1.2rem, 2.25vw, 1.9rem); font-size: clamp(1.0625rem, .94rem + .35vw, 1.25rem); }
 .hero-links { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem 1.45rem; margin-top: 1.85rem; }
@@ -117,10 +118,11 @@ code, pre { font-family: var(--mono); }
 .capabilities, .install { padding-block: var(--section-gap); }
 .section-intro { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); align-items: end; gap: 1.35rem 2.75rem; margin-bottom: 2.2rem; }
 .section-intro p { max-width: 44ch; font-size: clamp(1.0625rem, .98rem + .35vw, 1.2rem); }
-.capability-list > div { display: grid; grid-template-columns: minmax(0, .73fr) minmax(0, 1.2fr) minmax(0, .62fr); align-items: baseline; gap: .75rem 1.65rem; padding: 1.45rem 0; border-top: 1px solid var(--line); }
+.capability-list > div { display: grid; grid-template-columns: minmax(0, .73fr) minmax(0, 1.5fr) minmax(0, .52fr); align-items: baseline; gap: .75rem 1.65rem; padding: 1.45rem 0; border-top: 1px solid var(--line); }
 .capability-list > div:last-child { border-bottom: 1px solid var(--line); }
 .capability-list dt, .install-list h3 { font-size: clamp(1.15rem, .92rem + .45vw, 1.45rem); font-weight: 600; line-height: 1.18; letter-spacing: -.02em; }
-.format { font: .8125rem/1.6 var(--mono); color: var(--muted); }
+.capability-list a { color: var(--green-deep); }
+.source-capabilities { margin-bottom: 2.2rem; }
 .demo { background: var(--green-deep); color: var(--light); }
 .demo-inner { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 5.5rem); align-items: center; padding-block: clamp(3.5rem, 7vw, 6.5rem); }
 .demo h2 { max-width: 13ch; }
@@ -129,6 +131,8 @@ code, pre { font-family: var(--mono); }
 .demo .button, .site-footer .button { color: var(--ink); background: var(--accent); }
 .demo .button:hover, .site-footer .button:hover { background: #ebf8c7; }
 .example-code { background: #101f19; border-radius: .45rem; padding: clamp(1rem, 2.2vw, 1.75rem); }
+.example-next h3 { font-size: clamp(1.35rem, 1rem + 1vw, 1.85rem); line-height: 1.2; }
+.example-commands { margin: 0; color: var(--accent); font-size: .875rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 .code-title { display: flex; justify-content: space-between; gap: 1rem; font: .8125rem var(--mono); color: #c1d5c6; margin-bottom: 1rem; }
 .command { display: flex; align-items: center; justify-content: space-between; gap: 1rem; background: var(--panel); border-radius: .3rem; padding: .35rem .38rem .35rem .9rem; min-width: 0; }
 .command code { color: var(--green-deep); font-size: .875rem; overflow-wrap: anywhere; }
@@ -180,6 +184,7 @@ code, pre { font-family: var(--mono); }
   .hero { grid-template-columns: minmax(0,1fr); row-gap: 1.35rem; padding-top: 1.8rem; }
   .intro { padding-bottom: .4rem; }
   .intro h1 { font-size: clamp(2.45rem, 1rem + 6.7vw, 5.5rem); }
+  :lang(en) .intro h1 { font-size: clamp(2.45rem, 1rem + 6.7vw, 5.5rem); }
   .intro h1 span { white-space: normal; }
   .hero-links { margin-top: 1.2rem; }
   .requirement { margin-top: .75rem; }
@@ -187,6 +192,8 @@ code, pre { font-family: var(--mono); }
   .facts > div { display: grid; gap: .15rem; }
   .facts dd { font-size: .8125rem; }
   .section-intro, .demo-inner, .questions { grid-template-columns: minmax(0,1fr); }
+  .demo-inner { row-gap: 1.5rem; }
+  .example-next { margin-top: 1.25rem; }
   .capability-list > div { grid-template-columns: minmax(0,1fr); gap: .5rem; padding-block: 1.2rem; }
   .install-list li { grid-template-columns: minmax(0,1fr); }
   .demo h2, .questions h2 { max-width: none; text-align: start; text-wrap: wrap; }
