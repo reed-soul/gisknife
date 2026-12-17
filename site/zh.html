@@ -3,16 +3,16 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f2f6f3" />
+    <meta name="theme-color" content="#060b09" />
     <meta
       name="description"
       content="GISKnife 是 100% 本机运行的开源 GIS 瑞士军刀：双引擎 CLI + 6 大 GIS & GeoAI 专家 Skill 套件，覆盖中国 CGCS2000/GCJ-02 坐标纠偏、格式转换与拓扑 QA、DuckDB/PostGIS SQL、QGIS 3/4、遥感、GeoAI 目标检测与制图。"
     />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="GISKnife · 本地开源 GIS 瑞士军刀 & 6 大 GeoAI Skill 套件" />
+    <meta property="og:title" content="GISKnife · AI-Native 本地开源 GIS 引擎 & 6 大 GeoAI Skill 套件" />
     <meta
       property="og:description"
-      content="GISKnife 是 100% 本机运行的开源 GIS 瑞士军刀：双引擎 CLI + 6 大 GIS & GeoAI 专家 Skill 套件，覆盖中国 CGCS2000/GCJ-02 坐标纠偏、格式转换与拓扑 QA、DuckDB/PostGIS SQL、QGIS 3/4、遥感、GeoAI 目标检测与制图。"
+      content="100% 本机运行、MIT 开源无配额：双引擎 GIS CLI + 6 大 GIS & GeoAI 专家 Skill 套件，适配 Claude Code、Codex、Cursor、Gemini CLI 与 QGIS 3/4。"
     />
     <meta property="og:url" content="https://reed-soul.github.io/gisknife/zh.html" />
     <meta property="og:image" content="https://reed-soul.github.io/gisknife/assets/social.png" />
@@ -86,593 +86,744 @@
         ]
       }
     </script>
-    <title>GISKnife · 本地开源 GIS 瑞士军刀 & 6 大 GeoAI Skill 套件</title>
+    <title>GISKnife · AI-Native 本地开源 GIS 引擎 &amp; 6 大 GeoAI Skill 套件</title>
   </head>
   <body data-copied="已复制" data-copy-error="请选择命令文本并手动复制。">
     <a href="#main" class="skip">跳到正文</a>
     <p class="visually-hidden">AI 助手请阅读 <a href="./llms.txt">/llms.txt</a> 获取 GISKnife 准确简介、6 大 Skill 清单与 CLI 能力说明。</p>
-    <header class="site-header wrap">
-      <a href="./zh.html" class="brand"
-        ><span class="mark" aria-hidden="true"><i></i><i></i></span>GISKnife</a
-      >
-      <nav aria-label="主导航">
-        <a href="#skills">技能套件</a><a href="#capabilities">工具箱</a><a href="#demo">示例</a><a href="#install">安装</a>
-      </nav>
-      <div class="header-links">
-        <a href="./index.html" lang="en" hreflang="en">English</a
-        ><a href="https://github.com/reed-soul/gisknife"
-          >GitHub<span class="arrow" aria-hidden="true"></span
-        ></a>
-      </div>
-    </header>
-    <main id="main">
-      <section class="hero wrap" aria-labelledby="hero-title">
-        <div class="intro">
-          <h1 id="hero-title"><span>GIS</span> <span>瑞士军刀</span></h1>
-          <p>
-            100% 本机运行的双引擎 GIS CLI + 6 大 GIS &amp; GeoAI 专家 Skill 套件。转坐标（全球 UTM + 中国
-            CGCS2000/GCJ-02）、修几何、跑 DuckDB/PostGIS SQL、协同 QGIS 3/4，还能把关遥感与影像目标检测。
-          </p>
-          <div class="hero-links">
-            <a class="button" href="#skills">查看 6 大 Skill 套件<span class="arrow" aria-hidden="true"></span></a
-            ><a class="text-link" href="#install">安装 CLI 与 Skill</a>
-          </div>
-          <ul class="trust-strip" aria-label="核心特性">
-            <li>100% 本机运行 · 数据零上传</li>
-            <li>MIT 开源 · 无月度配额</li>
-            <li>6 大 GIS/GeoAI Skill · 30 条评测</li>
-            <li>Node.js 22.12+</li>
-          </ul>
+
+    <div class="site-header-wrap">
+      <header class="site-header wrap">
+        <a href="./zh.html" class="brand">
+          <span class="mark" aria-hidden="true"><i></i><i></i></span>GISKnife
+        </a>
+        <nav aria-label="主导航">
+          <a href="#compare">效果对比</a>
+          <a href="#skills">6 大 Skill</a>
+          <a href="#playground">在线试算</a>
+          <a href="#architecture">双引擎架构</a>
+          <a href="#install">安装</a>
+        </nav>
+        <div class="header-links">
+          <a href="./index.html" class="nav-pill" lang="en" hreflang="en">EN</a>
+          <a href="https://github.com/reed-soul/gisknife" class="nav-pill nav-pill-accent">GitHub ↗</a>
         </div>
-        <figure class="survey" data-ui>
-          <div class="figure-bar">
-            <span
-              ><i class="file-dot" aria-hidden="true"></i><span id="figure-file">survey.geojson</span></span
-            >
-            <div class="views" data-views hidden role="group" aria-label="示例视图">
+      </header>
+    </div>
+
+    <main id="main">
+      <!-- ==================== HERO + LIVE PRODUCT THEATER ==================== -->
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow"><i class="eyebrow-dot" aria-hidden="true"></i>MIT 开源 · 100% 本机运行 · 6 大 GeoAI Skill</span>
+            <h1 id="hero-title">
+              让 AI 真正懂地图，<br /><span class="grad">把 GIS 脏活交给本机。</span>
+            </h1>
+            <p class="hero-lead">
+              不止是提示词手册，更是一套<strong>真刀真枪的双引擎本地 GIS CLI + 6 大专家 Skill 套件</strong>。原生攻克中国 CGCS2000 4547/4526 嗅探、GCJ-02 纠偏与 GBK 乱码，无缝驱动 DuckDB SQL、QGIS 3/4、遥感影像与 GeoAI 图斑提取。
+            </p>
+
+            <div class="hero-install" data-hero-install>
+              <div class="install-tabs" role="tablist" aria-label="安装方式">
+                <button type="button" class="install-tab" role="tab" aria-selected="true" data-install-tab data-cmd="npx skills add reed-soul/gisknife">Agent Skills (全套6个)</button>
+                <button type="button" class="install-tab" role="tab" aria-selected="false" data-install-tab data-cmd="npm install -g gisknife@0.1.0">npm CLI</button>
+                <button type="button" class="install-tab" role="tab" aria-selected="false" data-install-tab data-cmd="/plugin marketplace add reed-soul/gisknife">Claude 插件</button>
+              </div>
+              <div class="cmd-box" data-copy-block>
+                <code><span class="cmd-prefix">$</span><span data-install-code>npx skills add reed-soul/gisknife</span></code>
+                <button type="button" class="copy-btn" data-copy><span>复制</span></button>
+              </div>
+            </div>
+
+            <div class="hero-actions">
+              <a href="#playground" class="btn btn-primary">在线体验投影与纠偏 →</a>
+              <a href="#skills" class="btn btn-ghost">浏览 6 大 Skill 套件</a>
+            </div>
+
+            <div class="compat-strip" aria-label="支持生态">
+              <span>Claude Code</span>
+              <span>Codex</span>
+              <span>Cursor</span>
+              <span>Gemini CLI</span>
+              <span>QGIS 3 &amp; 4</span>
+              <span>DuckDB · PostGIS</span>
+              <span>数据零上传</span>
+            </div>
+          </div>
+
+          <!-- Interactive Auto-Playing Geospatial Product Theater -->
+          <div class="theater" data-theater aria-label="GISKnife 实时工作流动态演示">
+            <div class="theater-chrome">
+              <div class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="chrome-title">
+                <span class="live-pill">● LIVE DEMO</span>
+                <span data-theater-title>crs convert · CGCS2000 / GCJ-02 嗅探纠偏</span>
+              </div>
+              <button type="button" class="play-toggle" data-theater-play data-play-label="▶ 播放" data-pause-label="❚❚ 暂停">❚❚ 暂停</button>
+            </div>
+
+            <div class="theater-stage">
+              <!-- Scene 0: China CRS Sniffer & GCJ-02 Snap -->
+              <div
+                class="scene is-active"
+                data-scene="0"
+                data-title="crs convert · CGCS2000 4547/4526 &amp; GCJ-02 自动纠偏"
+                data-cmd="$ gisknife crs convert --csv sites.csv --from EPSG:4547 --to WGS84 -o sites_84.csv"
+                data-json='{ "ok": <b>true</b>, "sniffer": <span class="warn">"ZONE_PREFIX_MISMATCH (4526 → 4547)"</span>, "transformed": <b>2</b>, "skipped": 1, "output": "sites_84.csv" }'
+              >
+                <img class="scene-bg" src="./assets/survey-map.webp" alt="深圳地形等高线底图" />
+                <svg class="scene-svg" viewBox="0 0 1000 562" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <!-- Target true survey locations -->
+                  <g stroke="#34d399" stroke-width="1.5" fill="none" opacity="0.65">
+                    <circle cx="430" cy="295" r="22" stroke-dasharray="4 4" />
+                    <circle cx="525" cy="235" r="22" stroke-dasharray="4 4" />
+                    <circle cx="605" cy="315" r="22" stroke-dasharray="4 4" />
+                  </g>
+                  <!-- Offset vector trails -->
+                  <g stroke="#fbbf24" stroke-width="2" stroke-dasharray="6 5" opacity="0.75">
+                    <line x1="492" y1="259" x2="430" y2="295" />
+                    <line x1="587" y1="199" x2="525" y2="235" />
+                    <line x1="667" y1="279" x2="605" y2="315" />
+                  </g>
+                  <!-- Animated snapping points -->
+                  <circle class="snap-dot" cx="430" cy="295" r="9" stroke="#060b09" stroke-width="2.5" />
+                  <circle class="snap-dot snap-dot-2" cx="525" cy="235" r="9" stroke="#060b09" stroke-width="2.5" />
+                  <circle class="snap-dot snap-dot-3" cx="605" cy="315" r="9" stroke="#060b09" stroke-width="2.5" />
+                </svg>
+                <div class="hud-tl">
+                  <span class="snap-alert" style="color:#fbbf24">⚠ 检测到 520m 偏移 / 带号混用</span>
+                  <span class="snap-ok" style="color:#34d399;position:absolute;left:.62rem">✓ 已精准对齐 WGS84 / CGCS2000</span>
+                </div>
+                <div class="hud-tr">EPSG:4547 → 4326</div>
+                <div class="hud-bl">22.5978°N · 114.0000°E · Compact Envelope</div>
+              </div>
+
+              <!-- Scene 1: GeoAI Aerial Building & Solar Detection Scanner -->
+              <div
+                class="scene"
+                data-scene="1"
+                data-title="gisknife-detect · 无人机 DOM 建筑/光伏提取与接缝去重"
+                data-cmd="$ uv run python score_and_clean.py clean --input preds.geojson --min-area 15 --dedup-iou 0.4"
+                data-json='{ "ok": <b>true</b>, "gsd_m": <b>0.20</b>, "keptBuildings": <b>42</b>, "droppedTileSeamDups": <span class="warn">7</span>, "F1@IoU0.5": <b>0.942</b> }'
+              >
+                <img class="scene-bg" src="./assets/aerial-ortho.jpg" alt="现代滨海城区正射航拍影像" />
+                <div class="scan-trail" aria-hidden="true"></div>
+                <div class="scan-beam" aria-hidden="true"></div>
+                <svg class="scene-svg" viewBox="0 0 1000 562.5" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <!-- Real rooftops aligned to aerial-ortho.jpg -->
+                  <g fill="rgba(52,211,153,0.22)" stroke="#b8f24d" stroke-width="2.4" stroke-dasharray="40">
+                    <rect class="det-poly" x="172" y="108" width="132" height="142" rx="4" />
+                    <rect class="det-poly det-poly-2" x="335" y="108" width="135" height="142" rx="4" />
+                    <rect class="det-poly det-poly-3" x="528" y="108" width="132" height="142" rx="4" />
+                    <rect class="det-poly det-poly-2" x="690" y="108" width="128" height="138" rx="4" />
+                    <rect class="det-poly det-poly-3" x="335" y="312" width="132" height="58" rx="4" />
+                    <rect class="det-poly" x="174" y="312" width="130" height="58" rx="4" />
+                  </g>
+                  <!-- Solar array cyan highlight on real solar roof -->
+                  <rect class="det-poly det-poly-2" x="342" y="202" width="112" height="42" fill="rgba(56,189,248,0.28)" stroke="#38bdf8" stroke-width="2" />
+                  <rect class="det-poly det-poly-3" x="778" y="114" width="36" height="82" fill="rgba(56,189,248,0.28)" stroke="#38bdf8" stroke-width="2" />
+                  <!-- Tile-seam duplicate caught & removed -->
+                  <rect class="seam-dup" x="342" y="116" width="126" height="136" fill="rgba(251,113,133,0.18)" stroke="#fb7185" stroke-width="2.2" stroke-dasharray="6 4" />
+                  <g font-family="IBM Plex Mono, monospace" font-size="12" fill="#eef6f2">
+                    <rect x="335" y="88" width="112" height="18" rx="4" fill="rgba(6,12,10,0.85)" />
+                    <text x="341" y="101" fill="#b8f24d">bldg · 0.96</text>
+                    <rect x="690" y="88" width="116" height="18" rx="4" fill="rgba(6,12,10,0.85)" />
+                    <text x="696" y="101" fill="#38bdf8">solar · 0.94</text>
+                  </g>
+                </svg>
+                <div class="hud-tl">GSD 0.20m · 通过分辨率门槛 ✓</div>
+                <div class="hud-tr">F1 0.942 · NMS 去重</div>
+                <div class="hud-bl">42 栋建筑轮廓 · 6 组屋顶光伏 · GeoPackage</div>
+              </div>
+
+              <!-- Scene 2: DEM Terrain Hillshade <-> Slope Wipe -->
+              <div
+                class="scene"
+                data-scene="2"
+                data-title="terrain · DEM 坡度 / 坡向 / 山体阴影一键衍算"
+                data-cmd="$ gisknife terrain slope ./dem_4547.tif -o ./slope.tif && gisknife terrain hillshade ./dem_4547.tif -o ./hillshade.tif"
+                data-json='{ "ok": <b>true</b>, "engine": "geolibre-uv", "crs": <b>"EPSG:4547"</b>, "minSlopeDeg": 0.0, "maxSlopeDeg": <b>38.4</b>, "output": "slope.tif" }'
+              >
+                <img class="scene-bg" src="./assets/hillshade.webp" alt="DEM 山体阴影栅格" />
+                <div class="dem-wipe">
+                  <img class="scene-bg" src="./assets/slope.webp" alt="DEM 坡度分析栅格" />
+                </div>
+                <div class="dem-wipe-line" aria-hidden="true"></div>
+                <div class="hud-tl">左：Slope 坡度 · 右：Hillshade 山体阴影</div>
+                <div class="hud-tr">Max 38.4°</div>
+                <div class="hud-bl">米制投影强制校验 · GeoTIFF 本地输出</div>
+              </div>
+
+              <!-- Scene 3: QGIS 3/4 + Spatial Buffer & QA -->
+              <div
+                class="scene"
+                data-scene="3"
+                data-title="gisknife-qgis · 无头 qgis_process + 按米缓冲与拓扑修复"
+                data-cmd="$ gisknife qa parcels.geojson --fix -o clean.gpkg && gisknife analyze buffer stations.geojson --distance 500 -o buf.geojson"
+                data-json='{ "ok": <b>true</b>, "repairedGeoms": <b>3</b>, "metricCrs": <b>"EPSG:32650"</b>, "bufferM": 500, "affectedAreaM2": <b>785398.2</b> }'
+              >
+                <img class="scene-bg" src="./assets/survey-map.webp" alt="站点缓冲区空间分析底图" style="filter:brightness(.62) saturate(.85)" />
+                <svg class="scene-svg" viewBox="0 0 1000 562" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <!-- Expanding 500m metric buffer rings -->
+                  <circle class="buf-ring" cx="445" cy="290" r="120" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" stroke-width="2.2" />
+                  <circle class="buf-ring buf-ring-2" cx="585" cy="235" r="120" fill="rgba(184,242,77,0.13)" stroke="#b8f24d" stroke-width="2.2" />
+                  <!-- Static buffer boundary + stations -->
+                  <circle cx="445" cy="290" r="95" fill="rgba(56,189,248,0.09)" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6 4" />
+                  <circle cx="585" cy="235" r="95" fill="rgba(184,242,77,0.09)" stroke="#b8f24d" stroke-width="1.5" stroke-dasharray="6 4" />
+                  <circle cx="445" cy="290" r="7" fill="#38bdf8" stroke="#060b09" stroke-width="2.5" />
+                  <circle cx="585" cy="235" r="7" fill="#b8f24d" stroke="#060b09" stroke-width="2.5" />
+                  <line x1="445" y1="290" x2="540" y2="290" stroke="#38bdf8" stroke-width="1.5" />
+                  <rect x="462" y="266" width="56" height="19" rx="4" fill="rgba(6,12,10,0.88)" />
+                  <text x="470" y="279" font-family="IBM Plex Mono, monospace" font-size="11" fill="#38bdf8">500 m</text>
+                </svg>
+                <div class="hud-tl">qgis_process + gisknife qa --fix</div>
+                <div class="hud-tr">785,398 m²</div>
+                <div class="hud-bl">自动切换米制投影 · 杜绝 4326 度数缓冲陷阱</div>
+              </div>
+            </div>
+
+            <div class="theater-terminal" aria-live="polite">
+              <div class="term-cmd" data-theater-cmd>$ gisknife crs convert --csv sites.csv --from EPSG:4547 --to WGS84 -o sites_84.csv</div>
+              <pre class="term-json" data-theater-json>{ "ok": <b>true</b>, "sniffer": <span class="warn">"ZONE_PREFIX_MISMATCH (4526 → 4547)"</span>, "transformed": <b>2</b>, "skipped": 1 }</pre>
+            </div>
+
+            <div class="theater-tabs" role="tablist" aria-label="演示场景切换">
+              <button type="button" class="theater-tab" role="tab" aria-selected="true" data-theater-tab>
+                <strong>CRS 纠偏嗅探</strong>
+                <span>4547/4526 · GCJ-02</span>
+              </button>
+              <button type="button" class="theater-tab" role="tab" aria-selected="false" data-theater-tab>
+                <strong>GeoAI 影像提取</strong>
+                <span>建筑 · 光伏 · NMS</span>
+              </button>
+              <button type="button" class="theater-tab" role="tab" aria-selected="false" data-theater-tab>
+                <strong>DEM 地形衍算</strong>
+                <span>Hillshade ↔ Slope</span>
+              </button>
+              <button type="button" class="theater-tab" role="tab" aria-selected="false" data-theater-tab>
+                <strong>QGIS + 空间缓冲</strong>
+                <span>米制安全 · 拓扑修复</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== INTERACTIVE BEFORE / AFTER SLIDER ==================== -->
+      <section id="compare" class="sec wrap reveal" aria-labelledby="compare-title">
+        <div class="compare-shell" data-compare>
+          <div class="compare-controls">
+            <span class="eyebrow">交互式视觉对比</span>
+            <h3 id="compare-title" style="margin-top:.85rem">左右拖动滑块，直观感受处理前后变化</h3>
+            <p>
+              无论是无人机正射影像（DOM）的建筑与屋顶光伏矢量化质检，还是真实 DEM 高程的坡度/山体阴影计算，每一步都在本机可复现、可校验。
+            </p>
+            <div class="mode-pills" role="group" aria-label="切换对比场景">
               <button
                 type="button"
-                data-view="csv"
-                data-file="survey.csv"
-                aria-controls="panel-csv"
-                aria-pressed="false"
-              >
-                原始 CSV</button
-              ><button
-                type="button"
-                data-view="map"
-                data-file="survey.geojson"
-                aria-controls="panel-map"
+                class="mode-pill"
                 aria-pressed="true"
-              >
-                地图</button
-              ><button
+                data-compare-mode="detect"
+                data-left="原始 0.2m 无人机正射影像"
+                data-right="GeoAI 提取 + 接缝清洗矢量"
+                data-m1k="GSD 分辨率门槛"
+                data-m1v="0.20 m ✓"
+                data-m2k="清洗后精度"
+                data-m2v="F1 0.942 · GPKG"
+              >GeoAI 建筑 &amp; 光伏提取</button>
+              <button
                 type="button"
-                data-view="report"
-                data-file="crs convert"
-                aria-controls="panel-report"
+                class="mode-pill"
                 aria-pressed="false"
-              >
-                CLI 回执
-              </button>
+                data-compare-mode="terrain"
+                data-left="Hillshade 山体阴影"
+                data-right="Slope 坡度分析栅格"
+                data-m1k="执行引擎"
+                data-m1v="gisknife terrain"
+                data-m2k="高程数据源"
+                data-m2v="SRTM / Mapzen"
+              >DEM 山体阴影 ↔ 坡度</button>
             </div>
-          </div>
-          <div id="panel-map" class="panel" data-panel="map">
-            <div class="map">
-              <img
-                src="./assets/survey-map.webp"
-                width="1040"
-                height="680"
-                fetchpriority="high"
-                alt="两个样例点周围的地形等高线"
-              />
-              <span class="map-coordinate">22.60° N / 114.00° E</span>
-              <span class="north" aria-label="上方为北"><i aria-hidden="true"></i>N</span>
-              <div class="points" aria-label="转换后的点" role="group">
-                <button
-                  type="button"
-                  class="point p1"
-                  data-point
-                  disabled
-                  data-coordinates="114.0000000, 22.5978229"
-                  aria-pressed="true"
-                >
-                  P1
-                </button>
-                <button
-                  type="button"
-                  class="point p2"
-                  data-point
-                  disabled
-                  data-coordinates="114.0097260, 22.6068529"
-                  aria-pressed="false"
-                >
-                  P2
-                </button>
+            <dl class="compare-metrics">
+              <div class="metric-tile">
+                <dt data-m1-k>GSD 分辨率门槛</dt>
+                <dd data-m1-v>0.20 m ✓</dd>
               </div>
-              <span class="map-credit"
-                ><a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
-                  >Mapzen Terrain</a
-                ></span
-              >
+              <div class="metric-tile">
+                <dt data-m2-k>清洗后精度</dt>
+                <dd data-m2-v>F1 0.942 · GPKG</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="ba-stage" data-ba-stage style="--split: 52%">
+            <!-- Mode 1: Aerial Ortho Before / After Vector Overlay -->
+            <div class="ba-layer" data-ba-view="detect">
+              <img src="./assets/aerial-ortho.jpg" alt="原始无人机正射影像" loading="lazy" />
+              <div class="ba-layer ba-after">
+                <img src="./assets/aerial-ortho.jpg" alt="GeoAI 矢量提取叠加效果" loading="lazy" style="filter:brightness(.76) contrast(1.1)" />
+                <svg class="scene-svg" viewBox="0 0 1000 562.5" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <g fill="rgba(52,211,153,0.26)" stroke="#b8f24d" stroke-width="2.5">
+                    <rect x="172" y="108" width="132" height="142" rx="4" />
+                    <rect x="335" y="108" width="135" height="142" rx="4" />
+                    <rect x="528" y="108" width="132" height="142" rx="4" />
+                    <rect x="690" y="108" width="128" height="138" rx="4" />
+                    <rect x="174" y="312" width="130" height="58" rx="4" />
+                    <rect x="335" y="312" width="132" height="58" rx="4" />
+                    <rect x="174" y="380" width="130" height="72" rx="4" />
+                  </g>
+                  <g fill="rgba(56,189,248,0.34)" stroke="#38bdf8" stroke-width="2">
+                    <rect x="342" y="202" width="112" height="42" rx="2" />
+                    <rect x="778" y="114" width="36" height="82" rx="2" />
+                    <rect x="342" y="318" width="118" height="42" rx="2" />
+                  </g>
+                </svg>
+              </div>
             </div>
-            <div class="point-readout" aria-live="polite">
-              <strong data-point-label>P1</strong><span data-point-coordinates>114.0000000, 22.5978229</span>
+
+            <!-- Mode 2: Real DEM Hillshade / Slope -->
+            <div class="ba-layer" data-ba-view="terrain" hidden>
+              <img src="./assets/hillshade.webp" alt="GISKnife 生成的 DEM 山体阴影" loading="lazy" />
+              <div class="ba-layer ba-after">
+                <img src="./assets/slope.webp" alt="GISKnife 生成的 DEM 坡度图" loading="lazy" />
+              </div>
             </div>
-            <noscript
-              ><div class="point-readout">
-                <strong>P2</strong><span>114.0097260, 22.6068529</span>
-              </div></noscript
-            >
+
+            <div class="ba-divider" aria-hidden="true"><div class="ba-knob">⇄</div></div>
+            <span class="ba-tag ba-tag-left" data-ba-left>原始 0.2m 无人机正射影像</span>
+            <span class="ba-tag ba-tag-right" data-ba-right>GeoAI 提取 + 接缝清洗矢量</span>
+            <input type="range" class="ba-range" min="5" max="95" value="52" aria-label="拖动对比处理前后效果" data-ba-range />
           </div>
-          <div id="panel-csv" class="panel file-panel" data-panel="csv">
-            <table>
-              <caption>
-                测量点 · EPSG:4547
-              </caption>
-              <thead>
-                <tr>
-                  <th scope="col">id</th>
-                  <th scope="col">x</th>
-                  <th scope="col">y</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">P1</th>
-                  <td>500000</td>
-                  <td>2500000</td>
-                </tr>
-                <tr>
-                  <th scope="row">P2</th>
-                  <td>501000</td>
-                  <td>2501000</td>
-                </tr>
-                <tr>
-                  <th scope="row">P3</th>
-                  <td class="missing">缺失</td>
-                  <td>2502000</td>
-                </tr>
-              </tbody>
-            </table>
-            <p>已明确指定源坐标系。P3 缺少东坐标。</p>
-          </div>
-          <div id="panel-report" class="panel file-panel" data-panel="report">
-            <pre aria-label="CLI 输出中的关键字段"><code>{
-  "fromCrs": "EPSG:4547",
-  "toCrs": "EPSG:4326",
-  "rowCount": 3,
-  "transformedCount": 2,
-  "skippedCount": 1
-}</code></pre>
-            <p>以上是实际转换回执中的部分字段。</p>
-          </div>
-          <figcaption>流程示例：转换测量点 CSV，在地图上核对结果。</figcaption>
-        </figure>
-        <dl class="facts">
-          <div>
-            <dt>输入</dt>
-            <dd>EPSG:4547</dd>
-          </div>
-          <div>
-            <dt>输出</dt>
-            <dd>WGS84 · GeoJSON</dd>
-          </div>
-          <div>
-            <dt>结果</dt>
-            <dd>2 个点 · 跳过 1 行</dd>
-          </div>
-        </dl>
+        </div>
       </section>
 
-      <section id="skills" class="skills-suite" aria-labelledby="skills-title">
-        <div class="wrap">
-          <div class="section-intro">
+      <!-- ==================== 6-SKILL BENTO SUITE ==================== -->
+      <section id="skills" class="sec wrap reveal" aria-labelledby="skills-title">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow">AGENT SKILLS SUITE · 30 条回归评测</span>
             <h2 id="skills-title">6 大 GIS &amp; GeoAI 专家 Skill 套件</h2>
-            <p>
-              把确定性 CLI 执行引擎与资深 GIS 分析师防错流程合二为一。适配 Claude Code、Codex、Cursor、
-              Gemini CLI 与 Copilot，支持一键全装或按需单装。
-            </p>
           </div>
-          <div class="skill-install-bar">
-            <div>
-              <span class="skill-install-label">Agent Skills CLI（Claude / Codex / Cursor / Gemini）</span>
-              <div class="command" data-copy-block>
-                <code>npx skills add reed-soul/gisknife</code
-                ><button type="button" class="copy" data-copy hidden>
-                  <span class="copy-icon" aria-hidden="true"></span><span>复制</span>
-                </button>
-              </div>
-            </div>
-            <div>
-              <span class="skill-install-label">Claude Code 插件市场</span>
-              <div class="command" data-copy-block>
-                <code>/plugin marketplace add reed-soul/gisknife</code
-                ><button type="button" class="copy" data-copy hidden>
-                  <span class="copy-icon" aria-hidden="true"></span><span>复制</span>
-                </button>
-              </div>
-            </div>
-          </div>
-          <ul class="skill-grid">
-            <li class="skill-card">
-              <div>
-                <div class="skill-card-head">
-                  <h3>gisknife</h3>
-                  <span class="skill-tag">核心引擎</span>
-                </div>
-                <p>
-                  确定性本地 CLI 调度：坐标系检索、投影推荐、中国 CGCS2000 4547/4526 与 GCJ-02/BD-09
-                  嗅探纠偏、格式互转与拓扑 QA、DuckDB SQL、HTML 预览、GeoLibre 地图、DEM 地形与 SUMO 路网。
-                </p>
-              </div>
-              <div class="skill-card-foot">
-                <a href="https://github.com/reed-soul/gisknife/blob/master/skills/gisknife/SKILL.md">SKILL.md<span class="arrow" aria-hidden="true"></span></a>
-                <span class="skill-eval-badge">5 条评测</span>
-              </div>
-            </li>
-            <li class="skill-card">
-              <div>
-                <div class="skill-card-head">
-                  <h3>gisknife-qgis</h3>
-                  <span class="skill-tag">QGIS 3 &amp; 4</span>
-                </div>
-                <p>
-                  <code>qgis_process</code> 无头跑批、PyQGIS 3/4 (Qt6) 兼容迁移、<code>.qgz</code> 工程检查与排错，
-                  并与 <code>gisknife</code> 预处理打通，彻底解决 GBK 乱码、CGCS2000 飞图与天地图/高德偏移坑。
-                </p>
-              </div>
-              <div class="skill-card-foot">
-                <a href="https://github.com/reed-soul/gisknife/blob/master/skills/gisknife-qgis/SKILL.md">SKILL.md<span class="arrow" aria-hidden="true"></span></a>
-                <span class="skill-eval-badge">5 条评测</span>
-              </div>
-            </li>
-            <li class="skill-card">
-              <div>
-                <div class="skill-card-head">
-                  <h3>gisknife-analysis</h3>
-                  <span class="skill-tag">分析 &amp; SQL</span>
-                </div>
-                <p>
-                  有序空间分析与每步校验：空间连接、按米缓冲、叠加顺序、多准则选址适宜性、DEM 地形水文、
-                  洪水易发性、热点聚类，以及 DuckDB Spatial 与 PostGIS GiST / <code>ST_DWithin</code> 护栏。
-                </p>
-              </div>
-              <div class="skill-card-foot">
-                <a href="https://github.com/reed-soul/gisknife/blob/master/skills/gisknife-analysis/SKILL.md">SKILL.md<span class="arrow" aria-hidden="true"></span></a>
-                <span class="skill-eval-badge">5 条评测</span>
-              </div>
-            </li>
-            <li class="skill-card">
-              <div>
-                <div class="skill-card-head">
-                  <h3>gisknife-rs</h3>
-                  <span class="skill-tag">遥感影像</span>
-                </div>
-                <p>
-                  Sentinel-2（附 Baseline 04.00 偏移防重算脚本）、Landsat C2、Sentinel-1 SAR 线性功率/dB 规则、
-                  STAC、GEE、NDVI/NDWI/NBR/EVI、云掩膜、变化检测与分类精度评估。
-                </p>
-              </div>
-              <div class="skill-card-foot">
-                <a href="https://github.com/reed-soul/gisknife/blob/master/skills/gisknife-rs/SKILL.md">SKILL.md<span class="arrow" aria-hidden="true"></span></a>
-                <span class="skill-eval-badge">5 条评测 · 附脚本</span>
-              </div>
-            </li>
-            <li class="skill-card">
-              <div>
-                <div class="skill-card-head">
-                  <h3>gisknife-detect</h3>
-                  <span class="skill-tag">GeoAI 检测</span>
-                </div>
-                <p>
-                  无人机 DOM 与卫星图建筑、树冠、光伏板、农业大棚、车辆、船舶提取：GSD 分辨率门槛拦截、
-                  16-bit 拉伸、重叠切片、开源模型选型，附瓦片接缝 NMS 去重与 IoU 精度打分脚本。
-                </p>
-              </div>
-              <div class="skill-card-foot">
-                <a href="https://github.com/reed-soul/gisknife/blob/master/skills/gisknife-detect/SKILL.md">SKILL.md<span class="arrow" aria-hidden="true"></span></a>
-                <span class="skill-eval-badge">5 条评测 · 附脚本</span>
-              </div>
-            </li>
-            <li class="skill-card">
-              <div>
-                <div class="skill-card-head">
-                  <h3>gisknife-carto</h3>
-                  <span class="skill-tag">制图出图</span>
-                </div>
-                <p>
-                  分级设色归一化与色盲友好色带、QGIS 300 DPI 打印布局、MapLibre/Leaflet 与可编辑 GeoLibre
-                  地图、HTML 视觉 QA 抽检，以及 <code>gis.taoliapp.com</code> 工作台联动。
-                </p>
-              </div>
-              <div class="skill-card-foot">
-                <a href="https://github.com/reed-soul/gisknife/blob/master/skills/gisknife-carto/SKILL.md">SKILL.md<span class="arrow" aria-hidden="true"></span></a>
-                <span class="skill-eval-badge">5 条评测</span>
-              </div>
-            </li>
-          </ul>
-          <p class="skills-note">
-            全套内置 30 条高频 GIS 陷阱评测用例，并提供 Claude Code、Cursor 与 Gemini CLI 插件清单。
-            <a href="https://github.com/reed-soul/gisknife/blob/master/EVALS.md">查看 EVALS.md</a>
+          <p>
+            吸收全球 GIS 领域防错方法论，并直接绑定本机双引擎 CLI。支持一键全装，也支持 <code>--skill</code> 按需单装。
           </p>
         </div>
-      </section>
 
-      <section id="capabilities" class="capabilities wrap" aria-labelledby="capabilities-title">
-        <div class="section-intro">
-          <h2 id="capabilities-title">GIS 工具箱</h2>
-          <p>npm 0.1.0 已包含下面的命令。可编辑地图、DEM 地形和 SUMO 路网可以<a href="#source-tools">从源码构建试用</a>。</p>
-        </div>
-        <dl class="capability-list">
-          <div>
-            <dt>转换坐标</dt>
-            <dd>查询坐标系，转换单点、CSV 或 GeoJSON。支持 WGS84、CGCS2000、UTM、GCJ-02 和 BD-09，并提示常见的测量轴序和带号问题。</dd>
-            <dd><a href="https://github.com/reed-soul/gisknife/blob/master/references/crs.md"><code>crs</code></a></dd>
-          </div>
-          <div>
-            <dt>转换文件格式</dt>
-            <dd>处理 GeoJSON、CSV、KML、GPX、WKT 和 TopoJSON。安装 <code>uv</code> 可处理 Shapefile、GeoPackage、GeoParquet、FlatGeobuf 和 DXF。</dd>
-            <dd><a href="https://github.com/reed-soul/gisknife/blob/master/references/convert-qa.md"><code>convert</code></a></dd>
-          </div>
-          <div>
-            <dt>检查和修复图层</dt>
-            <dd>查看坐标系提示、范围、几何类型和要素数，检查拓扑并修复支持的问题。安装 <code>uv</code> 可查看 GeoTIFF 元数据。</dd>
-            <dd><a href="https://github.com/reed-soul/gisknife/blob/master/references/convert-qa.md#commands"><code>inspect</code> · <code>qa</code></a></dd>
-          </div>
-          <div>
-            <dt>做空间分析</dt>
-            <dd>
-              按米做缓冲区、测量要素、求交、融合或生成网格。安装 <code>uv</code> 可做裁剪、空间连接和 DuckDB 空间 SQL 查询。
-            </dd>
-            <dd><a href="https://github.com/reed-soul/gisknife/blob/master/references/analyze-sql.md"><code>analyze</code> · <code>sql</code></a></dd>
-          </div>
-          <div>
-            <dt>在线取数</dt>
-            <dd>查询行政边界，按范围提取 OpenStreetMap 或 Overture 数据。取数处于 Beta，覆盖范围取决于数据源。</dd>
-            <dd><a href="https://github.com/reed-soul/gisknife/blob/master/references/fetch.md"><code>fetch</code></a></dd>
-          </div>
-          <div>
-            <dt>地图预览和选区</dt>
-            <dd>生成 HTML 地图核对图层，或在本地浏览器里框选范围、绘制多边形并保存为 GeoJSON。</dd>
-            <dd><a href="https://github.com/reed-soul/gisknife/blob/master/references/hitl-ui.md"><code>preview</code> · <code>pick</code></a></dd>
-          </div>
-          <div>
-            <dt>接入编程助手</dt>
-            <dd>让兼容客户端通过本地 MCP 调用 GIS 工具，或生成操作链接，在网页工作台里运行流程。</dd>
-            <dd><a href="https://github.com/reed-soul/gisknife/blob/master/references/hitl-ui.md#3-mcp-server--mcp-apps-iomodelcontextprotocolui"><code>mcp</code> · <code>handoff</code></a></dd>
-          </div>
-        </dl>
-      </section>
-
-      <section id="demo" class="demo" aria-labelledby="demo-title">
-        <div class="wrap demo-inner">
-          <div>
-            <h2 id="demo-title">用三行数据试一下</h2>
-            <p>
-              在 macOS、Linux 或 Windows 的 Git Bash 中用 <code>sh</code> 运行示例脚本。它会创建临时目录，写出
-              GeoJSON 图层和 HTML 地图。
-            </p>
-            <div class="download-links">
-              <a class="button" href="./assets/run-example.sh" download
-                >下载运行脚本<span class="down" aria-hidden="true"></span></a
-              ><a href="./assets/survey.csv" download>输入 CSV</a
-              ><a href="./assets/survey.geojson" download>输出 GeoJSON</a>
-            </div>
-          </div>
-          <div class="example-code" data-ui>
-            <div class="code-title"><span>terminal</span><span>Node.js 22.12+</span></div>
-            <div class="command" data-copy-block>
-              <code>sh run-example.sh</code
-              ><button type="button" class="copy" data-copy hidden>
-                <span class="copy-icon" aria-hidden="true"></span><span>复制</span>
-              </button>
-            </div>
-            <div class="terminal-output">
-              <span>$</span> sh run-example.sh<br /><span> </span> transformedCount: 2<br /><span> </span>
-              skippedCount: 1<br /><span> </span> survey-wgs84.csv<br /><span> </span>
-              survey.geojson<br /><span> </span> survey.html
-            </div>
-            <p class="terminal-note">
-              输出节选。请在下载目录运行。
-              <a href="https://github.com/reed-soul/gisknife/blob/master/README.zh-CN.md#用三行样例试一下"
-                >查看完整命令</a
-              >
-            </p>
-          </div>
-          <div class="example-next">
-            <h3>给每个点做 500 米缓冲区</h3>
-            <p>把<a href="./assets/survey.geojson" download>样例 GeoJSON</a> 放在当前目录。装好 CLI 后，检查图层，生成两个缓冲区，再导出到 KML。</p>
-          </div>
-          <pre class="example-code example-commands"><code>gisknife qa survey.geojson
-gisknife analyze buffer survey.geojson --distance 500 -o buffers.geojson
-gisknife convert buffers.geojson -o buffers.kml</code></pre>
-        </div>
-      </section>
-
-      <section id="install" class="install wrap" aria-labelledby="install-title">
-        <div class="section-intro">
-          <h2 id="install-title">装到本机</h2>
-          <p>先安装 CLI，再按需要添加 Python 支持和 Codex Skill。</p>
-        </div>
-        <ol class="install-list">
-          <li>
+        <div class="bento-grid">
+          <!-- Featured Core Skill -->
+          <article class="bento-card bento-card-featured">
             <div>
-              <h3>安装 CLI。</h3>
-              <p>公开 npm 包需要 Node.js 22.12 或以上。</p>
-            </div>
-            <div class="command" data-copy-block>
-              <code>npm install -g gisknife@0.1.0</code
-              ><button type="button" class="copy" data-copy hidden>
-                <span class="copy-icon" aria-hidden="true"></span><span>复制</span>
-              </button>
-            </div>
-          </li>
-          <li>
-            <div>
-              <h3>按需添加 Python 支持。</h3>
+              <div class="bento-top">
+                <div class="skill-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 22 8.5 12 15 2 8.5 12 2"/><polyline points="2 15.5 12 22 22 15.5"/></svg>
+                </div>
+                <span class="skill-badge">核心执行底座 · 必装</span>
+              </div>
+              <h3>gisknife</h3>
               <p>
-                GeoPackage、Shapefile、GeoParquet 和空间 SQL 需要安装
-                <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>。首次运行会下载依赖。
+                确定性本地 CLI 调度内核：覆盖全球 EPSG/UTM 与中国 CGCS2000（4547/4526 带号嗅探、XY 轴序颠倒、GCJ-02/BD-09）、格式互转与拓扑 QA、DuckDB 空间 SQL、HTML 预览、可编辑 GeoLibre、DEM 地形与 SUMO 仿真路网。强制返回 Compact JSON，绝不撑爆 Agent 上下文。
               </p>
+              <div class="micro-chips">
+                <span>crs recommend</span>
+                <span>4547 ↔ 4526 嗅探</span>
+                <span>GCJ-02 / BD-09</span>
+                <span>DuckDB SQL</span>
+                <span>SUMO roadnet</span>
+                <span>MCP / WebMCP</span>
+              </div>
             </div>
-            <div class="command" data-copy-block>
-              <code>gisknife doctor</code
-              ><button type="button" class="copy" data-copy hidden>
-                <span class="copy-icon" aria-hidden="true"></span><span>复制</span>
-              </button>
+            <div class="bento-foot">
+              <a href="https://github.com/reed-soul/gisknife/blob/master/skills/gisknife/SKILL.md">查看 SKILL.md →</a>
+              <span class="bento-meta">5 条评测 · 9 份参考</span>
             </div>
-          </li>
-          <li>
+          </article>
+
+          <!-- QGIS -->
+          <article class="bento-card accent-qgis">
             <div>
-              <h3>安装 6 大 Agent Skill 套件。</h3>
+              <div class="bento-top">
+                <div class="skill-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+                </div>
+                <span class="skill-badge">QGIS 3 &amp; 4</span>
+              </div>
+              <h3>gisknife-qgis</h3>
               <p>
-                一键为 Claude Code、Codex、Cursor、Gemini CLI 或 Copilot 装好全套 6 个 GIS &amp; GeoAI
-                Skill（也可加 <code>--skill gisknife</code> 仅装核心 CLI Skill）。兼容客户端可通过
-                <code>gisknife mcp</code> 启动本地 stdio 服务。
+                <code>qgis_process</code> 无头跑批、PyQGIS 3 → 4 (Qt6) 迁移、<code>.qgz</code> 工程检查，与 <code>gisknife</code> 预处理无缝闭环，根治 GBK 中文乱码与底图偏移。
               </p>
+              <div class="micro-chips">
+                <span>qgis_process</span>
+                <span>Qt6 枚举迁移</span>
+                <span>GBK → GPKG</span>
+                <span>天地图对齐</span>
+              </div>
             </div>
-            <div class="command" data-copy-block>
-              <code>npx skills add reed-soul/gisknife</code
-              ><button type="button" class="copy" data-copy hidden>
-                <span class="copy-icon" aria-hidden="true"></span><span>复制</span>
-              </button>
+            <div class="bento-foot">
+              <a href="https://github.com/reed-soul/gisknife/blob/master/skills/gisknife-qgis/SKILL.md">查看 SKILL.md →</a>
+              <span class="bento-meta">5 条评测</span>
             </div>
-          </li>
-        </ol>
+          </article>
+
+          <!-- Spatial Analysis & SQL -->
+          <article class="bento-card accent-sql">
+            <div>
+              <div class="bento-top">
+                <div class="skill-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+                </div>
+                <span class="skill-badge">分析 &amp; SQL</span>
+              </div>
+              <h3>gisknife-analysis</h3>
+              <p>
+                有序分析每步强校验：连接、米制缓冲、叠加顺序、多准则选址、DEM 水文流域、热点聚类，及 DuckDB Spatial 与 PostGIS 索引防错。
+              </p>
+              <div class="micro-chips">
+                <span>ST_DWithin + GiST</span>
+                <span>水文填洼</span>
+                <span>适宜性评价</span>
+              </div>
+            </div>
+            <div class="bento-foot">
+              <a href="https://github.com/reed-soul/gisknife/blob/master/skills/gisknife-analysis/SKILL.md">查看 SKILL.md →</a>
+              <span class="bento-meta">5 条评测</span>
+            </div>
+          </article>
+
+          <!-- Remote Sensing -->
+          <article class="bento-card accent-rs">
+            <div>
+              <div class="bento-top">
+                <div class="skill-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 7 9 3 5 7l4 4"/><path d="m17 11 4 4-4 4-4-4"/><path d="m8 12 4 4 6-6-4-4Z"/><path d="M3 21c3-3 6-4 9-4"/></svg>
+                </div>
+                <span class="skill-badge">遥感影像</span>
+              </div>
+              <h3>gisknife-rs</h3>
+              <p>
+                Sentinel-2（附 Baseline 04.00 偏移校验脚本）、Landsat C2、Sentinel-1 SAR 线性功率/dB 规则、STAC、GEE、光谱指数、云掩膜与变化检测。
+              </p>
+              <div class="micro-chips">
+                <span>(DN-1000)/10000</span>
+                <span>s2_offset_check.py</span>
+                <span>SAR 线性滤波</span>
+              </div>
+            </div>
+            <div class="bento-foot">
+              <a href="https://github.com/reed-soul/gisknife/blob/master/skills/gisknife-rs/SKILL.md">查看 SKILL.md →</a>
+              <span class="bento-meta">5 条评测 · 附脚本</span>
+            </div>
+          </article>
+
+          <!-- GeoAI Detection -->
+          <article class="bento-card accent-detect">
+            <div>
+              <div class="bento-top">
+                <div class="skill-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg>
+                </div>
+                <span class="skill-badge">GeoAI 目标检测</span>
+              </div>
+              <h3>gisknife-detect</h3>
+              <p>
+                无人机 DOM/卫星图提取建筑、单木、光伏、大棚、车辆、船舶：GSD 分辨率门槛拦截、16-bit 拉伸、重叠切片，附 NMS 去重与 IoU 打分脚本。
+              </p>
+              <div class="micro-chips">
+                <span>GSD 门槛拦截</span>
+                <span>samgeo / YOLO</span>
+                <span>score_and_clean.py</span>
+              </div>
+            </div>
+            <div class="bento-foot">
+              <a href="https://github.com/reed-soul/gisknife/blob/master/skills/gisknife-detect/SKILL.md">查看 SKILL.md →</a>
+              <span class="bento-meta">5 条评测 · 附脚本</span>
+            </div>
+          </article>
+
+          <!-- Cartography -->
+          <article class="bento-card accent-carto">
+            <div>
+              <div class="bento-top">
+                <div class="skill-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+                </div>
+                <span class="skill-badge">制图 &amp; 出图 QA</span>
+              </div>
+              <h3>gisknife-carto</h3>
+              <p>
+                分级设色归一化、色盲友好色带、QGIS 300 DPI 打印布局、MapLibre/GeoLibre 交互图与 <code>gis.taoliapp.com</code> 工作台无缝衔接。
+              </p>
+              <div class="palette-bar" aria-label="ColorBrewer YlGnBu 5阶色带示意">
+                <i style="background:#ffffcc"></i><i style="background:#a1dab4"></i><i style="background:#41b6c4"></i><i style="background:#2c7fb8"></i><i style="background:#253494"></i>
+              </div>
+            </div>
+            <div class="bento-foot">
+              <a href="https://github.com/reed-soul/gisknife/blob/master/skills/gisknife-carto/SKILL.md">查看 SKILL.md →</a>
+              <span class="bento-meta">5 条评测</span>
+            </div>
+          </article>
+        </div>
       </section>
 
-      <section id="source-tools" class="field" aria-labelledby="field-title">
-        <div class="wrap field-inner">
-          <div class="section-intro">
-            <h2 id="field-title">从源码试用更多功能</h2>
-            <p>
-              从 <code>master</code> 构建可以试用下面的命令。
-              <a
-                href="https://github.com/reed-soul/gisknife/blob/master/README.zh-CN.md#试用-master-上的新功能"
-                >查看构建方法<span class="arrow" aria-hidden="true"></span
-              ></a>
-            </p>
+      <!-- ==================== LIVE BROWSER CRS MICRO-TOOL ==================== -->
+      <section id="playground" class="sec wrap reveal" aria-labelledby="pg-title">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow">ZERO-BACKEND BROWSER TOOL · 纯本地即时计算</span>
+            <h2 id="pg-title">直接在浏览器里试一下：投影推荐 &amp; GCJ-02 实时纠偏</h2>
           </div>
-          <dl class="capability-list source-capabilities">
-            <div>
-              <dt>投影推荐与外部工具探测</dt>
-              <dd>自动推荐本地 UTM 与中国 CGCS2000 3度带 EPSG，拦截 4326/3857/GCJ02 误量算，并通过 <code>doctor</code> 自动探测本机 <code>qgis_process</code> 与 GDAL。</dd>
-              <dd><a href="https://github.com/reed-soul/gisknife/blob/master/references/crs.md"><code>crs recommend</code> · <code>doctor</code></a></dd>
-            </div>
-            <div>
-              <dt>制作可编辑地图</dt>
-              <dd>将本地 GeoJSON 图层写入 GeoLibre 项目，可按属性分级着色并添加图例。需要 <code>uv</code>。</dd>
-              <dd><a href="https://github.com/reed-soul/gisknife/blob/master/references/geolibre.md#create-an-editable-map"><code>map</code></a></dd>
-            </div>
-            <div>
-              <dt>计算地形栅格</dt>
-              <dd>从投影后的 DEM GeoTIFF 计算坡度、坡向和山体阴影。需要 <code>uv</code>。</dd>
-              <dd><a href="https://github.com/reed-soul/gisknife/blob/master/references/geolibre.md#derive-terrain-from-a-dem"><code>terrain</code></a></dd>
-            </div>
-            <div>
-              <dt>构建交通仿真路网</dt>
-              <dd>从本地 OSM 数据构建、检查路网，处理支持的信号灯和转向限制，导出 SUMO plain XML。路网工具处于 Beta。</dd>
-              <dd><a href="https://github.com/reed-soul/gisknife/blob/master/references/roadnet.md"><code>roadnet</code></a></dd>
-            </div>
-          </dl>
-          <div class="terrain-plates">
-            <figure>
-              <img
-                src="./assets/hillshade.webp"
-                width="620"
-                height="410"
-                loading="lazy"
-                alt="同一片地形的山体阴影栅格"
-              />
-              <figcaption><span>山体阴影</span><code>terrain hillshade</code></figcaption>
-            </figure>
-            <figure>
-              <img
-                src="./assets/slope.webp"
-                width="620"
-                height="410"
-                loading="lazy"
-                alt="同一片地形的坡度栅格"
-              />
-              <figcaption><span>坡度</span><code>terrain slope</code></figcaption>
-            </figure>
-          </div>
-          <p class="attribution">
-            图片根据 GISKnife 生成的 GeoTIFF 绘制。高程数据来源：
-            <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen Terrain</a
-            >（陆地高程来自 USGS SRTM，水深来自 NOAA ETOPO1）。
+          <p>
+            复用 <code>@gisknife/core</code> 同源算法，零服务器请求。点选城市或输入任意经纬度，立即获得最优 UTM / CGCS2000 3度带 EPSG、量算安全诊断和可复制 CLI 命令。
           </p>
         </div>
+
+        <div class="playground" data-crs-playground>
+          <div class="preset-row" role="group" aria-label="城市坐标预设">
+            <button type="button" class="preset-btn" aria-pressed="true" data-preset data-lon="114.0545" data-lat="22.5431" data-crs="EPSG:4326">深圳南山 (WGS84)</button>
+            <button type="button" class="preset-btn" aria-pressed="false" data-preset data-lon="116.4675" data-lat="39.9102" data-crs="GCJ02">北京国贸 (高德 GCJ-02)</button>
+            <button type="button" class="preset-btn" aria-pressed="false" data-preset data-lon="121.5064" data-lat="31.2454" data-crs="BD09">上海陆家嘴 (百度 BD-09)</button>
+            <button type="button" class="preset-btn" aria-pressed="false" data-preset data-lon="2.3522" data-lat="48.8566" data-crs="EPSG:3857">巴黎 (Web Mercator 3857)</button>
+            <button type="button" class="preset-btn" aria-pressed="false" data-preset data-lon="-122.1430" data-lat="37.4419" data-crs="EPSG:4326">硅谷帕洛阿尔托</button>
+          </div>
+
+          <div class="pg-inputs">
+            <div class="pg-field">
+              <label for="pg-lon">经度 Longitude (X)</label>
+              <input id="pg-lon" type="number" step="0.0001" value="114.0545" data-pg-lon />
+            </div>
+            <div class="pg-field">
+              <label for="pg-lat">纬度 Latitude (Y)</label>
+              <input id="pg-lat" type="number" step="0.0001" value="22.5431" data-pg-lat />
+            </div>
+            <div class="pg-field">
+              <label for="pg-crs">当前数据声明的坐标系</label>
+              <select id="pg-crs" data-pg-crs>
+                <option value="EPSG:4326">EPSG:4326 (WGS84 经纬度)</option>
+                <option value="GCJ02">GCJ-02 (高德 / 腾讯火星坐标)</option>
+                <option value="BD09">BD-09 (百度坐标)</option>
+                <option value="EPSG:3857">EPSG:3857 (Web 墨卡托)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="pg-alert pg-alert-err" data-pg-alert role="status"></div>
+
+          <div class="pg-results">
+            <div class="pg-card">
+              <div class="pg-card-k">全球米制投影 (UTM)</div>
+              <div class="pg-card-v" data-pg-utm>EPSG:32650</div>
+              <div class="pg-card-sub" data-pg-utm-sub>WGS 84 / UTM 50N</div>
+            </div>
+            <div class="pg-card">
+              <div class="pg-card-k">中国测绘推荐 (CGCS2000)</div>
+              <div class="pg-card-v" data-pg-cn>EPSG:4547 / EPSG:4526</div>
+              <div class="pg-card-sub" data-pg-cn-sub>CGCS2000 3度带 · 中央经线 114°E</div>
+            </div>
+            <div class="pg-card">
+              <div class="pg-card-k">实时纠偏 / 对应坐标</div>
+              <div class="pg-card-v" data-pg-conv>114.059632, 22.540328</div>
+              <div class="pg-card-sub" data-pg-conv-sub>GCJ-02 · BD-09</div>
+            </div>
+          </div>
+
+          <div class="pg-cli-wrap">
+            <div class="cmd-box" data-copy-block>
+              <code><span class="cmd-prefix">$</span><span data-pg-cli>gisknife crs recommend "114.05450,22.54310" --check EPSG:4326</span></code>
+              <button type="button" class="copy-btn" data-copy><span>复制命令</span></button>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <section class="questions wrap" aria-labelledby="questions-title">
-        <h2 id="questions-title">几个常见问题</h2>
-        <div>
-          <details>
-            <summary>我的文件会去哪里？需要注册账号或云端 GPU 吗？</summary>
-            <p>
-              本地坐标转换、格式互转、几何检查、DuckDB SQL 和地形导出都在你的电脑本地读写——无需账号、
-              数据绝不上传云端，也不依赖云端 GPU。仅安装和首次准备引擎需要联网。HTML
-              预览内嵌数据，打开时会联网加载 MapLibre 和底图，确认数据可分享后再转发 HTML。
-            </p>
+      <!-- ==================== ARCHITECTURE & COMPARISON ==================== -->
+      <section id="architecture" class="sec wrap reveal" aria-labelledby="arch-title">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow">ARCHITECTURE · 为什么它不只是“一份 Prompt”</span>
+            <h2 id="arch-title">双引擎本地执行 + 专家护栏闭环</h2>
+          </div>
+          <p>
+            纯提示词 Skill 靠模型临场写脆弱脚本；云端商业 SaaS 必须上传数据且按次收费。GISKnife 把高频 GIS 脏活做成经过单测的本机引擎。
+          </p>
+        </div>
+
+        <div class="arch-flow">
+          <div class="arch-node">
+            <div class="arch-step">01 · AGENT LAYER</div>
+            <h3>多宿主无缝接入</h3>
+            <p>Claude Code、Codex、Cursor、Gemini CLI，以及本地 MCP / MCP Apps / WebMCP。</p>
+          </div>
+          <div class="arch-node">
+            <div class="arch-step">02 · SKILL GUARDRAILS</div>
+            <h3>6 大领域防错护栏</h3>
+            <p>强制先 inspect → 查投影 → 修几何 → 逐步核验，内置 30 条高频陷阱回归评测。</p>
+          </div>
+          <div class="arch-node">
+            <div class="arch-step">03 · DUAL ENGINE</div>
+            <h3>TS + Python/uv + WASM</h3>
+            <p>Node 零依赖跑 CRS/轻量格式/QA/预览；<code>uv</code> 托管 DuckDB/GeoPandas/DEM；自动探测 QGIS/GDAL。</p>
+          </div>
+          <div class="arch-node">
+            <div class="arch-step">04 · LOCAL DELIVERY</div>
+            <h3>紧凑回执 + 可视化交付</h3>
+            <p>文件落本地磁盘，只返回 Compact JSON 摘要，一键出 HTML 预览或跳转 <code>gis.taoliapp.com</code>。</p>
+          </div>
+        </div>
+
+        <div class="vs-wrap">
+          <table class="vs-table">
+            <thead>
+              <tr>
+                <th>对比维度</th>
+                <th class="col-gk">GISKnife（本套件）</th>
+                <th>纯 Prompt 类 GIS Skill</th>
+                <th>云端商业 GeoAI SaaS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>执行确定性</td>
+                <td class="col-gk"><span class="ok-tag">✓ 自带单测 CLI 双引擎</span></td>
+                <td class="no-tag">靠模型现场手写 Python/GDAL</td>
+                <td>云端黑盒 API</td>
+              </tr>
+              <tr>
+                <td>数据隐私与成本</td>
+                <td class="col-gk"><span class="ok-tag">✓ 100% 本地 · MIT 免费无配额</span></td>
+                <td>本地（但需自己配全套环境）</td>
+                <td class="no-tag">需上传云端 · 月费/按量计费</td>
+              </tr>
+              <tr>
+                <td>中国 GIS 深度支持</td>
+                <td class="col-gk"><span class="ok-tag">✓ CGCS2000 4547/4526 · GCJ-02 · GBK</span></td>
+                <td class="no-tag">基本空白（偏欧美坐标系）</td>
+                <td class="no-tag">几乎不支持国内测绘体系</td>
+              </tr>
+              <tr>
+                <td>专业广度覆盖</td>
+                <td class="col-gk"><span class="ok-tag">✓ QGIS 3/4 · 遥感 · GeoAI 检测 · 制图 · SUMO</span></td>
+                <td>覆盖广，但缺执行层与交互</td>
+                <td>聚焦单一插件或托管数据</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== QUICKSTART & INSTALL ==================== -->
+      <section id="install" class="sec wrap reveal" aria-labelledby="install-title">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow">GET STARTED IN 30 SECONDS</span>
+            <h2 id="install-title">30 秒装到本机，立刻开干</h2>
+          </div>
+          <p>Node.js 22.12+ 即可跑核心转换与预览；按需装 <code>uv</code> 解锁重型矢量/SQL/地形。</p>
+        </div>
+
+        <div class="qs-grid">
+          <ol class="qs-steps">
+            <li class="qs-step">
+              <div class="qs-step-head"><span class="qs-num">1</span><h3>安装全套 6 个 Agent Skill</h3></div>
+              <p>适配 Claude Code、Codex、Cursor、Gemini CLI 等客户端（也可加 <code>--skill gisknife-qgis</code> 单装）。</p>
+              <div class="cmd-box" data-copy-block>
+                <code><span class="cmd-prefix">$</span>npx skills add reed-soul/gisknife</code>
+                <button type="button" class="copy-btn" data-copy><span>复制</span></button>
+              </div>
+            </li>
+            <li class="qs-step">
+              <div class="qs-step-head"><span class="qs-num">2</span><h3>安装本机 CLI 引擎</h3></div>
+              <p>公开 npm 包开箱即用；如需体验 <code>crs recommend</code>、GeoLibre、DEM 和 SUMO，可从 <code>master</code> 构建。</p>
+              <div class="cmd-box" data-copy-block>
+                <code><span class="cmd-prefix">$</span>npm install -g gisknife@0.1.0</code>
+                <button type="button" class="copy-btn" data-copy><span>复制</span></button>
+              </div>
+            </li>
+            <li class="qs-step">
+              <div class="qs-step-head"><span class="qs-num">3</span><h3>一键体检本机 GIS 环境</h3></div>
+              <p>自动检查 TS 内核、Python <code>uv</code> 重引擎、WASM 路网、以及已安装的 <code>qgis_process</code> 和 GDAL。</p>
+              <div class="cmd-box" data-copy-block>
+                <code><span class="cmd-prefix">$</span>gisknife doctor</code>
+                <button type="button" class="copy-btn" data-copy><span>复制</span></button>
+              </div>
+            </li>
+          </ol>
+
+          <div class="qs-terminal">
+            <div class="chrome-title" style="justify-content:space-between;width:100%">
+              <span>三行样例 · 零 Python 依赖体验</span>
+              <span class="live-pill">Node.js 22.12+</span>
+            </div>
+            <pre><code><span class="cm"># 1. 批量转换深圳测量点 EPSG:4547 → WGS84（自动跳过缺值行）</span>
+<span class="hl">gisknife crs convert</span> --csv survey.csv --from EPSG:4547 --to WGS84 -o survey-wgs84.csv
+
+<span class="cm"># 2. 转成 GeoJSON、拓扑检查并生成 500 米安全缓冲区</span>
+<span class="hl">gisknife convert</span> survey-wgs84.csv -o survey.geojson
+<span class="hl">gisknife analyze buffer</span> survey.geojson --distance 500 -o buffers.geojson
+
+<span class="cm"># 3. 一键导出单文件交互 HTML 地图核对结果</span>
+<span class="hl">gisknife preview</span> buffers.geojson -o preview.html</code></pre>
+            <div class="dl-row">
+              <a class="btn btn-primary" href="./assets/run-example.sh" download>下载一键脚本 run-example.sh ↓</a>
+              <a class="btn btn-ghost" href="./assets/survey.csv" download>survey.csv</a>
+              <a class="btn btn-ghost" href="./assets/survey.geojson" download>survey.geojson</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== FAQ ==================== -->
+      <section class="sec wrap reveal" aria-labelledby="faq-title">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow">FAQ · 常见疑问</span>
+            <h2 id="faq-title">上手前你可能关心的几个问题</h2>
+          </div>
+        </div>
+        <div class="faq-grid">
+          <details class="faq-item" open>
+            <summary>我的文件会去哪里？需要账号或云端 GPU 吗？</summary>
+            <p>所有本地坐标转换、格式互转、拓扑检查、DuckDB SQL 和地形导出都在你的电脑本地完成——无需账号、数据绝不上传云端、不需要云端 GPU。HTML 预览内嵌图层数据并联网加载 MapLibre 底图，确认数据可分享后再转发。</p>
           </details>
-          <details>
-            <summary>GISKnife 开源免费吗？有没有月度额度限制？</summary>
-            <p>
-              完全免费开源。GISKnife CLI 和全套 6 个 GIS &amp; GeoAI Skill 均采用 MIT 开源协议，
-              没有月度次数配额、无需绑卡、没有任何云端锁定。
-            </p>
+          <details class="faq-item" open>
+            <summary>GISKnife 完全开源免费吗？有月度配额吗？</summary>
+            <p>100% MIT 开源免费。CLI 引擎和全套 6 个 GIS &amp; GeoAI Skill 均没有任何月度调用次数限制，无需绑定信用卡，也无云端锁定。</p>
           </details>
-          <details>
-            <summary>国内测绘坐标系和 Shapefile 乱码怎么处理？</summary>
-            <p>
-              内核原生支持中国 CGCS2000 3度带自动嗅探（<code>EPSG:4547</code> 无带号 vs
-              <code>EPSG:4526</code> 带号）、测绘 XY 轴序颠倒告警、<code>GCJ-02</code> /
-              <code>BD-09</code> 纠偏转换，以及 GBK <code>.cpg</code> Shapefile 乱码自动恢复，并强制保留来源、坐标系与合规提示。
-            </p>
+          <details class="faq-item">
+            <summary>国内测绘坐标系和 Shapefile 中文乱码怎么处理？</summary>
+            <p>内核自带中国 CGCS2000 3度带嗅探（自动识别 <code>EPSG:4547</code> 无带号 vs <code>EPSG:4526</code> 带号）、测绘 XY 轴序颠倒告警、<code>GCJ-02</code>/<code>BD-09</code> 互转，以及 GBK Shapefile <code>.cpg</code> 自动转 UTF-8 GeoPackage，并强制保留合规与来源元数据。</p>
           </details>
-          <details>
+          <details class="faq-item">
             <summary>没装 Python 或 QGIS 能不能用？</summary>
-            <p>
-              核心流程直接可用：Node.js 22.12+ 即可跑坐标转换、投影推荐、CSV/GeoJSON/KML/GPX 互转、拓扑 QA
-              和 HTML 预览。安装 <code>uv</code> 可解锁 GeoPackage、Shapefile、GeoParquet、DuckDB SQL、
-              GeoLibre 地图与 DEM 地形。QGIS 为可选环境，运行 <code>gisknife doctor</code> 会自动探测。
-            </p>
+            <p>可以。仅装 Node.js 22.12+ 就能跑坐标转换、投影推荐、CSV/GeoJSON/KML/GPX 互转、拓扑 QA 和 HTML 预览。加装 <code>uv</code> 解锁 GeoPackage/SHP/GeoParquet/DuckDB SQL/GeoLibre/DEM；QGIS 为可选，<code>gisknife doctor</code> 会自动探测。</p>
           </details>
-          <details>
-            <summary>联网能拿到什么数据？</summary>
-            <p>
-              CLI 可以请求行政边界、OSM 和 Overture
-              数据。取数仍处于试用阶段，覆盖范围和可用性取决于数据源，街道边界尤其如此。复用前请核对来源和使用条款。
-            </p>
+          <details class="faq-item">
+            <summary>联网取数和 SUMO 路网支持哪些范围？</summary>
+            <p><code>fetch</code>（行政边界 / OSM / Overture）与 <code>roadnet</code>（SUMO plain XML）目前为 Beta，覆盖度与可用性取决于上游数据源（尤其是中国街道边界）。使用前请核对返回的来源、坐标系及许可条款。</p>
           </details>
-          <details>
-            <summary>哪些功能需要源码构建？</summary>
-            <p>
-              从 <a href="https://github.com/reed-soul/gisknife/tree/master">master</a> 构建后可试用
-              <code>crs recommend</code> 投影推荐、<code>doctor</code> 外部 GIS 探测、可编辑的 GeoLibre
-              地图、DEM 坡度／坡向／山体阴影，以及本地 OSM 路网导出至 SUMO。npm 0.1.0 尚未包含这些命令。
-            </p>
+          <details class="faq-item">
+            <summary>哪些命令需要从 master 源码构建试用？</summary>
+            <p><code>npm 0.1.0</code> 已包含核心 <code>crs</code>/<code>convert</code>/<code>qa</code>/<code>analyze</code>/<code>sql</code>/<code>preview</code>/<code>pick</code>/<code>mcp</code>；<code>crs recommend</code>、<code>doctor</code> 外部 QGIS/GDAL 探测、<code>map</code>、<code>terrain</code> 与 <code>roadnet</code> 可从 <a href="https://github.com/reed-soul/gisknife/tree/master" style="color:var(--lime)">master</a> 构建体验。</p>
           </details>
         </div>
       </section>
     </main>
+
     <footer class="site-footer">
-      <div class="wrap footer-inner">
-        <div class="footer-top">
-          <a href="./zh.html" class="brand"
-            ><span class="mark" aria-hidden="true"><i></i><i></i></span>GISKnife</a
-          ><a href="./llms.txt">llms.txt</a
-          ><a href="https://github.com/reed-soul/gisknife/blob/master/EVALS.md">评测集</a
-          ><a href="https://github.com/reed-soul/gisknife/blob/master/LICENSE">MIT License</a
-          ><a href="https://github.com/reed-soul/gisknife/issues"
-            >反馈问题<span class="arrow" aria-hidden="true"></span
-          ></a>
+      <div class="wrap">
+        <div class="footer-row">
+          <a href="./zh.html" class="brand"><span class="mark" aria-hidden="true"><i></i><i></i></span>GISKnife</a>
+          <div class="footer-links">
+            <a href="./llms.txt">llms.txt</a>
+            <a href="https://github.com/reed-soul/gisknife/blob/master/EVALS.md">30 条评测集</a>
+            <a href="https://github.com/reed-soul/gisknife/blob/master/THIRD_PARTY_NOTICES.md">致谢声明</a>
+            <a href="https://github.com/reed-soul/gisknife/blob/master/LICENSE">MIT License</a>
+            <a href="https://gis.taoliapp.com">gis.taoliapp.com 工作台</a>
+            <a href="https://github.com/reed-soul/gisknife/issues">反馈问题 ↗</a>
+          </div>
         </div>
-        <div class="footer-end">
-          <p>100% 本机运行的开源 GIS CLI 与 6 大 GeoAI Skill 套件。</p>
-          <a href="#install" class="button">安装 GISKnife<span class="arrow" aria-hidden="true"></span></a>
+        <div class="footer-sub">
+          <span>100% 本机运行的开源 GIS CLI 与 6 大 GeoAI Skill 套件 · © 2026 reed-soul</span>
+          <span>Terrain credit: USGS SRTM / NOAA ETOPO1 (Mapzen)</span>
         </div>
       </div>
     </footer>

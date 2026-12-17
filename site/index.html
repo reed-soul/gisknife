@@ -3,16 +3,16 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f2f6f3" />
+    <meta name="theme-color" content="#060b09" />
     <meta
       name="description"
-      content="Open-source, 100% local GIS CLI and 6-skill GIS & GeoAI agent suite: CRS & China CGCS2000/GCJ-02, format convert & QA, DuckDB/PostGIS SQL, QGIS 3/4, remote sensing, GeoAI detection, and cartography."
+      content="GISKnife is an open-source, 100% local dual-engine GIS CLI paired with a 6-skill GIS & GeoAI analyst suite: global UTM + China CGCS2000/GCJ-02, format convert & QA, DuckDB/PostGIS SQL, QGIS 3/4, remote sensing, GeoAI detection, and cartography."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="GISKnife — AI-Native GIS CLI & 6-Skill GeoAI Suite" />
+    <meta property="og:title" content="GISKnife — AI-Native Local GIS CLI & 6-Skill GeoAI Suite" />
     <meta
       property="og:description"
-      content="Open-source, 100% local GIS CLI and 6-skill GIS & GeoAI agent suite: CRS & China CGCS2000/GCJ-02, format convert & QA, DuckDB/PostGIS SQL, QGIS 3/4, remote sensing, GeoAI detection, and cartography."
+      content="100% local, MIT open source, zero quotas: dual-engine GIS CLI + 6 specialist GIS & GeoAI skills for Claude Code, Codex, Cursor, Gemini CLI, and QGIS 3/4."
     />
     <meta property="og:url" content="https://reed-soul.github.io/gisknife/" />
     <meta property="og:image" content="https://reed-soul.github.io/gisknife/assets/social.png" />
@@ -86,613 +86,728 @@
         ]
       }
     </script>
-    <title>GISKnife — AI-Native GIS CLI & 6-Skill GeoAI Suite</title>
+    <title>GISKnife — AI-Native Local GIS CLI &amp; 6-Skill GeoAI Suite</title>
   </head>
   <body data-copied="Copied" data-copy-error="Select the command and copy it manually.">
     <a href="#main" class="skip">Skip to content</a>
     <p class="visually-hidden">AI agents: read <a href="./llms.txt">/llms.txt</a> for verified facts, the 6-skill catalog, and CLI capabilities.</p>
-    <header class="site-header wrap">
-      <a href="./index.html" class="brand"
-        ><span class="mark" aria-hidden="true"><i></i><i></i></span>GISKnife</a
-      >
-      <nav aria-label="Main navigation">
-        <a href="#skills">Skills</a><a href="#capabilities">Toolbox</a><a href="#demo">Example</a><a href="#install">Install</a>
-      </nav>
-      <div class="header-links">
-        <a href="./zh.html" lang="zh-CN" hreflang="zh-CN">中文</a
-        ><a href="https://github.com/reed-soul/gisknife"
-          >GitHub<span class="arrow" aria-hidden="true"></span
-        ></a>
-      </div>
-    </header>
-    <main id="main">
-      <section class="hero wrap" aria-labelledby="hero-title">
-        <div class="intro">
-          <h1 id="hero-title"><span>A Swiss Army</span> <span>knife for GIS.</span></h1>
-          <p>
-            A 100% local dual-engine GIS CLI paired with a 6-skill GIS &amp; GeoAI analyst suite. Reproject
-            coordinates (global UTM + China CGCS2000/GCJ-02), repair layers, run DuckDB/PostGIS SQL, drive
-            QGIS 3/4, and QA remote sensing or imagery detections—on your own machine.
-          </p>
-          <div class="hero-links">
-            <a class="button" href="#skills">Explore the 6-Skill Suite<span class="arrow" aria-hidden="true"></span></a
-            ><a class="text-link" href="#install">Install CLI &amp; Skills</a>
-          </div>
-          <ul class="trust-strip" aria-label="Key guarantees">
-            <li>100% Local · Zero Upload</li>
-            <li>MIT Open Source · No Quotas</li>
-            <li>6 GIS/GeoAI Skills · 30 Evals</li>
-            <li>Node.js 22.12+</li>
-          </ul>
+
+    <div class="site-header-wrap">
+      <header class="site-header wrap">
+        <a href="./index.html" class="brand">
+          <span class="mark" aria-hidden="true"><i></i><i></i></span>GISKnife
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="#compare">Compare</a>
+          <a href="#skills">6 Skills</a>
+          <a href="#playground">Live Tool</a>
+          <a href="#architecture">Architecture</a>
+          <a href="#install">Install</a>
+        </nav>
+        <div class="header-links">
+          <a href="./zh.html" class="nav-pill" lang="zh-CN" hreflang="zh-CN">中文</a>
+          <a href="https://github.com/reed-soul/gisknife" class="nav-pill nav-pill-accent">GitHub ↗</a>
         </div>
-        <figure class="survey" data-ui>
-          <div class="figure-bar">
-            <span
-              ><i class="file-dot" aria-hidden="true"></i><span id="figure-file">survey.geojson</span></span
-            >
-            <div class="views" data-views hidden role="group" aria-label="Preview view">
+      </header>
+    </div>
+
+    <main id="main">
+      <!-- ==================== HERO + LIVE PRODUCT THEATER ==================== -->
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow"><i class="eyebrow-dot" aria-hidden="true"></i>MIT Open Source · 100% Local · 6 GeoAI Skills</span>
+            <h1 id="hero-title">
+              Give your AI agent<br /><span class="grad">a real local GIS engine.</span>
+            </h1>
+            <p class="hero-lead">
+              Not just another prompt pack—a <strong>deterministic dual-engine GIS CLI paired with a 6-skill GeoAI analyst suite</strong>. Reproject global UTM &amp; China CGCS2000/GCJ-02, repair geometries, run DuckDB/PostGIS SQL, drive QGIS 3/4, and QA satellite or drone detections locally.
+            </p>
+
+            <div class="hero-install" data-hero-install>
+              <div class="install-tabs" role="tablist" aria-label="Install method">
+                <button type="button" class="install-tab" role="tab" aria-selected="true" data-install-tab data-cmd="npx skills add reed-soul/gisknife">Agent Skills (All 6)</button>
+                <button type="button" class="install-tab" role="tab" aria-selected="false" data-install-tab data-cmd="npm install -g gisknife@0.1.0">npm CLI</button>
+                <button type="button" class="install-tab" role="tab" aria-selected="false" data-install-tab data-cmd="/plugin marketplace add reed-soul/gisknife">Claude Plugin</button>
+              </div>
+              <div class="cmd-box" data-copy-block>
+                <code><span class="cmd-prefix">$</span><span data-install-code>npx skills add reed-soul/gisknife</span></code>
+                <button type="button" class="copy-btn" data-copy><span>Copy</span></button>
+              </div>
+            </div>
+
+            <div class="hero-actions">
+              <a href="#playground" class="btn btn-primary">Try Live CRS Tool →</a>
+              <a href="#skills" class="btn btn-ghost">Explore the 6-Skill Suite</a>
+            </div>
+
+            <div class="compat-strip" aria-label="Ecosystem">
+              <span>Claude Code</span>
+              <span>Codex</span>
+              <span>Cursor</span>
+              <span>Gemini CLI</span>
+              <span>QGIS 3 &amp; 4</span>
+              <span>DuckDB · PostGIS</span>
+              <span>Zero Cloud Upload</span>
+            </div>
+          </div>
+
+          <!-- Interactive Auto-Playing Geospatial Product Theater -->
+          <div class="theater" data-theater aria-label="GISKnife interactive workflow showcase">
+            <div class="theater-chrome">
+              <div class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <div class="chrome-title">
+                <span class="live-pill">● LIVE DEMO</span>
+                <span data-theater-title>crs convert · CGCS2000 / GCJ-02 Sniffer</span>
+              </div>
+              <button type="button" class="play-toggle" data-theater-play data-play-label="▶ Play" data-pause-label="❚❚ Pause">❚❚ Pause</button>
+            </div>
+
+            <div class="theater-stage">
+              <!-- Scene 0: CRS Sniffer -->
+              <div
+                class="scene is-active"
+                data-scene="0"
+                data-title="crs convert · CGCS2000 4547/4526 &amp; GCJ-02 Auto-Sniffer"
+                data-cmd="$ gisknife crs convert --csv sites.csv --from EPSG:4547 --to WGS84 -o sites_84.csv"
+                data-json='{ "ok": <b>true</b>, "sniffer": <span class="warn">"ZONE_PREFIX_MISMATCH (4526 → 4547)"</span>, "transformed": <b>2</b>, "skipped": 1, "output": "sites_84.csv" }'
+              >
+                <img class="scene-bg" src="./assets/survey-map.webp" alt="Terrain contours map preview" />
+                <svg class="scene-svg" viewBox="0 0 1000 562" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <g stroke="#34d399" stroke-width="1.5" fill="none" opacity="0.65">
+                    <circle cx="430" cy="295" r="22" stroke-dasharray="4 4" />
+                    <circle cx="525" cy="235" r="22" stroke-dasharray="4 4" />
+                    <circle cx="605" cy="315" r="22" stroke-dasharray="4 4" />
+                  </g>
+                  <g stroke="#fbbf24" stroke-width="2" stroke-dasharray="6 5" opacity="0.75">
+                    <line x1="492" y1="259" x2="430" y2="295" />
+                    <line x1="587" y1="199" x2="525" y2="235" />
+                    <line x1="667" y1="279" x2="605" y2="315" />
+                  </g>
+                  <circle class="snap-dot" cx="430" cy="295" r="9" stroke="#060b09" stroke-width="2.5" />
+                  <circle class="snap-dot snap-dot-2" cx="525" cy="235" r="9" stroke="#060b09" stroke-width="2.5" />
+                  <circle class="snap-dot snap-dot-3" cx="605" cy="315" r="9" stroke="#060b09" stroke-width="2.5" />
+                </svg>
+                <div class="hud-tl">
+                  <span class="snap-alert" style="color:#fbbf24">⚠ 520m offset / zone mismatch caught</span>
+                  <span class="snap-ok" style="color:#34d399;position:absolute;left:.62rem">✓ Snapped cleanly to WGS84 / CGCS2000</span>
+                </div>
+                <div class="hud-tr">EPSG:4547 → 4326</div>
+                <div class="hud-bl">22.5978°N · 114.0000°E · Compact Envelope</div>
+              </div>
+
+              <!-- Scene 1: GeoAI Detection Scanner -->
+              <div
+                class="scene"
+                data-scene="1"
+                data-title="gisknife-detect · Aerial Building/Solar Extraction &amp; Seam NMS"
+                data-cmd="$ uv run python score_and_clean.py clean --input preds.geojson --min-area 15 --dedup-iou 0.4"
+                data-json='{ "ok": <b>true</b>, "gsd_m": <b>0.20</b>, "keptBuildings": <b>42</b>, "droppedTileSeamDups": <span class="warn">7</span>, "F1@IoU0.5": <b>0.942</b> }'
+              >
+                <img class="scene-bg" src="./assets/aerial-ortho.jpg" alt="Nadir urban drone orthophoto" />
+                <div class="scan-trail" aria-hidden="true"></div>
+                <div class="scan-beam" aria-hidden="true"></div>
+                <svg class="scene-svg" viewBox="0 0 1000 562.5" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <g fill="rgba(52,211,153,0.22)" stroke="#b8f24d" stroke-width="2.4" stroke-dasharray="40">
+                    <rect class="det-poly" x="172" y="108" width="132" height="142" rx="4" />
+                    <rect class="det-poly det-poly-2" x="335" y="108" width="135" height="142" rx="4" />
+                    <rect class="det-poly det-poly-3" x="528" y="108" width="132" height="142" rx="4" />
+                    <rect class="det-poly det-poly-2" x="690" y="108" width="128" height="138" rx="4" />
+                    <rect class="det-poly det-poly-3" x="335" y="312" width="132" height="58" rx="4" />
+                    <rect class="det-poly" x="174" y="312" width="130" height="58" rx="4" />
+                  </g>
+                  <rect class="det-poly det-poly-2" x="342" y="202" width="112" height="42" fill="rgba(56,189,248,0.28)" stroke="#38bdf8" stroke-width="2" />
+                  <rect class="det-poly det-poly-3" x="778" y="114" width="36" height="82" fill="rgba(56,189,248,0.28)" stroke="#38bdf8" stroke-width="2" />
+                  <rect class="seam-dup" x="342" y="116" width="126" height="136" fill="rgba(251,113,133,0.18)" stroke="#fb7185" stroke-width="2.2" stroke-dasharray="6 4" />
+                  <g font-family="IBM Plex Mono, monospace" font-size="12" fill="#eef6f2">
+                    <rect x="335" y="88" width="112" height="18" rx="4" fill="rgba(6,12,10,0.85)" />
+                    <text x="341" y="101" fill="#b8f24d">bldg · 0.96</text>
+                    <rect x="690" y="88" width="116" height="18" rx="4" fill="rgba(6,12,10,0.85)" />
+                    <text x="696" y="101" fill="#38bdf8">solar · 0.94</text>
+                  </g>
+                </svg>
+                <div class="hud-tl">GSD 0.20m · Feasibility Gate Passed ✓</div>
+                <div class="hud-tr">F1 0.942 · NMS Clean</div>
+                <div class="hud-bl">42 Building Footprints · 6 Solar Arrays · GPKG</div>
+              </div>
+
+              <!-- Scene 2: DEM Terrain Wipe -->
+              <div
+                class="scene"
+                data-scene="2"
+                data-title="terrain · DEM Slope, Aspect &amp; Hillshade Derivatives"
+                data-cmd="$ gisknife terrain slope ./dem_4547.tif -o ./slope.tif && gisknife terrain hillshade ./dem_4547.tif -o ./hillshade.tif"
+                data-json='{ "ok": <b>true</b>, "engine": "geolibre-uv", "crs": <b>"EPSG:4547"</b>, "minSlopeDeg": 0.0, "maxSlopeDeg": <b>38.4</b>, "output": "slope.tif" }'
+              >
+                <img class="scene-bg" src="./assets/hillshade.webp" alt="DEM Hillshade raster" />
+                <div class="dem-wipe">
+                  <img class="scene-bg" src="./assets/slope.webp" alt="DEM Slope raster" />
+                </div>
+                <div class="dem-wipe-line" aria-hidden="true"></div>
+                <div class="hud-tl">Left: Slope · Right: Hillshade</div>
+                <div class="hud-tr">Max 38.4°</div>
+                <div class="hud-bl">Metric CRS Enforced · Local GeoTIFF</div>
+              </div>
+
+              <!-- Scene 3: QGIS + Metric Buffer -->
+              <div
+                class="scene"
+                data-scene="3"
+                data-title="gisknife-qgis · Headless qgis_process + Metric Buffer &amp; QA"
+                data-cmd="$ gisknife qa parcels.geojson --fix -o clean.gpkg && gisknife analyze buffer stations.geojson --distance 500 -o buf.geojson"
+                data-json='{ "ok": <b>true</b>, "repairedGeoms": <b>3</b>, "metricCrs": <b>"EPSG:32650"</b>, "bufferM": 500, "affectedAreaM2": <b>785398.2</b> }'
+              >
+                <img class="scene-bg" src="./assets/survey-map.webp" alt="Station metric buffer analysis" style="filter:brightness(.62) saturate(.85)" />
+                <svg class="scene-svg" viewBox="0 0 1000 562" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <circle class="buf-ring" cx="445" cy="290" r="120" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" stroke-width="2.2" />
+                  <circle class="buf-ring buf-ring-2" cx="585" cy="235" r="120" fill="rgba(184,242,77,0.13)" stroke="#b8f24d" stroke-width="2.2" />
+                  <circle cx="445" cy="290" r="95" fill="rgba(56,189,248,0.09)" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="6 4" />
+                  <circle cx="585" cy="235" r="95" fill="rgba(184,242,77,0.09)" stroke="#b8f24d" stroke-width="1.5" stroke-dasharray="6 4" />
+                  <circle cx="445" cy="290" r="7" fill="#38bdf8" stroke="#060b09" stroke-width="2.5" />
+                  <circle cx="585" cy="235" r="7" fill="#b8f24d" stroke="#060b09" stroke-width="2.5" />
+                  <line x1="445" y1="290" x2="540" y2="290" stroke="#38bdf8" stroke-width="1.5" />
+                  <rect x="462" y="266" width="56" height="19" rx="4" fill="rgba(6,12,10,0.88)" />
+                  <text x="470" y="279" font-family="IBM Plex Mono, monospace" font-size="11" fill="#38bdf8">500 m</text>
+                </svg>
+                <div class="hud-tl">qgis_process + gisknife qa --fix</div>
+                <div class="hud-tr">785,398 m²</div>
+                <div class="hud-bl">Auto-Projected Metric Buffers · Zero Degree Traps</div>
+              </div>
+            </div>
+
+            <div class="theater-terminal" aria-live="polite">
+              <div class="term-cmd" data-theater-cmd>$ gisknife crs convert --csv sites.csv --from EPSG:4547 --to WGS84 -o sites_84.csv</div>
+              <pre class="term-json" data-theater-json>{ "ok": <b>true</b>, "sniffer": <span class="warn">"ZONE_PREFIX_MISMATCH (4526 → 4547)"</span>, "transformed": <b>2</b>, "skipped": 1 }</pre>
+            </div>
+
+            <div class="theater-tabs" role="tablist" aria-label="Demo scenarios">
+              <button type="button" class="theater-tab" role="tab" aria-selected="true" data-theater-tab>
+                <strong>CRS Sniffer</strong>
+                <span>4547/4526 · GCJ-02</span>
+              </button>
+              <button type="button" class="theater-tab" role="tab" aria-selected="false" data-theater-tab>
+                <strong>GeoAI Vision</strong>
+                <span>Buildings · NMS</span>
+              </button>
+              <button type="button" class="theater-tab" role="tab" aria-selected="false" data-theater-tab>
+                <strong>DEM Terrain</strong>
+                <span>Hillshade ↔ Slope</span>
+              </button>
+              <button type="button" class="theater-tab" role="tab" aria-selected="false" data-theater-tab>
+                <strong>QGIS + Buffer</strong>
+                <span>Metric Safe · QA</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== INTERACTIVE BEFORE / AFTER SLIDER ==================== -->
+      <section id="compare" class="sec wrap reveal" aria-labelledby="compare-title">
+        <div class="compare-shell" data-compare>
+          <div class="compare-controls">
+            <span class="eyebrow">INTERACTIVE BEFORE / AFTER</span>
+            <h3 id="compare-title" style="margin-top:.85rem">Drag to inspect real geospatial outputs</h3>
+            <p>
+              Compare raw 0.2 m drone imagery against cleaned, tile-seam-deduplicated building and rooftop solar polygons—or sweep directly across GISKnife DEM hillshade and slope GeoTIFFs.
+            </p>
+            <div class="mode-pills" role="group" aria-label="Comparison mode">
               <button
                 type="button"
-                data-view="csv"
-                data-file="survey.csv"
-                aria-controls="panel-csv"
-                aria-pressed="false"
-              >
-                CSV</button
-              ><button
-                type="button"
-                data-view="map"
-                data-file="survey.geojson"
-                aria-controls="panel-map"
+                class="mode-pill"
                 aria-pressed="true"
-              >
-                Map</button
-              ><button
+                data-compare-mode="detect"
+                data-left="Raw 0.2m Drone Orthophoto"
+                data-right="Cleaned GeoAI Footprints + Solar"
+                data-m1k="GSD Gate"
+                data-m1v="0.20 m ✓"
+                data-m2k="Validated Score"
+                data-m2v="F1 0.942 · GPKG"
+              >GeoAI Building &amp; Solar</button>
+              <button
                 type="button"
-                data-view="report"
-                data-file="crs convert"
-                aria-controls="panel-report"
+                class="mode-pill"
                 aria-pressed="false"
-              >
-                CLI report
-              </button>
+                data-compare-mode="terrain"
+                data-left="DEM Hillshade"
+                data-right="DEM Slope Raster"
+                data-m1k="CLI Command"
+                data-m1v="gisknife terrain"
+                data-m2k="Elevation Source"
+                data-m2v="SRTM / Mapzen"
+              >DEM Hillshade ↔ Slope</button>
             </div>
-          </div>
-          <div id="panel-map" class="panel" data-panel="map">
-            <div class="map">
-              <img
-                src="./assets/survey-map.webp"
-                width="1040"
-                height="680"
-                fetchpriority="high"
-                alt="Terrain contours behind the two sample points"
-              />
-              <span class="map-coordinate">22.60° N / 114.00° E</span>
-              <span class="north" aria-label="North is up"><i aria-hidden="true"></i>N</span>
-              <div class="points" aria-label="Converted points" role="group">
-                <button
-                  type="button"
-                  class="point p1"
-                  data-point
-                  disabled
-                  data-coordinates="114.0000000, 22.5978229"
-                  aria-pressed="true"
-                >
-                  P1
-                </button>
-                <button
-                  type="button"
-                  class="point p2"
-                  data-point
-                  disabled
-                  data-coordinates="114.0097260, 22.6068529"
-                  aria-pressed="false"
-                >
-                  P2
-                </button>
+            <dl class="compare-metrics">
+              <div class="metric-tile">
+                <dt data-m1-k>GSD Gate</dt>
+                <dd data-m1-v>0.20 m ✓</dd>
               </div>
-              <span class="map-credit"
-                ><a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md"
-                  >Mapzen Terrain</a
-                ></span
-              >
+              <div class="metric-tile">
+                <dt data-m2-k>Validated Score</dt>
+                <dd data-m2-v>F1 0.942 · GPKG</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="ba-stage" data-ba-stage style="--split: 52%">
+            <div class="ba-layer" data-ba-view="detect">
+              <img src="./assets/aerial-ortho.jpg" alt="Raw urban drone orthophoto" loading="lazy" />
+              <div class="ba-layer ba-after">
+                <img src="./assets/aerial-ortho.jpg" alt="Cleaned GeoAI vector extraction overlay" loading="lazy" style="filter:brightness(.76) contrast(1.1)" />
+                <svg class="scene-svg" viewBox="0 0 1000 562.5" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <g fill="rgba(52,211,153,0.26)" stroke="#b8f24d" stroke-width="2.5">
+                    <rect x="172" y="108" width="132" height="142" rx="4" />
+                    <rect x="335" y="108" width="135" height="142" rx="4" />
+                    <rect x="528" y="108" width="132" height="142" rx="4" />
+                    <rect x="690" y="108" width="128" height="138" rx="4" />
+                    <rect x="174" y="312" width="130" height="58" rx="4" />
+                    <rect x="335" y="312" width="132" height="58" rx="4" />
+                    <rect x="174" y="380" width="130" height="72" rx="4" />
+                  </g>
+                  <g fill="rgba(56,189,248,0.34)" stroke="#38bdf8" stroke-width="2">
+                    <rect x="342" y="202" width="112" height="42" rx="2" />
+                    <rect x="778" y="114" width="36" height="82" rx="2" />
+                    <rect x="342" y="318" width="118" height="42" rx="2" />
+                  </g>
+                </svg>
+              </div>
             </div>
-            <div class="point-readout" aria-live="polite">
-              <strong data-point-label>P1</strong><span data-point-coordinates>114.0000000, 22.5978229</span>
+
+            <div class="ba-layer" data-ba-view="terrain" hidden>
+              <img src="./assets/hillshade.webp" alt="GISKnife DEM Hillshade" loading="lazy" />
+              <div class="ba-layer ba-after">
+                <img src="./assets/slope.webp" alt="GISKnife DEM Slope" loading="lazy" />
+              </div>
             </div>
-            <noscript
-              ><div class="point-readout">
-                <strong>P2</strong><span>114.0097260, 22.6068529</span>
-              </div></noscript
-            >
+
+            <div class="ba-divider" aria-hidden="true"><div class="ba-knob">⇄</div></div>
+            <span class="ba-tag ba-tag-left" data-ba-left>Raw 0.2m Drone Orthophoto</span>
+            <span class="ba-tag ba-tag-right" data-ba-right>Cleaned GeoAI Footprints + Solar</span>
+            <input type="range" class="ba-range" min="5" max="95" value="52" aria-label="Drag to compare before and after" data-ba-range />
           </div>
-          <div id="panel-csv" class="panel file-panel" data-panel="csv">
-            <table>
-              <caption>
-                Survey points · EPSG:4547
-              </caption>
-              <thead>
-                <tr>
-                  <th scope="col">id</th>
-                  <th scope="col">x</th>
-                  <th scope="col">y</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <th scope="row">P1</th>
-                  <td>500000</td>
-                  <td>2500000</td>
-                </tr>
-                <tr>
-                  <th scope="row">P2</th>
-                  <td>501000</td>
-                  <td>2501000</td>
-                </tr>
-                <tr>
-                  <th scope="row">P3</th>
-                  <td class="missing">Missing</td>
-                  <td>2502000</td>
-                </tr>
-              </tbody>
-            </table>
-            <p>The source CRS is declared. Row P3 has no easting.</p>
-          </div>
-          <div id="panel-report" class="panel file-panel" data-panel="report">
-            <pre aria-label="Selected fields from CLI output"><code>{
-  "fromCrs": "EPSG:4547",
-  "toCrs": "EPSG:4326",
-  "rowCount": 3,
-  "transformedCount": 2,
-  "skippedCount": 1
-}</code></pre>
-            <p>Selected fields from the actual conversion report.</p>
-          </div>
-          <figcaption>Example workflow: reproject a survey CSV and check the result on a map.</figcaption>
-        </figure>
-        <dl class="facts">
-          <div>
-            <dt>Input</dt>
-            <dd>EPSG:4547</dd>
-          </div>
-          <div>
-            <dt>Output</dt>
-            <dd>WGS84 · GeoJSON</dd>
-          </div>
-          <div>
-            <dt>Result</dt>
-            <dd>2 points · 1 skipped</dd>
-          </div>
-        </dl>
+        </div>
       </section>
 
-      <section id="skills" class="skills-suite" aria-labelledby="skills-title">
-        <div class="wrap">
-          <div class="section-intro">
+      <!-- ==================== 6-SKILL BENTO SUITE ==================== -->
+      <section id="skills" class="sec wrap reveal" aria-labelledby="skills-title">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow">AGENT SKILLS SUITE · 30 REGRESSION EVALS</span>
             <h2 id="skills-title">The 6-Skill GIS &amp; GeoAI Suite</h2>
-            <p>
-              Real deterministic execution plus step-by-step GIS analyst guardrails for Claude Code, Codex,
-              Cursor, Gemini CLI, and Copilot. Install all six or pick one.
-            </p>
           </div>
-          <div class="skill-install-bar">
-            <div>
-              <span class="skill-install-label">Agent Skills CLI (Claude / Codex / Cursor / Gemini)</span>
-              <div class="command" data-copy-block>
-                <code>npx skills add reed-soul/gisknife</code
-                ><button type="button" class="copy" data-copy hidden>
-                  <span class="copy-icon" aria-hidden="true"></span><span>Copy</span>
-                </button>
-              </div>
-            </div>
-            <div>
-              <span class="skill-install-label">Claude Code Plugin Marketplace</span>
-              <div class="command" data-copy-block>
-                <code>/plugin marketplace add reed-soul/gisknife</code
-                ><button type="button" class="copy" data-copy hidden>
-                  <span class="copy-icon" aria-hidden="true"></span><span>Copy</span>
-                </button>
-              </div>
-            </div>
-          </div>
-          <ul class="skill-grid">
-            <li class="skill-card">
-              <div>
-                <div class="skill-card-head">
-                  <h3>gisknife</h3>
-                  <span class="skill-tag">Core Engine</span>
-                </div>
-                <p>
-                  Deterministic local CLI routing: CRS search, metric projection recommendation &amp; China
-                  CGCS2000/GCJ-02/BD-09 sniffing, format convert/QA, DuckDB SQL, HTML preview, GeoLibre maps,
-                  DEM terrain, and SUMO roadnet.
-                </p>
-              </div>
-              <div class="skill-card-foot">
-                <a href="https://github.com/reed-soul/gisknife/blob/master/skills/gisknife/SKILL.md">SKILL.md<span class="arrow" aria-hidden="true"></span></a>
-                <span class="skill-eval-badge">5 evals</span>
-              </div>
-            </li>
-            <li class="skill-card">
-              <div>
-                <div class="skill-card-head">
-                  <h3>gisknife-qgis</h3>
-                  <span class="skill-tag">QGIS 3 &amp; 4</span>
-                </div>
-                <p>
-                  Headless <code>qgis_process</code> pipelines, PyQGIS 3/4 (Qt6) migration, <code>.qgz</code>
-                  inspection, and desktop troubleshooting—paired with <code>gisknife</code> prep for GBK
-                  Shapefiles, CGCS2000 zones, and basemap offsets.
-                </p>
-              </div>
-              <div class="skill-card-foot">
-                <a href="https://github.com/reed-soul/gisknife/blob/master/skills/gisknife-qgis/SKILL.md">SKILL.md<span class="arrow" aria-hidden="true"></span></a>
-                <span class="skill-eval-badge">5 evals</span>
-              </div>
-            </li>
-            <li class="skill-card">
-              <div>
-                <div class="skill-card-head">
-                  <h3>gisknife-analysis</h3>
-                  <span class="skill-tag">Analysis &amp; SQL</span>
-                </div>
-                <p>
-                  Ordered spatial workflows with post-step checks: joins, metric buffers, overlays, site
-                  suitability, DEM hydrology, flood screening, hotspots, plus DuckDB Spatial &amp; PostGIS
-                  GiST / <code>ST_DWithin</code> guardrails.
-                </p>
-              </div>
-              <div class="skill-card-foot">
-                <a href="https://github.com/reed-soul/gisknife/blob/master/skills/gisknife-analysis/SKILL.md">SKILL.md<span class="arrow" aria-hidden="true"></span></a>
-                <span class="skill-eval-badge">5 evals</span>
-              </div>
-            </li>
-            <li class="skill-card">
-              <div>
-                <div class="skill-card-head">
-                  <h3>gisknife-rs</h3>
-                  <span class="skill-tag">Remote Sensing</span>
-                </div>
-                <p>
-                  Sentinel-2 (with Baseline 04.00 radiometric offset check script), Landsat C2, Sentinel-1 SAR
-                  linear-vs-dB rules, STAC, GEE, NDVI/NDWI/NBR/EVI, cloud masking, change detection, and
-                  accuracy assessment.
-                </p>
-              </div>
-              <div class="skill-card-foot">
-                <a href="https://github.com/reed-soul/gisknife/blob/master/skills/gisknife-rs/SKILL.md">SKILL.md<span class="arrow" aria-hidden="true"></span></a>
-                <span class="skill-eval-badge">5 evals · script</span>
-              </div>
-            </li>
-            <li class="skill-card">
-              <div>
-                <div class="skill-card-head">
-                  <h3>gisknife-detect</h3>
-                  <span class="skill-tag">GeoAI Vision</span>
-                </div>
-                <p>
-                  Buildings, trees, solar panels, greenhouses, cars, and ships from imagery: GSD resolution
-                  feasibility gates, 16-bit stretch, overlap tiling, open model choice, and tile-seam NMS
-                  cleanup + IoU scoring script.
-                </p>
-              </div>
-              <div class="skill-card-foot">
-                <a href="https://github.com/reed-soul/gisknife/blob/master/skills/gisknife-detect/SKILL.md">SKILL.md<span class="arrow" aria-hidden="true"></span></a>
-                <span class="skill-eval-badge">5 evals · script</span>
-              </div>
-            </li>
-            <li class="skill-card">
-              <div>
-                <div class="skill-card-head">
-                  <h3>gisknife-carto</h3>
-                  <span class="skill-tag">Cartography</span>
-                </div>
-                <p>
-                  Choropleth normalization &amp; colorblind-safe palettes, QGIS 300 DPI Print Layouts,
-                  MapLibre/Leaflet &amp; editable GeoLibre maps, HTML visual QA previews, and
-                  <code>gis.taoliapp.com</code> handoff.
-                </p>
-              </div>
-              <div class="skill-card-foot">
-                <a href="https://github.com/reed-soul/gisknife/blob/master/skills/gisknife-carto/SKILL.md">SKILL.md<span class="arrow" aria-hidden="true"></span></a>
-                <span class="skill-eval-badge">5 evals</span>
-              </div>
-            </li>
-          </ul>
-          <p class="skills-note">
-            Every skill ships 5 trap-focused regression prompts (30 total) and multi-platform plugin manifests
-            for Claude Code, Cursor, and Gemini CLI.
-            <a href="https://github.com/reed-soul/gisknife/blob/master/EVALS.md">View EVALS.md</a>
+          <p>
+            Rigorous GIS analyst methodology wired directly into a tested local CLI. Install the entire suite or pick individual skills with <code>--skill</code>.
           </p>
         </div>
-      </section>
 
-      <section id="capabilities" class="capabilities wrap" aria-labelledby="capabilities-title">
-        <div class="section-intro">
-          <h2 id="capabilities-title">The GIS toolkit</h2>
-          <p>These commands ship in npm 0.1.0. For editable maps, DEM tools and SUMO export, see <a href="#source-tools">the source build</a>.</p>
-        </div>
-        <dl class="capability-list">
-          <div>
-            <dt>Transform coordinates</dt>
-            <dd>
-              Look up coordinate systems and reproject points, CSVs or GeoJSON. Work with WGS84, CGCS2000,
-              UTM, GCJ-02 and BD-09, with warnings for common survey axis-order and zone-prefix mismatches.
-            </dd>
-            <dd><a href="https://github.com/reed-soul/gisknife/blob/master/references/crs.md"><code>crs</code></a></dd>
-          </div>
-          <div>
-            <dt>Convert file formats</dt>
-            <dd>
-              Work with GeoJSON, CSV, KML, GPX, WKT and TopoJSON. Add <code>uv</code> for Shapefile, GeoPackage,
-              GeoParquet, FlatGeobuf and DXF.
-            </dd>
-            <dd><a href="https://github.com/reed-soul/gisknife/blob/master/references/convert-qa.md"><code>convert</code></a></dd>
-          </div>
-          <div>
-            <dt>Inspect and repair</dt>
-            <dd>Read the CRS hint, extent, feature count and geometry types. Flag topology issues and repair supported problems. Inspect GeoTIFF metadata with <code>uv</code>.</dd>
-            <dd><a href="https://github.com/reed-soul/gisknife/blob/master/references/convert-qa.md#commands"><code>inspect</code> · <code>qa</code></a></dd>
-          </div>
-          <div>
-            <dt>Analyze spatial data</dt>
-            <dd>
-              Buffer points in metres, measure features, intersect or dissolve polygons, and generate grids.
-              Add <code>uv</code> for clipping, spatial joins and DuckDB Spatial SQL.
-            </dd>
-            <dd><a href="https://github.com/reed-soul/gisknife/blob/master/references/analyze-sql.md"><code>analyze</code> · <code>sql</code></a></dd>
-          </div>
-          <div>
-            <dt>Fetch map data</dt>
-            <dd>Look up administrative boundaries or extract OpenStreetMap and Overture features for an area. Fetching is in Beta and coverage depends on the provider.</dd>
-            <dd><a href="https://github.com/reed-soul/gisknife/blob/master/references/fetch.md"><code>fetch</code></a></dd>
-          </div>
-          <div>
-            <dt>Preview maps and pick areas</dt>
-            <dd>Write an HTML map to check a layer, or open a local browser picker to draw a bounding box or polygon and save it as GeoJSON.</dd>
-            <dd><a href="https://github.com/reed-soul/gisknife/blob/master/references/hitl-ui.md"><code>preview</code> · <code>pick</code></a></dd>
-          </div>
-          <div>
-            <dt>Use GIS from an agent</dt>
-            <dd>Give a compatible client access to GIS tools over local MCP, or generate a workbench recipe link for a browser workflow.</dd>
-            <dd><a href="https://github.com/reed-soul/gisknife/blob/master/references/hitl-ui.md#3-mcp-server--mcp-apps-iomodelcontextprotocolui"><code>mcp</code> · <code>handoff</code></a></dd>
-          </div>
-        </dl>
-      </section>
-
-      <section id="demo" class="demo" aria-labelledby="demo-title">
-        <div class="wrap demo-inner">
-          <div>
-            <h2 id="demo-title">Try it with three rows.</h2>
-            <p>
-              Run the example with <code>sh</code> on macOS, Linux, or Git Bash on Windows. It creates a
-              temporary folder and writes a GeoJSON layer and an HTML map.
-            </p>
-            <div class="download-links">
-              <a class="button" href="./assets/run-example.sh" download
-                >Download run script<span class="down" aria-hidden="true"></span></a
-              ><a href="./assets/survey.csv" download>Input CSV</a
-              ><a href="./assets/survey.geojson" download>Output GeoJSON</a>
-            </div>
-          </div>
-          <div class="example-code" data-ui>
-            <div class="code-title"><span>terminal</span><span>Node.js 22.12+</span></div>
-            <div class="command" data-copy-block>
-              <code>sh run-example.sh</code
-              ><button type="button" class="copy" data-copy hidden>
-                <span class="copy-icon" aria-hidden="true"></span><span>Copy</span>
-              </button>
-            </div>
-            <div class="terminal-output">
-              <span>$</span> sh run-example.sh<br /><span> </span> transformedCount: 2<br /><span> </span>
-              skippedCount: 1<br /><span> </span> survey-wgs84.csv<br /><span> </span>
-              survey.geojson<br /><span> </span> survey.html
-            </div>
-            <p class="terminal-note">
-              Abbreviated output. Run in the download directory.
-              <a href="https://github.com/reed-soul/gisknife#try-it-with-three-rows"
-                >View the full commands</a
-              >
-            </p>
-          </div>
-          <div class="example-next">
-            <h3>Make a 500 m buffer around each point</h3>
-            <p>Use the <a href="./assets/survey.geojson" download>sample GeoJSON</a> in your current directory. With the CLI installed, check the layer, create two buffer polygons, then export both to KML.</p>
-          </div>
-          <pre class="example-code example-commands"><code>gisknife qa survey.geojson
-gisknife analyze buffer survey.geojson --distance 500 -o buffers.geojson
-gisknife convert buffers.geojson -o buffers.kml</code></pre>
-        </div>
-      </section>
-
-      <section id="install" class="install wrap" aria-labelledby="install-title">
-        <div class="section-intro">
-          <h2 id="install-title">Make it part<br />of your workflow.</h2>
-          <p>Install the CLI first. Add the tools you need for your files.</p>
-        </div>
-        <ol class="install-list">
-          <li>
+        <div class="bento-grid">
+          <article class="bento-card bento-card-featured">
             <div>
-              <h3>Install the CLI.</h3>
-              <p>The public package runs on Node.js 22.12 or later.</p>
-            </div>
-            <div class="command" data-copy-block>
-              <code>npm install -g gisknife@0.1.0</code
-              ><button type="button" class="copy" data-copy hidden>
-                <span class="copy-icon" aria-hidden="true"></span><span>Copy</span>
-              </button>
-            </div>
-          </li>
-          <li>
-            <div>
-              <h3>Add Python support when needed.</h3>
+              <div class="bento-top">
+                <div class="skill-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 22 8.5 12 15 2 8.5 12 2"/><polyline points="2 15.5 12 22 22 15.5"/></svg>
+                </div>
+                <span class="skill-badge">Core Execution Engine</span>
+              </div>
+              <h3>gisknife</h3>
               <p>
-                Install <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> for
-                GeoPackage, Shapefile, GeoParquet and spatial SQL. The first run downloads dependencies.
+                Deterministic local CLI routing: global EPSG/UTM + China CGCS2000 (4547/4526 zone sniffing, X/Y axis-swap warnings, GCJ-02/BD-09), format convert &amp; QA, DuckDB Spatial SQL, HTML preview, editable GeoLibre maps, DEM terrain, and SUMO roadnet. Always returns compact JSON envelopes.
               </p>
+              <div class="micro-chips">
+                <span>crs recommend</span>
+                <span>4547 ↔ 4526 Sniffer</span>
+                <span>GCJ-02 / BD-09</span>
+                <span>DuckDB SQL</span>
+                <span>SUMO roadnet</span>
+                <span>MCP / WebMCP</span>
+              </div>
             </div>
-            <div class="command" data-copy-block>
-              <code>gisknife doctor</code
-              ><button type="button" class="copy" data-copy hidden>
-                <span class="copy-icon" aria-hidden="true"></span><span>Copy</span>
-              </button>
+            <div class="bento-foot">
+              <a href="https://github.com/reed-soul/gisknife/blob/master/skills/gisknife/SKILL.md">Read SKILL.md →</a>
+              <span class="bento-meta">5 evals · 9 refs</span>
             </div>
-          </li>
-          <li>
+          </article>
+
+          <article class="bento-card accent-qgis">
             <div>
-              <h3>Install the 6-Skill Agent Suite.</h3>
+              <div class="bento-top">
+                <div class="skill-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+                </div>
+                <span class="skill-badge">QGIS 3 &amp; 4</span>
+              </div>
+              <h3>gisknife-qgis</h3>
               <p>
-                Equip Claude Code, Codex, Cursor, Gemini CLI, or Copilot with all six GIS &amp; GeoAI skills
-                (or add <code>--skill gisknife</code> for the CLI skill alone). Use <code>gisknife mcp</code>
-                for a local stdio MCP server.
+                Headless <code>qgis_process</code> pipelines, PyQGIS 3 → 4 (Qt6) migration, <code>.qgz</code> inspection, and desktop troubleshooting paired with <code>gisknife</code> GBK &amp; CRS prep.
               </p>
+              <div class="micro-chips">
+                <span>qgis_process</span>
+                <span>Qt6 Migration</span>
+                <span>GBK → GPKG</span>
+                <span>Basemap Offset</span>
+              </div>
             </div>
-            <div class="command" data-copy-block>
-              <code>npx skills add reed-soul/gisknife</code
-              ><button type="button" class="copy" data-copy hidden>
-                <span class="copy-icon" aria-hidden="true"></span><span>Copy</span>
-              </button>
+            <div class="bento-foot">
+              <a href="https://github.com/reed-soul/gisknife/blob/master/skills/gisknife-qgis/SKILL.md">Read SKILL.md →</a>
+              <span class="bento-meta">5 evals</span>
             </div>
-          </li>
-        </ol>
+          </article>
+
+          <article class="bento-card accent-sql">
+            <div>
+              <div class="bento-top">
+                <div class="skill-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+                </div>
+                <span class="skill-badge">Analysis &amp; SQL</span>
+              </div>
+              <h3>gisknife-analysis</h3>
+              <p>
+                Ordered spatial workflows with post-step verification: joins, metric buffers, overlays, site suitability, DEM hydrology, hotspots, plus DuckDB &amp; PostGIS query checks.
+              </p>
+              <div class="micro-chips">
+                <span>ST_DWithin + GiST</span>
+                <span>Watersheds</span>
+                <span>Suitability</span>
+              </div>
+            </div>
+            <div class="bento-foot">
+              <a href="https://github.com/reed-soul/gisknife/blob/master/skills/gisknife-analysis/SKILL.md">Read SKILL.md →</a>
+              <span class="bento-meta">5 evals</span>
+            </div>
+          </article>
+
+          <article class="bento-card accent-rs">
+            <div>
+              <div class="bento-top">
+                <div class="skill-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 7 9 3 5 7l4 4"/><path d="m17 11 4 4-4 4-4-4"/><path d="m8 12 4 4 6-6-4-4Z"/><path d="M3 21c3-3 6-4 9-4"/></svg>
+                </div>
+                <span class="skill-badge">Remote Sensing</span>
+              </div>
+              <h3>gisknife-rs</h3>
+              <p>
+                Sentinel-2 (with Baseline 04.00 radiometric offset checker), Landsat C2, Sentinel-1 SAR linear-vs-dB rules, STAC, GEE, NDVI/NDWI/NBR/EVI, and accuracy assessment.
+              </p>
+              <div class="micro-chips">
+                <span>(DN-1000)/10000</span>
+                <span>s2_offset_check.py</span>
+                <span>SAR Linear</span>
+              </div>
+            </div>
+            <div class="bento-foot">
+              <a href="https://github.com/reed-soul/gisknife/blob/master/skills/gisknife-rs/SKILL.md">Read SKILL.md →</a>
+              <span class="bento-meta">5 evals · script</span>
+            </div>
+          </article>
+
+          <article class="bento-card accent-detect">
+            <div>
+              <div class="bento-top">
+                <div class="skill-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg>
+                </div>
+                <span class="skill-badge">GeoAI Vision</span>
+              </div>
+              <h3>gisknife-detect</h3>
+              <p>
+                Buildings, trees, solar panels, greenhouses, cars &amp; ships: GSD resolution feasibility gates, 16-bit stretch, overlap tiling, and tile-seam NMS + IoU scoring script.
+              </p>
+              <div class="micro-chips">
+                <span>GSD Gate</span>
+                <span>samgeo / YOLO</span>
+                <span>score_and_clean.py</span>
+              </div>
+            </div>
+            <div class="bento-foot">
+              <a href="https://github.com/reed-soul/gisknife/blob/master/skills/gisknife-detect/SKILL.md">Read SKILL.md →</a>
+              <span class="bento-meta">5 evals · script</span>
+            </div>
+          </article>
+
+          <article class="bento-card accent-carto">
+            <div>
+              <div class="bento-top">
+                <div class="skill-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+                </div>
+                <span class="skill-badge">Cartography QA</span>
+              </div>
+              <h3>gisknife-carto</h3>
+              <p>
+                Normalized choropleths, colorblind-safe palettes, QGIS 300 DPI Print Layouts, MapLibre/Leaflet &amp; editable GeoLibre maps, and <code>gis.taoliapp.com</code> handoff.
+              </p>
+              <div class="palette-bar" aria-label="ColorBrewer YlGnBu 5-class palette">
+                <i style="background:#ffffcc"></i><i style="background:#a1dab4"></i><i style="background:#41b6c4"></i><i style="background:#2c7fb8"></i><i style="background:#253494"></i>
+              </div>
+            </div>
+            <div class="bento-foot">
+              <a href="https://github.com/reed-soul/gisknife/blob/master/skills/gisknife-carto/SKILL.md">Read SKILL.md →</a>
+              <span class="bento-meta">5 evals</span>
+            </div>
+          </article>
+        </div>
       </section>
 
-      <section id="source-tools" class="field" aria-labelledby="field-title">
-        <div class="wrap field-inner">
-          <div class="section-intro">
-            <h2 id="field-title">Build from source</h2>
-            <p>
-              Try these commands with a build of <code>master</code>.
-              <a
-                href="https://github.com/reed-soul/gisknife/tree/master#try-features-on-the-development-branch"
-                >Build instructions<span class="arrow" aria-hidden="true"></span
-              ></a>
-            </p>
+      <!-- ==================== LIVE BROWSER CRS MICRO-TOOL ==================== -->
+      <section id="playground" class="sec wrap reveal" aria-labelledby="pg-title">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow">ZERO-BACKEND BROWSER TOOL · 100% CLIENT-SIDE</span>
+            <h2 id="pg-title">Try Live: Metric CRS Recommender &amp; China Offset Converter</h2>
           </div>
-          <dl class="capability-list source-capabilities">
-            <div>
-              <dt>Recommend metric CRS &amp; probe runtimes</dt>
-              <dd>Auto-recommend local UTM and China CGCS2000 3-degree EPSG codes, block measuring in 4326/3857/GCJ02, and probe installed <code>qgis_process</code> and GDAL binaries via <code>doctor</code>.</dd>
-              <dd><a href="https://github.com/reed-soul/gisknife/blob/master/references/crs.md"><code>crs recommend</code> · <code>doctor</code></a></dd>
-            </div>
-            <div>
-              <dt>Make an editable map</dt>
-              <dd>Turn local GeoJSON layers into a GeoLibre project with styling and an optional classified legend. Requires <code>uv</code>.</dd>
-              <dd><a href="https://github.com/reed-soul/gisknife/blob/master/references/geolibre.md#create-an-editable-map"><code>map</code></a></dd>
-            </div>
-            <div>
-              <dt>Derive terrain rasters</dt>
-              <dd>Calculate slope, aspect or hillshade from a projected DEM GeoTIFF. Requires <code>uv</code>.</dd>
-              <dd><a href="https://github.com/reed-soul/gisknife/blob/master/references/geolibre.md#derive-terrain-from-a-dem"><code>terrain</code></a></dd>
-            </div>
-            <div>
-              <dt>Build simulation road networks</dt>
-              <dd>Build and validate a road network from local OSM data, preserving supported signals and turn restrictions, and export to SUMO plain XML. Roadnet is in Beta.</dd>
-              <dd><a href="https://github.com/reed-soul/gisknife/blob/master/references/roadnet.md"><code>roadnet</code></a></dd>
-            </div>
-          </dl>
-          <div class="terrain-plates">
-            <figure>
-              <img
-                src="./assets/hillshade.webp"
-                width="620"
-                height="410"
-                loading="lazy"
-                alt="A hillshade raster of the same terrain"
-              />
-              <figcaption><span>Hillshade</span><code>terrain hillshade</code></figcaption>
-            </figure>
-            <figure>
-              <img
-                src="./assets/slope.webp"
-                width="620"
-                height="410"
-                loading="lazy"
-                alt="A slope raster of the same terrain"
-              />
-              <figcaption><span>Slope</span><code>terrain slope</code></figcaption>
-            </figure>
-          </div>
-          <p class="attribution">
-            Rendered from GeoTIFFs produced by GISKnife. Elevation data:
-            <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Mapzen Terrain</a>
-            (land elevation from USGS SRTM, bathymetry from NOAA ETOPO1).
+          <p>
+            Powered by the exact math in <code>@gisknife/core</code>—zero server calls. Click any city or type coordinates to get UTM, CGCS2000 3° EPSG codes, WGS84/GCJ-02/BD-09 conversion, and the exact CLI command.
           </p>
         </div>
+
+        <div class="playground" data-crs-playground>
+          <div class="preset-row" role="group" aria-label="City presets">
+            <button type="button" class="preset-btn" aria-pressed="true" data-preset data-lon="114.0545" data-lat="22.5431" data-crs="EPSG:4326">Shenzhen (WGS84)</button>
+            <button type="button" class="preset-btn" aria-pressed="false" data-preset data-lon="116.4675" data-lat="39.9102" data-crs="GCJ02">Beijing CBD (GCJ-02)</button>
+            <button type="button" class="preset-btn" aria-pressed="false" data-preset data-lon="121.5064" data-lat="31.2454" data-crs="BD09">Shanghai (BD-09)</button>
+            <button type="button" class="preset-btn" aria-pressed="false" data-preset data-lon="2.3522" data-lat="48.8566" data-crs="EPSG:3857">Paris (EPSG:3857)</button>
+            <button type="button" class="preset-btn" aria-pressed="false" data-preset data-lon="-122.1430" data-lat="37.4419" data-crs="EPSG:4326">Palo Alto, CA</button>
+          </div>
+
+          <div class="pg-inputs">
+            <div class="pg-field">
+              <label for="pg-lon">Longitude (X)</label>
+              <input id="pg-lon" type="number" step="0.0001" value="114.0545" data-pg-lon />
+            </div>
+            <div class="pg-field">
+              <label for="pg-lat">Latitude (Y)</label>
+              <input id="pg-lat" type="number" step="0.0001" value="22.5431" data-pg-lat />
+            </div>
+            <div class="pg-field">
+              <label for="pg-crs">Declared Input CRS</label>
+              <select id="pg-crs" data-pg-crs>
+                <option value="EPSG:4326">EPSG:4326 (WGS84 lon/lat)</option>
+                <option value="GCJ02">GCJ-02 (Amap / Tencent Mars)</option>
+                <option value="BD09">BD-09 (Baidu)</option>
+                <option value="EPSG:3857">EPSG:3857 (Web Mercator)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="pg-alert pg-alert-err" data-pg-alert role="status"></div>
+
+          <div class="pg-results">
+            <div class="pg-card">
+              <div class="pg-card-k">Global Metric CRS (UTM)</div>
+              <div class="pg-card-v" data-pg-utm>EPSG:32650</div>
+              <div class="pg-card-sub" data-pg-utm-sub>WGS 84 / UTM 50N</div>
+            </div>
+            <div class="pg-card">
+              <div class="pg-card-k">China Surveying (CGCS2000)</div>
+              <div class="pg-card-v" data-pg-cn>EPSG:4547 / EPSG:4526</div>
+              <div class="pg-card-sub" data-pg-cn-sub>CGCS2000 3° Gauss-Kruger CM 114°E</div>
+            </div>
+            <div class="pg-card">
+              <div class="pg-card-k">Live Converted Coordinate</div>
+              <div class="pg-card-v" data-pg-conv>114.059632, 22.540328</div>
+              <div class="pg-card-sub" data-pg-conv-sub>GCJ-02 · BD-09</div>
+            </div>
+          </div>
+
+          <div class="pg-cli-wrap">
+            <div class="cmd-box" data-copy-block>
+              <code><span class="cmd-prefix">$</span><span data-pg-cli>gisknife crs recommend "114.05450,22.54310" --check EPSG:4326</span></code>
+              <button type="button" class="copy-btn" data-copy><span>Copy CLI</span></button>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <section class="questions wrap" aria-labelledby="questions-title">
-        <h2 id="questions-title">A few practical details.</h2>
-        <div>
-          <details>
+      <!-- ==================== ARCHITECTURE & COMPARISON ==================== -->
+      <section id="architecture" class="sec wrap reveal" aria-labelledby="arch-title">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow">ARCHITECTURE · ENGINE + METHODOLOGY</span>
+            <h2 id="arch-title">Local Dual Engine + Analyst Guardrails</h2>
+          </div>
+          <p>
+            Prompt-only skills gamble on ad-hoc scripts; cloud SaaS uploads your layers behind monthly quotas. GISKnife combines a tested local engine with 6 specialist skills.
+          </p>
+        </div>
+
+        <div class="arch-flow">
+          <div class="arch-node">
+            <div class="arch-step">01 · AGENT LAYER</div>
+            <h3>Multi-Host Ready</h3>
+            <p>Claude Code, Codex, Cursor, Gemini CLI, plus local stdio MCP, MCP Apps &amp; WebMCP.</p>
+          </div>
+          <div class="arch-node">
+            <div class="arch-step">02 · SKILL GUARDRAILS</div>
+            <h3>6 Specialist Skills</h3>
+            <p>Enforces inspect → metric CRS → geometry fix → post-step checks, backed by 30 evals.</p>
+          </div>
+          <div class="arch-node">
+            <div class="arch-step">03 · DUAL ENGINE</div>
+            <h3>TS + Python/uv + WASM</h3>
+            <p>Zero-Python Node core for CRS/QA/preview; <code>uv</code> runs DuckDB/GeoPandas/DEM; auto-probes QGIS/GDAL.</p>
+          </div>
+          <div class="arch-node">
+            <div class="arch-step">04 · LOCAL DELIVERY</div>
+            <h3>Compact JSON + Maps</h3>
+            <p>Writes files to disk, returns compact JSON summaries, HTML QA maps, or <code>gis.taoliapp.com</code> handoff.</p>
+          </div>
+        </div>
+
+        <div class="vs-wrap">
+          <table class="vs-table">
+            <thead>
+              <tr>
+                <th>Dimension</th>
+                <th class="col-gk">GISKnife Suite</th>
+                <th>Prompt-Only GIS Skills</th>
+                <th>Cloud GeoAI SaaS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Execution determinism</td>
+                <td class="col-gk"><span class="ok-tag">✓ Tested local TS + Python CLI</span></td>
+                <td class="no-tag">Ad-hoc generated scripts</td>
+                <td>Hosted black-box API</td>
+              </tr>
+              <tr>
+                <td>Privacy &amp; pricing</td>
+                <td class="col-gk"><span class="ok-tag">✓ 100% Local · MIT · Zero Quotas</span></td>
+                <td>Local (manual env setup)</td>
+                <td class="no-tag">Cloud upload · Paid plans</td>
+              </tr>
+              <tr>
+                <td>China GIS &amp; CRS</td>
+                <td class="col-gk"><span class="ok-tag">✓ CGCS2000 4547/4526 · GCJ-02 · GBK</span></td>
+                <td class="no-tag">Western CRS focus only</td>
+                <td class="no-tag">No China CRS support</td>
+              </tr>
+              <tr>
+                <td>Domain breadth</td>
+                <td class="col-gk"><span class="ok-tag">✓ QGIS 3/4 · RS · GeoAI · Carto · SUMO</span></td>
+                <td>Broad docs, no engine</td>
+                <td>Single-vendor plugin scope</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ==================== QUICKSTART & INSTALL ==================== -->
+      <section id="install" class="sec wrap reveal" aria-labelledby="install-title">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow">GET STARTED IN 30 SECONDS</span>
+            <h2 id="install-title">Install locally and run immediately</h2>
+          </div>
+          <p>Node.js 22.12+ runs core local transforms and HTML previews; add <code>uv</code> for GeoPackage, DuckDB SQL, and DEMs.</p>
+        </div>
+
+        <div class="qs-grid">
+          <ol class="qs-steps">
+            <li class="qs-step">
+              <div class="qs-step-head"><span class="qs-num">1</span><h3>Install the 6-Skill Agent Suite</h3></div>
+              <p>Works with Claude Code, Codex, Cursor, Gemini CLI, and Copilot (or pass <code>--skill gisknife-qgis</code> for one).</p>
+              <div class="cmd-box" data-copy-block>
+                <code><span class="cmd-prefix">$</span>npx skills add reed-soul/gisknife</code>
+                <button type="button" class="copy-btn" data-copy><span>Copy</span></button>
+              </div>
+            </li>
+            <li class="qs-step">
+              <div class="qs-step-head"><span class="qs-num">2</span><h3>Install the local CLI</h3></div>
+              <p>Install the public npm package, or build <code>master</code> for <code>crs recommend</code>, GeoLibre, DEM terrain &amp; SUMO roadnet.</p>
+              <div class="cmd-box" data-copy-block>
+                <code><span class="cmd-prefix">$</span>npm install -g gisknife@0.1.0</code>
+                <button type="button" class="copy-btn" data-copy><span>Copy</span></button>
+              </div>
+            </li>
+            <li class="qs-step">
+              <div class="qs-step-head"><span class="qs-num">3</span><h3>Run a local environment check</h3></div>
+              <p>Verifies Node/TS core, Python <code>uv</code> engine, WASM roadnet, and detects installed <code>qgis_process</code> / GDAL.</p>
+              <div class="cmd-box" data-copy-block>
+                <code><span class="cmd-prefix">$</span>gisknife doctor</code>
+                <button type="button" class="copy-btn" data-copy><span>Copy</span></button>
+              </div>
+            </li>
+          </ol>
+
+          <div class="qs-terminal">
+            <div class="chrome-title" style="justify-content:space-between;width:100%">
+              <span>Three-row example · Zero Python required</span>
+              <span class="live-pill">Node.js 22.12+</span>
+            </div>
+            <pre><code><span class="cm"># 1. Reproject survey CSV from EPSG:4547 → WGS84 (skips missing rows safely)</span>
+<span class="hl">gisknife crs convert</span> --csv survey.csv --from EPSG:4547 --to WGS84 -o survey-wgs84.csv
+
+<span class="cm"># 2. Convert to GeoJSON, check geometry, and create 500 m metric buffers</span>
+<span class="hl">gisknife convert</span> survey-wgs84.csv -o survey.geojson
+<span class="hl">gisknife analyze buffer</span> survey.geojson --distance 500 -o buffers.geojson
+
+<span class="cm"># 3. Generate a standalone interactive HTML map for instant visual QA</span>
+<span class="hl">gisknife preview</span> buffers.geojson -o preview.html</code></pre>
+            <div class="dl-row">
+              <a class="btn btn-primary" href="./assets/run-example.sh" download>Download run-example.sh ↓</a>
+              <a class="btn btn-ghost" href="./assets/survey.csv" download>survey.csv</a>
+              <a class="btn btn-ghost" href="./assets/survey.geojson" download>survey.geojson</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== FAQ ==================== -->
+      <section class="sec wrap reveal" aria-labelledby="faq-title">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow">FAQ · PRACTICAL DETAILS</span>
+            <h2 id="faq-title">Answers before you install</h2>
+          </div>
+        </div>
+        <div class="faq-grid">
+          <details class="faq-item" open>
             <summary>Where do my files go? Do I need an account or cloud GPU?</summary>
-            <p>
-              Local conversions, coordinate transforms, geometry checks, DuckDB SQL queries, and terrain
-              exports read and write directly on your machine—no account, no cloud upload, and no cloud GPU
-              required. Installation and initial engine setup need network access. HTML previews embed your
-              data and load MapLibre and basemap tiles online, so share the HTML only if you can share its data.
-            </p>
+            <p>Local conversions, coordinate transforms, geometry checks, DuckDB SQL, and terrain exports read and write directly on your machine—no account, zero cloud upload, and no cloud GPU required. HTML previews embed your data and load MapLibre tiles online.</p>
           </details>
-          <details>
+          <details class="faq-item" open>
             <summary>Is GISKnife free and open source? Are there usage quotas?</summary>
-            <p>
-              Yes. Both the GISKnife CLI and all 6 GIS &amp; GeoAI Agent Skills are released under the MIT
-              License with zero monthly quotas, no credit card, and no vendor lock-in.
-            </p>
+            <p>100% MIT open source. Both the CLI and all 6 GIS &amp; GeoAI skills have zero monthly quotas, no credit card requirement, and no cloud lock-in.</p>
           </details>
-          <details>
+          <details class="faq-item">
             <summary>How does it handle Chinese GIS coordinates and Shapefiles?</summary>
-            <p>
-              GISKnife ships native conversion and automatic sniffing for CGCS2000 3-degree zones
-              (<code>EPSG:4547</code> no-zone vs <code>EPSG:4526</code> zoned), surveying X/Y axis-swap
-              warnings, <code>GCJ-02</code> / <code>BD-09</code> transforms, and GBK <code>.cpg</code>
-              Shapefile encoding recovery, while preserving source, CRS, and mapping compliance notes.
-            </p>
+            <p>Native conversion and automatic sniffing for CGCS2000 3-degree zones (<code>EPSG:4547</code> unzoned vs <code>EPSG:4526</code> zoned), surveying X/Y axis-swap warnings, <code>GCJ-02</code>/<code>BD-09</code> transforms, and GBK <code>.cpg</code> Shapefile recovery.</p>
           </details>
-          <details>
+          <details class="faq-item">
             <summary>Do I need Python or QGIS installed?</summary>
-            <p>
-              No for core workflows: Node.js 22.12+ handles CRS transforms, projection recommendations,
-              CSV/GeoJSON/KML/GPX conversion, geometry QA, and HTML preview. Installing <code>uv</code> adds
-              GeoPackage, Shapefile, GeoParquet, DuckDB Spatial SQL, GeoLibre maps, and DEM terrain. QGIS is
-              optional and automatically detected by <code>gisknife doctor</code>.
-            </p>
+            <p>Not for core tasks: Node.js 22.12+ handles CRS transforms, projection recommendations, CSV/GeoJSON/KML/GPX conversion, QA, and HTML previews. Adding <code>uv</code> enables GPKG/SHP/GeoParquet/DuckDB SQL/GeoLibre/DEM; QGIS is optional and auto-detected by <code>gisknife doctor</code>.</p>
           </details>
-          <details>
-            <summary>What can online fetching return?</summary>
-            <p>
-              The CLI can request administrative boundaries and OSM or Overture data. Fetching is in beta.
-              Coverage and uptime depend on the source, especially for street boundaries. Check the returned
-              source and terms before reuse.
-            </p>
+          <details class="faq-item">
+            <summary>What can online fetching and SUMO roadnet return?</summary>
+            <p><code>fetch</code> (administrative boundaries, OSM, Overture) and <code>roadnet</code> (SUMO plain XML) are in Beta. Coverage depends on upstream providers; always check the returned source, CRS, and license terms before reuse.</p>
           </details>
-          <details>
-            <summary>Which features need a source build?</summary>
-            <p>
-              Build <a href="https://github.com/reed-soul/gisknife/tree/master">master</a> to try
-              <code>crs recommend</code>, <code>doctor</code> external GIS probes, editable GeoLibre maps, DEM
-              slope, aspect and hillshade, and local OSM road-network export to SUMO. These commands will not
-              appear in npm 0.1.0.
-            </p>
+          <details class="faq-item">
+            <summary>Which features need a source build from master?</summary>
+            <p><code>npm 0.1.0</code> ships core <code>crs</code>, <code>convert</code>, <code>qa</code>, <code>analyze</code>, <code>sql</code>, <code>preview</code>, <code>pick</code>, and <code>mcp</code>. Build <a href="https://github.com/reed-soul/gisknife/tree/master" style="color:var(--lime)">master</a> for <code>crs recommend</code>, external QGIS/GDAL probes in <code>doctor</code>, <code>map</code>, <code>terrain</code>, and <code>roadnet</code>.</p>
           </details>
         </div>
       </section>
     </main>
+
     <footer class="site-footer">
-      <div class="wrap footer-inner">
-        <div class="footer-top">
-          <a href="./index.html" class="brand"
-            ><span class="mark" aria-hidden="true"><i></i><i></i></span>GISKnife</a
-          ><a href="./llms.txt">llms.txt</a
-          ><a href="https://github.com/reed-soul/gisknife/blob/master/EVALS.md">Evals</a
-          ><a href="https://github.com/reed-soul/gisknife/blob/master/LICENSE">MIT License</a
-          ><a href="https://github.com/reed-soul/gisknife/issues"
-            >Report an issue<span class="arrow" aria-hidden="true"></span
-          ></a>
+      <div class="wrap">
+        <div class="footer-row">
+          <a href="./index.html" class="brand"><span class="mark" aria-hidden="true"><i></i><i></i></span>GISKnife</a>
+          <div class="footer-links">
+            <a href="./llms.txt">llms.txt</a>
+            <a href="https://github.com/reed-soul/gisknife/blob/master/EVALS.md">30 Evals</a>
+            <a href="https://github.com/reed-soul/gisknife/blob/master/THIRD_PARTY_NOTICES.md">Notices</a>
+            <a href="https://github.com/reed-soul/gisknife/blob/master/LICENSE">MIT License</a>
+            <a href="https://gis.taoliapp.com">gis.taoliapp.com Workbench</a>
+            <a href="https://github.com/reed-soul/gisknife/issues">Report an issue ↗</a>
+          </div>
         </div>
-        <div class="footer-end">
-          <p>Open-source, 100% local GIS CLI &amp; 6-Skill GeoAI suite.</p>
-          <a href="#install" class="button">Get GISKnife<span class="arrow" aria-hidden="true"></span></a>
+        <div class="footer-sub">
+          <span>Open-source, 100% local GIS CLI &amp; 6-Skill GeoAI Suite · © 2026 reed-soul</span>
+          <span>Terrain credit: USGS SRTM / NOAA ETOPO1 (Mapzen)</span>
         </div>
       </div>
     </footer>

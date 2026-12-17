@@ -1,65 +1,342 @@
-const views = document.querySelector('[data-views]')
-const panels = document.querySelectorAll('[data-panel]')
-const filename = document.querySelector('#figure-file')
-
-function selectView(selected) {
-  for (const button of views.querySelectorAll('button')) {
-    button.setAttribute('aria-pressed', String(button === selected))
-  }
-  for (const panel of panels) {
-    panel.hidden = panel.dataset.panel !== selected.dataset.view
-  }
-  filename.textContent = selected.dataset.file
-}
-
-if (views) {
-  selectView(views.querySelector('[aria-pressed="true"]'))
-  views.hidden = false
-  views.addEventListener('click', event => {
-    const selected = event.target.closest('button[data-view]')
-    if (selected) selectView(selected)
-  })
-}
-
-const points = document.querySelectorAll('[data-point]')
-const pointLabel = document.querySelector('[data-point-label]')
-const pointCoordinates = document.querySelector('[data-point-coordinates]')
-for (const point of points) {
-  point.disabled = false
-  point.addEventListener('click', () => {
-    for (const marker of points) {
-      marker.setAttribute('aria-pressed', String(marker === point))
-    }
-    pointLabel.textContent = point.textContent
-    pointCoordinates.textContent = point.dataset.coordinates
-  })
-}
-
-const status = document.querySelector('[data-copy-status]')
+/* ==================== COPY BUTTONS ==================== */
+const copyStatus = document.querySelector('[data-copy-status]')
 for (const block of document.querySelectorAll('[data-copy-block]')) {
   const button = block.querySelector('[data-copy]')
-  const label = button.querySelector('span:last-child')
+  const label = button?.querySelector('span:last-child')
   const command = block.querySelector('code')
+  if (!button || !label || !command) continue
   const defaultLabel = label.textContent
   let reset
-  button.hidden = false
   button.addEventListener('click', async () => {
     clearTimeout(reset)
+    const text = (command.dataset.copyText || command.textContent || '').trim()
     try {
-      await navigator.clipboard.writeText(command.textContent)
-      label.textContent = document.body.dataset.copied
-      status.textContent = label.textContent
+      await navigator.clipboard.writeText(text)
+      label.textContent = document.body.dataset.copied || 'Copied'
+      if (copyStatus) copyStatus.textContent = label.textContent
       reset = setTimeout(() => {
         label.textContent = defaultLabel
-        status.textContent = ''
-      }, 1800)
+        if (copyStatus) copyStatus.textContent = ''
+      }, 1700)
     } catch {
       const range = document.createRange()
       range.selectNodeContents(command)
-      const selection = window.getSelection()
-      selection.removeAllRanges()
-      selection.addRange(range)
-      status.textContent = document.body.dataset.copyError
+      const sel = window.getSelection()
+      sel?.removeAllRanges()
+      sel?.addRange(range)
+      if (copyStatus) copyStatus.textContent = document.body.dataset.copyError || ''
     }
   })
+}
+
+/* ==================== HERO INSTALL TABS ==================== */
+const heroInstall = document.querySelector('[data-hero-install]')
+if (heroInstall) {
+  const tabs = heroInstall.querySelectorAll('[data-install-tab]')
+  const codeEl = heroInstall.querySelector('[data-install-code]')
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.setAttribute('aria-selected', String(t === tab)))
+      if (codeEl && tab.dataset.cmd) {
+        codeEl.textContent = tab.dataset.cmd
+      }
+    })
+  })
+}
+
+/* ==================== INTERACTIVE PRODUCT THEATER ==================== */
+const theater = document.querySelector('[data-theater]')
+if (theater) {
+  const scenes = Array.from(theater.querySelectorAll('[data-scene]'))
+  const tabs = Array.from(theater.querySelectorAll('[data-theater-tab]'))
+  const cmdEl = theater.querySelector('[data-theater-cmd]')
+  const jsonEl = theater.querySelector('[data-theater-json]')
+  const titleEl = theater.querySelector('[data-theater-title]')
+  const playBtn = theater.querySelector('[data-theater-play]')
+  let idx = 0
+  let paused = false
+  let timer = null
+
+  function activateScene(nextIdx) {
+    idx = (nextIdx + scenes.length) % scenes.length
+    scenes.forEach((s, i) => s.classList.toggle('is-active', i === idx))
+    tabs.forEach((t, i) => {
+      t.setAttribute('aria-selected', String(i === idx))
+      // Restart progress bar transition cleanly
+      if (i === idx) {
+        t.classList.remove('restart')
+        void t.offsetWidth
+      }
+    })
+    const active = scenes[idx]
+    if (cmdEl) cmdEl.textContent = active.dataset.cmd || ''
+    if (jsonEl) jsonEl.innerHTML = active.dataset.json || ''
+    if (titleEl) titleEl.textContent = active.dataset.title || ''
+  }
+
+  function schedule() {
+    clearInterval(timer)
+    if (!paused && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      timer = setInterval(() => activateScene(idx + 1), 6000)
+    }
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => {
+      activateScene(i)
+      schedule()
+    })
+  })
+
+  if (playBtn) {
+    playBtn.addEventListener('click', () => {
+      paused = !paused
+      theater.classList.toggle('is-paused', paused)
+      playBtn.textContent = paused
+        ? playBtn.dataset.playLabel || 'Play'
+        : playBtn.dataset.pauseLabel || 'Pause'
+      schedule()
+    })
+  }
+
+  activateScene(0)
+  schedule()
+}
+
+/* ==================== BEFORE / AFTER DRAG COMPARE ==================== */
+const compareShell = document.querySelector('[data-compare]')
+if (compareShell) {
+  const stage = compareShell.querySelector('[data-ba-stage]')
+  const range = compareShell.querySelector('[data-ba-range]')
+  const modeBtns = compareShell.querySelectorAll('[data-compare-mode]')
+  const views = compareShell.querySelectorAll('[data-ba-view]')
+  const leftTag = compareShell.querySelector('[data-ba-left]')
+  const rightTag = compareShell.querySelector('[data-ba-right]')
+  const m1k = compareShell.querySelector('[data-m1-k]')
+  const m1v = compareShell.querySelector('[data-m1-v]')
+  const m2k = compareShell.querySelector('[data-m2-k]')
+  const m2v = compareShell.querySelector('[data-m2-v]')
+
+  function setSplit(pct) {
+    const clamped = Math.max(4, Math.min(96, pct))
+    if (stage) stage.style.setProperty('--split', `${clamped}%`)
+    if (range) range.value = String(Math.round(clamped))
+  }
+
+  range?.addEventListener('input', e => setSplit(Number(e.target.value)))
+
+  modeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      modeBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)))
+      const mode = btn.dataset.compareMode
+      views.forEach(v => {
+        v.hidden = v.dataset.baView !== mode
+      })
+      if (leftTag) leftTag.textContent = btn.dataset.left || ''
+      if (rightTag) rightTag.textContent = btn.dataset.right || ''
+      if (m1k) m1k.textContent = btn.dataset.m1k || ''
+      if (m1v) m1v.textContent = btn.dataset.m1v || ''
+      if (m2k) m2k.textContent = btn.dataset.m2k || ''
+      if (m2v) m2v.textContent = btn.dataset.m2v || ''
+      setSplit(52)
+    })
+  })
+  setSplit(52)
+}
+
+/* ==================== CURSOR SPOTLIGHT ON BENTO CARDS ==================== */
+for (const card of document.querySelectorAll('.bento-card')) {
+  card.addEventListener('pointermove', e => {
+    const rect = card.getBoundingClientRect()
+    card.style.setProperty('--mx', `${e.clientX - rect.left}px`)
+    card.style.setProperty('--my', `${e.clientY - rect.top}px`)
+  })
+}
+
+/* ==================== LIVE BROWSER CRS & CHINA OFFSET TOOL ==================== */
+const pg = document.querySelector('[data-crs-playground]')
+if (pg) {
+  const PI = Math.PI
+  const X_PI = (PI * 3000.0) / 180.0
+  const A = 6378245.0
+  const EE = 0.00669342162296594
+
+  const outOfChina = (lon, lat) => lon < 72.004 || lon > 137.8347 || lat < 0.8293 || lat > 55.8271
+  function tLat(x, y) {
+    let r = -100 + 2 * x + 3 * y + 0.2 * y * y + 0.1 * x * y + 0.2 * Math.sqrt(Math.abs(x))
+    r += ((20 * Math.sin(6 * x * PI) + 20 * Math.sin(2 * x * PI)) * 2) / 3
+    r += ((20 * Math.sin(y * PI) + 40 * Math.sin((y / 3) * PI)) * 2) / 3
+    r += ((160 * Math.sin((y / 12) * PI) + 320 * Math.sin((y * PI) / 30)) * 2) / 3
+    return r
+  }
+  function tLon(x, y) {
+    let r = 300 + x + 2 * y + 0.1 * x * x + 0.1 * x * y + 0.1 * Math.sqrt(Math.abs(x))
+    r += ((20 * Math.sin(6 * x * PI) + 20 * Math.sin(2 * x * PI)) * 2) / 3
+    r += ((20 * Math.sin(x * PI) + 40 * Math.sin((x / 3) * PI)) * 2) / 3
+    r += ((150 * Math.sin((x / 12) * PI) + 300 * Math.sin((x / 30) * PI)) * 2) / 3
+    return r
+  }
+  function wgs2gcj(lon, lat) {
+    if (outOfChina(lon, lat)) return [lon, lat]
+    let dLat = tLat(lon - 105, lat - 35)
+    let dLon = tLon(lon - 105, lat - 35)
+    const radLat = (lat / 180) * PI
+    let magic = Math.sin(radLat)
+    magic = 1 - EE * magic * magic
+    const sm = Math.sqrt(magic)
+    dLat = (dLat * 180) / (((A * (1 - EE)) / (magic * sm)) * PI)
+    dLon = (dLon * 180) / ((A / sm) * Math.cos(radLat) * PI)
+    return [lon + dLon, lat + dLat]
+  }
+  function gcj2wgs(lon, lat) {
+    if (outOfChina(lon, lat)) return [lon, lat]
+    let wLon = lon
+    let wLat = lat
+    for (let i = 0; i < 15; i++) {
+      const [gLon, gLat] = wgs2gcj(wLon, wLat)
+      const dLon = gLon - lon
+      const dLat = gLat - lat
+      wLon -= dLon
+      wLat -= dLat
+      if (Math.abs(dLon) < 1e-8 && Math.abs(dLat) < 1e-8) break
+    }
+    return [wLon, wLat]
+  }
+  function gcj2bd(lon, lat) {
+    const z = Math.sqrt(lon * lon + lat * lat) + 0.00002 * Math.sin(lat * X_PI)
+    const theta = Math.atan2(lat, lon) + 0.000003 * Math.cos(lon * X_PI)
+    return [z * Math.cos(theta) + 0.0065, z * Math.sin(theta) + 0.006]
+  }
+  function bd2gcj(lon, lat) {
+    const x = lon - 0.0065
+    const y = lat - 0.006
+    const z = Math.sqrt(x * x + y * y) - 0.00002 * Math.sin(y * X_PI)
+    const theta = Math.atan2(y, x) - 0.000003 * Math.cos(x * X_PI)
+    return [z * Math.cos(theta), z * Math.sin(theta)]
+  }
+
+  function utmEpsg(lon, lat) {
+    if (lat > 84) return { code: 'EPSG:3413', label: 'Polar Stereographic North' }
+    if (lat < -80) return { code: 'EPSG:3031', label: 'Antarctic Polar Stereographic' }
+    let zone = Math.min(60, Math.max(1, Math.floor((lon + 180) / 6) + 1))
+    if (lat >= 56 && lat < 64 && lon >= 3 && lon < 12) zone = 32
+    const north = lat >= 0
+    return {
+      code: `EPSG:${(north ? 32600 : 32700) + zone}`,
+      label: `WGS 84 / UTM ${zone}${north ? 'N' : 'S'}`,
+    }
+  }
+
+  const lonIn = pg.querySelector('[data-pg-lon]')
+  const latIn = pg.querySelector('[data-pg-lat]')
+  const crsIn = pg.querySelector('[data-pg-crs]')
+  const alertEl = pg.querySelector('[data-pg-alert]')
+  const utmVal = pg.querySelector('[data-pg-utm]')
+  const utmSub = pg.querySelector('[data-pg-utm-sub]')
+  const cnVal = pg.querySelector('[data-pg-cn]')
+  const cnSub = pg.querySelector('[data-pg-cn-sub]')
+  const convVal = pg.querySelector('[data-pg-conv]')
+  const convSub = pg.querySelector('[data-pg-conv-sub]')
+  const cliEl = pg.querySelector('[data-pg-cli]')
+  const presets = pg.querySelectorAll('[data-preset]')
+  const isZh = document.documentElement.lang.startsWith('zh')
+
+  function compute() {
+    const lon = parseFloat(lonIn.value)
+    const lat = parseFloat(latIn.value)
+    const srcCrs = crsIn.value
+    if (!Number.isFinite(lon) || !Number.isFinite(lat) || lon < -180 || lon > 180 || lat < -90 || lat > 90) {
+      return
+    }
+
+    let wgs = [lon, lat]
+    if (srcCrs === 'GCJ02') wgs = gcj2wgs(lon, lat)
+    else if (srcCrs === 'BD09') wgs = gcj2wgs(...bd2gcj(lon, lat))
+    const gcj = wgs2gcj(wgs[0], wgs[1])
+    const bd = gcj2bd(gcj[0], gcj[1])
+
+    const utm = utmEpsg(wgs[0], wgs[1])
+    utmVal.textContent = utm.code
+    utmSub.textContent = utm.label
+
+    const inCn = wgs[0] >= 73.5 && wgs[0] <= 136.5 && wgs[1] >= 3 && wgs[1] <= 54
+    if (inCn) {
+      const z = Math.min(45, Math.max(25, Math.round(wgs[0] / 3)))
+      const noZ = `EPSG:${4534 + (z - 25)}`
+      const withZ = `EPSG:${4513 + (z - 25)}`
+      cnVal.textContent = `${noZ} / ${withZ}`
+      cnSub.textContent = isZh
+        ? `CGCS2000 3度带 · 中央经线 ${z * 3}°E（无带号 / ${z}带）`
+        : `CGCS2000 3° Gauss-Kruger CM ${z * 3}°E (unzoned / zone ${z})`
+    } else {
+      cnVal.textContent = isZh ? '中国范围外' : 'Outside China'
+      cnSub.textContent = isZh ? `直接使用全球米制投影 ${utm.code}` : `Use local metric projection ${utm.code}`
+    }
+
+    if (srcCrs === 'GCJ02' || srcCrs === 'BD09') {
+      convVal.textContent = `${wgs[0].toFixed(6)}, ${wgs[1].toFixed(6)}`
+      convSub.textContent = isZh ? `已反算为 WGS84（消除约 ~500m 偏移）` : `Converted to WGS84 (removes ~500m offset)`
+    } else if (inCn) {
+      convVal.textContent = `${gcj[0].toFixed(6)}, ${gcj[1].toFixed(6)}`
+      convSub.textContent = isZh
+        ? `GCJ-02 · BD-09: ${bd[0].toFixed(5)}, ${bd[1].toFixed(5)}`
+        : `GCJ-02 · BD-09: ${bd[0].toFixed(5)}, ${bd[1].toFixed(5)}`
+    } else {
+      convVal.textContent = `${wgs[0].toFixed(6)}, ${wgs[1].toFixed(6)}`
+      convSub.textContent = isZh ? '海外区域无 GCJ-02 加密偏移' : 'No GCJ-02 shift outside China'
+    }
+
+    const unfit = ['EPSG:4326', 'EPSG:3857', 'GCJ02', 'BD09'].includes(srcCrs)
+    alertEl.className = `pg-alert ${unfit ? 'pg-alert-err' : 'pg-alert-ok'}`
+    if (srcCrs === 'EPSG:4326') {
+      alertEl.textContent = isZh
+        ? `⚠ ${srcCrs} 为经纬度地理坐标系（单位：度），直接算面积/缓冲区会严重失真 — 请先投影到 ${utm.code}${inCn ? ` 或 ${cnVal.textContent.split(' / ')[0]}` : ''}。`
+        : `⚠ ${srcCrs} is geographic (degrees). Planar area/buffers will fail — reproject to ${utm.code}${inCn ? ` or ${cnVal.textContent.split(' / ')[0]}` : ''} first.`
+    } else if (srcCrs === 'EPSG:3857') {
+      alertEl.textContent = isZh
+        ? `⚠ EPSG:3857（Web 墨卡托）在中高纬度面积严重夸大（40°N 误差 >70%），禁止用于精准量算 — 推荐 ${utm.code}。`
+        : `⚠ EPSG:3857 (Web Mercator) severely distorts area away from the equator — use ${utm.code} instead.`
+    } else {
+      alertEl.textContent = isZh
+        ? `⚠ ${srcCrs} 为加密火星/百度坐标（含 50–700m 非线性偏移且为经纬度），请先转为 WGS84 再投影到米制坐标系。`
+        : `⚠ ${srcCrs} is an encrypted geographic CRS (50–700m nonlinear offset). Convert to WGS84 then project to meters.`
+    }
+
+    const cliCmd =
+      srcCrs === 'GCJ02' || srcCrs === 'BD09'
+        ? `gisknife crs convert "${lon.toFixed(5)},${lat.toFixed(5)}" --from ${srcCrs} --to WGS84`
+        : `gisknife crs recommend "${lon.toFixed(5)},${lat.toFixed(5)}" --check ${srcCrs}`
+    cliEl.textContent = cliCmd
+  }
+
+  presets.forEach(btn => {
+    btn.addEventListener('click', () => {
+      presets.forEach(b => b.setAttribute('aria-pressed', String(b === btn)))
+      lonIn.value = btn.dataset.lon
+      latIn.value = btn.dataset.lat
+      crsIn.value = btn.dataset.crs || 'EPSG:4326'
+      compute()
+    })
+  })
+  ;[lonIn, latIn, crsIn].forEach(el => el.addEventListener('input', compute))
+  compute()
+}
+
+/* ==================== SCROLL REVEAL ==================== */
+const revealEls = document.querySelectorAll('.reveal')
+if ('IntersectionObserver' in window && revealEls.length) {
+  const io = new IntersectionObserver(
+    entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in')
+          io.unobserve(entry.target)
+        }
+      }
+    },
+    { threshold: 0.08 },
+  )
+  revealEls.forEach(el => io.observe(el))
+} else {
+  revealEls.forEach(el => el.classList.add('is-in'))
 }
