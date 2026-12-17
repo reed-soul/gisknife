@@ -9,6 +9,11 @@ Use `gisknife crs` for point strings, DMS coordinates, WKT points, GeoJSON repro
 gisknife crs search 4547
 gisknife crs search "CGCS2000"
 
+# Recommend optimal metric CRS (UTM + CGCS2000 3-degree zone) and check measurement suitability
+gisknife crs recommend "114.05,22.54" --check EPSG:4326
+gisknife crs recommend --file ./parcels.geojson --check EPSG:3857
+gisknife crs recommend --check EPSG:4547
+
 # Single point or semicolon-delimited points
 gisknife crs convert "500000,2500000" --from EPSG:4547 --to WGS84
 gisknife crs convert "114°03'12\"E, 22°32'40\"N" --from WGS84 --to GCJ02

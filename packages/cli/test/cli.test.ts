@@ -101,5 +101,32 @@ describe('gisknife CLI', () => {
     expect(prevRes.ok).toBe(true)
     expect(prevRes.featureCount).toBe(1)
     expect(fs.readFileSync(htmlOut, 'utf8')).toContain('maplibregl.Map')
+
+    // 4. CRS recommend + measurement CRS check
+    const recRes = JSON.parse(
+      execFileSync('node', [cliDist, 'crs', 'recommend', '114.05,22.54', '--check', 'EPSG:4326'], {
+        encoding: 'utf8',
+      }),
+    ) as {
+      ok: boolean
+      utm: { code: string }
+      chinaCgcs2000: { noZoneEpsg: string; withZoneEpsg: string }
+      measurementCheck: { fitForMeasurement: boolean }
+    }
+    expect(recRes.ok).toBe(true)
+    expect(recRes.utm.code).toBe('EPSG:32650')
+    expect(recRes.chinaCgcs2000.noZoneEpsg).toBe('EPSG:4547')
+    expect(recRes.chinaCgcs2000.withZoneEpsg).toBe('EPSG:4526')
+    expect(recRes.measurementCheck.fitForMeasurement).toBe(false)
+
+    // 5. doctor reports externalTools section
+    const docRes = JSON.parse(execFileSync('node', [cliDist, 'doctor'], { encoding: 'utf8' })) as {
+      ok: boolean
+      externalTools: { qgisProcess: { available: boolean }; gdalinfo: { available: boolean }; ogr2ogr: { available: boolean } }
+    }
+    expect(docRes.ok).toBe(true)
+    expect(typeof docRes.externalTools.qgisProcess.available).toBe('boolean')
+    expect(typeof docRes.externalTools.gdalinfo.available).toBe('boolean')
+    expect(typeof docRes.externalTools.ogr2ogr.available).toBe('boolean')
   })
 })

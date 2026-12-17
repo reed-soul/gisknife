@@ -1,10 +1,12 @@
 import path from 'node:path'
 import {
-  convertCsvFile,
   assertDistinctOutput,
+  checkMeasurementCrs,
+  convertCsvFile,
   convertPoints,
   parseCoordinateInput,
   readGeoJsonFile,
+  recommendMetricCrs,
   reprojectGeoJson,
   searchCrs,
   summarizeGeoJson,
@@ -22,6 +24,58 @@ export function registerCrsCommand(program: Command): void {
     .action((query: string, opts: { limit: string }) => {
       const hits = searchCrs(query, Number(opts.limit) || 15)
       console.log(JSON.stringify({ ok: true, command: 'crs search', count: hits.length, results: hits }, null, 2))
+    })
+
+  crs
+    .command('recommend [coordinates]')
+    .description('Recommend optimal metric CRS (UTM + CGCS2000 3-degree zone) and check measurement CRS suitability')
+    .option('--file <path>', 'Derive centroid from a local WGS84 GeoJSON file')
+    .option('--check <crs>', 'Check whether a declared CRS is safe for distance/area/buffer measurement')
+    .action((coordinates: string | undefined, opts: { file?: string; check?: string }) => {
+      if (!coordinates && !opts.file) {
+        if (opts.check) {
+          const check = checkMeasurementCrs(opts.check)
+          console.log(JSON.stringify({ ok: true, command: 'crs recommend', measurementCheck: check }, null, 2))
+          return
+        }
+        throw new Error('Provide "lon,lat" coordinates, --file <geojson>, or --check <crs>.')
+      }
+
+      let lon: number
+      let lat: number
+      let source: string
+      if (opts.file) {
+        const fc = readGeoJsonFile(opts.file)
+        const summary = summarizeGeoJson(fc)
+        if (!summary.bbox) {
+          throw new Error(`Could not determine bounding box from '${opts.file}'.`)
+        }
+        lon = (summary.bbox[0] + summary.bbox[2]) / 2
+        lat = (summary.bbox[1] + summary.bbox[3]) / 2
+        source = path.resolve(opts.file)
+      } else {
+        const pts = parseCoordinateInput(coordinates!)
+        if (pts.length === 0) {
+          throw new Error(`Could not parse lon,lat coordinates from '${coordinates}'.`)
+        }
+        lon = pts[0][0]
+        lat = pts[0][1]
+        source = 'coordinates'
+      }
+
+      const recommendation = recommendMetricCrs(lon, lat, { checkCrs: opts.check })
+      console.log(
+        JSON.stringify(
+          {
+            ok: true,
+            command: 'crs recommend',
+            source,
+            ...recommendation,
+          },
+          null,
+          2,
+        ),
+      )
     })
 
   crs

@@ -1,13 +1,52 @@
+import { spawnSync } from 'node:child_process'
+import fs from 'node:fs'
 import { ensureCatalogLoaded, resolveCacheDir } from '@gisknife/core'
 import { probeRoadnetWasmNode } from '@gisknife/roadnet/node'
 import type { Command } from 'commander'
 import { checkUvInstalled, probePythonEngine } from '../engineBridge.js'
 import { resolveGeoLibreScript } from '../geolibreRuntime.js'
 
+interface ExternalToolProbe {
+  available: boolean
+  command?: string
+  version?: string
+}
+
+function probeBinary(candidates: string[], args: string[]): ExternalToolProbe {
+  for (const bin of candidates) {
+    if (bin.includes('/') || bin.includes('\\')) {
+      if (!fs.existsSync(bin)) continue
+    }
+    const res = spawnSync(bin, args, { encoding: 'utf8', timeout: 4_000 })
+    if (!res.error && res.status === 0) {
+      const line = (res.stdout || res.stderr).trim().split(/\r?\n/)[0]?.trim()
+      return { available: true, command: bin, version: line || undefined }
+    }
+  }
+  return { available: false }
+}
+
+function probeQgisProcess(): ExternalToolProbe {
+  const candidates = ['qgis_process']
+  if (process.platform === 'darwin') {
+    candidates.push(
+      '/Applications/QGIS.app/Contents/MacOS/bin/qgis_process',
+      '/Applications/QGIS-LTR.app/Contents/MacOS/bin/qgis_process',
+    )
+  } else if (process.platform === 'win32') {
+    candidates.push(
+      'C:\\OSGeo4W\\bin\\qgis_process-qgis.bat',
+      'C:\\OSGeo4W\\bin\\qgis_process-qgis-ltr.bat',
+      'C:\\Program Files\\QGIS 3.40\\bin\\qgis_process-qgis.bat',
+    )
+  }
+  return probeBinary(candidates, ['--version'])
+}
+
 export function registerDoctorCommand(program: Command): void {
   program
     .command('doctor')
-    .description('Check Node/TS core, Python engine, GeoLibre scripts, cache, and BYOK config')
+    .description('Check Node/TS core, Python engine, GeoLibre scripts, external GIS tools (QGIS/GDAL), cache, and BYOK config')
     .action(async () => {
       const catalog = ensureCatalogLoaded()
       const py = await probePythonEngine()
@@ -26,6 +65,11 @@ export function registerDoctorCommand(program: Command): void {
           uvVersion: uv.version,
           mapScript: tryScript('map'),
           terrainScript: tryScript('terrain'),
+        },
+        externalTools: {
+          qgisProcess: probeQgisProcess(),
+          gdalinfo: probeBinary(['gdalinfo'], ['--version']),
+          ogr2ogr: probeBinary(['ogr2ogr'], ['--version']),
         },
         roadnetWasm: probeRoadnetWasmNode(),
         cacheDir: resolveCacheDir(),

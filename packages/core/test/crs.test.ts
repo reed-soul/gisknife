@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest'
 import {
   bd09ToWgs84,
+  checkMeasurementCrs,
   convertCsvContent,
   convertPoint,
   gcj02ToWgs84,
   normalizeCrsCode,
   parseCoordinateInput,
+  recommendMetricCrs,
   reprojectGeoJson,
   searchCrs,
   wgs84ToBd09,
@@ -122,5 +124,35 @@ describe('CRS catalog & transforms', () => {
     if (res.geojson.features[0].geometry.type === 'Point') {
       expect(res.geojson.features[0].geometry.coordinates[0]).toBeCloseTo(114.0, 5)
     }
+  })
+
+  it('recommends UTM and CGCS2000 3-degree zones and flags unfit measurement CRS', () => {
+    const sz = recommendMetricCrs(114.05, 22.54, { checkCrs: 'EPSG:4326' })
+    expect(sz.utm.code).toBe('EPSG:32650')
+    expect(sz.chinaCgcs2000).toMatchObject({
+      zone: 38,
+      centralMeridian: 114,
+      noZoneEpsg: 'EPSG:4547',
+      withZoneEpsg: 'EPSG:4526',
+    })
+    expect(sz.measurementCheck).toMatchObject({
+      crs: 'EPSG:4326',
+      fitForMeasurement: false,
+      severity: 'error',
+    })
+
+    const paris = recommendMetricCrs(2.35, 48.85, { checkCrs: 'EPSG:3857' })
+    expect(paris.utm.code).toBe('EPSG:32631')
+    expect(paris.chinaCgcs2000).toBeUndefined()
+    expect(paris.measurementCheck?.fitForMeasurement).toBe(false)
+
+    const sydney = recommendMetricCrs(151.21, -33.87)
+    expect(sydney.utm.code).toBe('EPSG:32756')
+
+    const norway = recommendMetricCrs(5.32, 60.39)
+    expect(norway.utm.code).toBe('EPSG:32632')
+
+    expect(checkMeasurementCrs('EPSG:4547')).toMatchObject({ fitForMeasurement: true, severity: 'ok', units: 'meters' })
+    expect(checkMeasurementCrs('GCJ02')).toMatchObject({ fitForMeasurement: false, severity: 'error' })
   })
 })
