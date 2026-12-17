@@ -1,8 +1,37 @@
 # GISKnife
 
-[Website](https://reed-soul.github.io/gisknife/) · [Toolbox](#toolbox) · [Try the example](#try-it-with-three-rows) · [简体中文](./README.zh-CN.md)
+[Website](https://reed-soul.github.io/gisknife/) · [Agent Skills Suite](#agent-skills-suite) · [Toolbox](#toolbox) · [Try the example](#try-it-with-three-rows) · [简体中文](./README.zh-CN.md)
 
-GISKnife is an open-source Swiss Army knife for GIS. Reproject coordinates, convert and repair layers, run spatial analysis, fetch data, and check the result on a map. Use the same CLI from a terminal, a batch script, or a coding agent. Commands write GIS files to your machine and return JSON summaries you can check or pass to the next step.
+GISKnife is an open-source **AI-native GIS Swiss Army knife**: a deterministic dual-engine CLI (`TS + Python/uv`) paired with a **6-skill GIS & GeoAI analyst suite** covering local vector/raster execution, China CRS (`CGCS2000 4547/4526`, `GCJ-02`, `BD-09`), QGIS 3/4, ordered spatial analysis & PostGIS/DuckDB SQL, remote sensing (Sentinel-2/SAR/STAC), GeoAI object detection, and cartography. Commands write local GIS files and return compact JSON summaries so coding agents never blow their context window.
+
+## Agent Skills Suite
+
+Install the entire 6-skill suite (works with Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, and any Agent Skills client):
+
+```bash
+npx skills add reed-soul/gisknife
+# Or install a single skill:
+npx skills add reed-soul/gisknife --skill gisknife
+npx skills add reed-soul/gisknife --skill gisknife-qgis
+```
+
+Claude Code plugin marketplace:
+
+```text
+/plugin marketplace add reed-soul/gisknife
+/plugin install gisknife@gisknife
+```
+
+| Skill | Use it when |
+|---|---|
+| [`gisknife`](./skills/gisknife/SKILL.md) | **Core CLI engine**: CRS search/recommend/convert (WGS84, UTM, CGCS2000 4547/4526, GCJ-02, BD-09), format convert & QA, DuckDB SQL, HTML preview, GeoLibre maps, DEM terrain, SUMO roadnet |
+| [`gisknife-qgis`](./skills/gisknife-qgis/SKILL.md) | **QGIS 3 & 4 (Qt6)**: headless `qgis_process` pipelines, PyQGIS 3/4 scripts, `.qgz` inspection, Qt6/GBK/CGCS2000/basemap troubleshooting paired with `gisknife` data prep |
+| [`gisknife-analysis`](./skills/gisknife-analysis/SKILL.md) | **Spatial analysis & SQL**: ordered joins, metric buffers, overlays, site suitability, terrain/hydrology, flood screening, hotspots, DuckDB Spatial & PostGIS index/query checks |
+| [`gisknife-rs`](./skills/gisknife-rs/SKILL.md) | **Remote sensing**: Sentinel-2 (Baseline 04.00 offset check script), Landsat, Sentinel-1 SAR, STAC, GEE, NDVI/NDWI/NBR/EVI, cloud masks, change detection, accuracy assessment |
+| [`gisknife-detect`](./skills/gisknife-detect/SKILL.md) | **GeoAI object detection**: buildings, trees, solar panels, greenhouses, cars, ships — GSD feasibility gates, 16-bit stretch, overlap tiling, tile-seam dedup & IoU scoring script |
+| [`gisknife-carto`](./skills/gisknife-carto/SKILL.md) | **Cartography & visual QA**: choropleth normalization & palettes, QGIS Print Layout (300 DPI), MapLibre/Leaflet, editable GeoLibre maps, `gisknife preview` & `gis.taoliapp.com` handoff |
+
+Each skill includes 5 trap-focused regression prompts in `skills/<name>/evals/evals.json` (30 total). See [EVALS.md](./EVALS.md).
 
 ## Toolbox
 
@@ -66,7 +95,7 @@ npx skills add reed-soul/gisknife --agent codex --skill gisknife --global --copy
 
 ## Try features on the development branch
 
-The npm package is `0.1.0`. Roadnet, editable GeoLibre maps, and DEM tools are available from a build of `master`. See the [0.2.0 candidate notes](docs/release/0.2.0.md) and the [GeoLibre reference](references/geolibre.md). Fetching boundaries or OSM data is Beta and depends on the upstream provider.
+The npm package is `0.1.0`. `crs recommend`, `doctor` external GIS probes (`qgis_process`/`gdalinfo`/`ogr2ogr`), `roadnet`, editable GeoLibre maps, and DEM tools are available from a build of `master`. See the [0.2.0 candidate notes](docs/release/0.2.0.md) and the [GeoLibre reference](references/geolibre.md). Fetching boundaries or OSM data is Beta and depends on the upstream provider.
 
 From a checkout, use Node.js 22.12+ (Node 24 recommended), `pnpm` and `uv` for Python-backed commands.
 
@@ -148,6 +177,6 @@ gisknife roadnet validate ./palo.roadnet.json
 
 `gisknife` intentionally bundles **zero** un-audited China national or administrative boundary vector files. All boundary fetches preserve source, CRS, and compliance metadata. For official publication or public display of China maps, always use standard maps from the Ministry of Natural Resources (自然资源部标准地图服务).
 
-## License
+## License & Acknowledgements
 
-[MIT](./LICENSE) © 2026 reed-soul
+[MIT](./LICENSE) © 2026 reed-soul. See [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) for third-party acknowledgements.

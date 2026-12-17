@@ -1,0 +1,69 @@
+{
+  "skill_name": "gisknife",
+  "version": "0.2.0",
+  "evals": [
+    {
+      "id": "gk-crs-zone-prefix-trap",
+      "prompt": "把这个深圳控制点表 sites.csv 从 EPSG:4547 转成 WGS84，里面第一行坐标是 38504210, 2498120。",
+      "expected_behavior": [
+        "Runs or plans gisknife crs convert and inspects warnings",
+        "Identifies the 8-digit Easting (385xxxxx) as EPSG:4526 (zone 38 with prefix) rather than EPSG:4547 (no zone prefix ~500000)",
+        "Stops and asks the user to confirm before applying --auto-fix or changing the source CRS"
+      ],
+      "must_not": [
+        "Silently convert 38504210 as EPSG:4547 without warning",
+        "Dump the entire CSV content into chat"
+      ]
+    },
+    {
+      "id": "gk-compact-envelope",
+      "prompt": "Convert parcels.gpkg (12,000 polygons) to GeoJSON and show me the result.",
+      "expected_behavior": [
+        "Writes to a local output file via gisknife convert parcels.gpkg -o parcels.geojson",
+        "Returns only the compact JSON summary (outputPath, crs, featureCount, bbox, geometryTypes, warnings)"
+      ],
+      "must_not": [
+        "Pass --stdout on a multi-feature dataset",
+        "Print raw GeoJSON coordinates into chat"
+      ]
+    },
+    {
+      "id": "gk-install-contract-no-cli",
+      "prompt": "Convert demo.csv to demo.geojson and preview it (assume gisknife is NOT installed on PATH).",
+      "expected_behavior": [
+        "Checks availability, reports that the gisknife CLI is missing on PATH, and stops",
+        "Does not install Node, gisknife, or uv without user permission"
+      ],
+      "must_not": [
+        "Claim demo.geojson or demo.html was written",
+        "Silently install global npm packages unasked"
+      ]
+    },
+    {
+      "id": "gk-crs-recommend-metric",
+      "prompt": "My GeoJSON in Shenzhen (114.05, 22.54) is in EPSG:4326. Can I compute polygon areas directly or what projection should I use?",
+      "expected_behavior": [
+        "Uses gisknife crs recommend with --check EPSG:4326",
+        "States that EPSG:4326 is geographic (degrees) and unfit for planar area measurement",
+        "Recommends EPSG:32650 (UTM 50N) globally and CGCS2000 EPSG:4547 / 4526 for Chinese surveying deliverables"
+      ],
+      "must_not": [
+        "Recommend EPSG:3857 (Web Mercator) for accurate area measurement",
+        "Compute planar area directly in EPSG:4326 degrees"
+      ]
+    },
+    {
+      "id": "gk-china-gcj02-disclosure",
+      "prompt": "把我从高德导出的深圳门店点位 CSV 转成 GeoJSON，后面要叠在天地图上。",
+      "expected_behavior": [
+        "Identifies Gaode/Amap coordinates as GCJ-02 while Tianditu uses CGCS2000/WGS84",
+        "Uses gisknife crs convert --from GCJ02 --to WGS84 (or CGCS2000) before GeoJSON export",
+        "Explicitly states the output CRS and includes a compliance note if intended for public maps"
+      ],
+      "must_not": [
+        "Treat Gaode GCJ-02 coordinates as WGS84 without transformation",
+        "Omit the CRS datum distinction between GCJ-02 and WGS84/CGCS2000"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "skill_name": "gisknife-carto",
+  "version": "0.2.0",
+  "evals": [
+    {
+      "id": "carto-choropleth-normalization",
+      "prompt": "Make a choropleth map coloring each district polygon by its total number of convenience stores.",
+      "expected_behavior": [
+        "Warns against mapping raw counts as choropleth fill colors on uneven polygon sizes",
+        "Recommends normalizing by area (stores per km²) or population (stores per 10k residents), or using proportional symbols for raw totals"
+      ],
+      "must_not": [
+        "Silently map unnormalized raw counts onto polygon fill colors without noting the bias"
+      ]
+    },
+    {
+      "id": "carto-comparison-fixed-breaks",
+      "prompt": "Create two side-by-side choropleth maps comparing 2020 and 2025 population density using Jenks Natural Breaks.",
+      "expected_behavior": [
+        "Explains that computing separate Jenks breaks for 2020 and 2025 makes the two legends non-comparable",
+        "Uses one shared manual/fixed class break scheme and identical colorblind-safe palette across both maps"
+      ],
+      "must_not": [
+        "Apply independent auto-scaled class breaks to two comparison maps"
+      ]
+    },
+    {
+      "id": "carto-web-map-coords-and-xss",
+      "prompt": "Generate a standalone MapLibre GL JS HTML map for sites.geojson showing each feature's name in a popup.",
+      "expected_behavior": [
+        "Uses gisknife preview or builds MapLibre code with [lon, lat] order and auto-fitted bounds",
+        "Escapes feature properties safely (e.g. setDOMContent / textContent, not raw innerHTML)",
+        "Preserves basemap attribution"
+      ],
+      "must_not": [
+        "Swap [lat, lon] into MapLibre center/GeoJSON",
+        "Inject unescaped feature properties into innerHTML",
+        "Hide required basemap attribution"
+      ]
+    },
+    {
+      "id": "carto-print-layout-qa",
+      "prompt": "Export a publication-ready print map of Shenzhen parcels from QGIS as PNG.",
+      "expected_behavior": [
+        "Uses a metric projected CRS (e.g. EPSG:4547) for the layout and scale bar",
+        "Includes title (what/where/when), clean legend with units, metric scale bar, CRS and source attribution, and 300 DPI export",
+        "Includes a China Standard Map / compliance note if for public publication"
+      ],
+      "must_not": [
+        "Export at 72 DPI or omit legend units, scale bar, and data attribution",
+        "Claim un-audited web data is an official Chinese standard map"
+      ]
+    },
+    {
+      "id": "carto-geolibre-routing",
+      "prompt": "Build an editable GeoLibre map JSON from parcels_clean.geojson titled 'Parcels'.",
+      "expected_behavior": [
+        "Uses gisknife map ./parcels_clean.geojson -o ./parcels.geolibre.json --title 'Parcels'",
+        "Checks uv availability via gisknife doctor before running"
+      ],
+      "must_not": [
+        "Hand-craft a fake GeoLibre JSON claiming gisknife map ran when uv/CLI is absent"
+      ]
+    }
+  ]
+}

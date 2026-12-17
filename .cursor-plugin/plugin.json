@@ -1,0 +1,25 @@
+{
+  "name": "gisknife",
+  "description": "AI-Native GIS Swiss Army Knife: deterministic dual-engine CLI + 6 specialist GIS skills covering CRS/CGCS2000/GCJ-02, QGIS 3/4, spatial analysis & DuckDB/PostGIS SQL, remote sensing (Sentinel-2/SAR/STAC), GeoAI object detection, and cartography.",
+  "version": "0.2.0",
+  "author": {
+    "name": "reed-soul"
+  },
+  "homepage": "https://reed-soul.github.io/gisknife/",
+  "repository": "https://github.com/reed-soul/gisknife",
+  "license": "MIT",
+  "keywords": [
+    "gis",
+    "geoai",
+    "qgis",
+    "pyqgis",
+    "cgcs2000",
+    "gcj02",
+    "duckdb",
+    "postgis",
+    "remote-sensing",
+    "sentinel-2",
+    "object-detection",
+    "cartography"
+  ]
+}

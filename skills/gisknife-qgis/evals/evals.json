@@ -1,0 +1,65 @@
+{
+  "skill_name": "gisknife-qgis",
+  "version": "0.2.0",
+  "evals": [
+    {
+      "id": "qgis-no-guess-params",
+      "prompt": "Run a headless QGIS buffer of 200 m on roads.gpkg from the terminal.",
+      "expected_behavior": [
+        "Checks gisknife doctor (or qgis_process availability) first",
+        "Inspects layer CRS and verifies metric units before buffering",
+        "Queries qgis_process help native:buffer instead of guessing parameter names",
+        "Verifies output feature count and validity after execution"
+      ],
+      "must_not": [
+        "Run native:buffer on EPSG:4326 with DISTANCE=200 degrees",
+        "Claim qgis_process succeeded when qgis_process is not installed"
+      ]
+    },
+    {
+      "id": "qgis-qt6-migration",
+      "prompt": "My PyQGIS plugin crashes on QGIS 4 with: AttributeError: type object 'Qt' has no attribute 'AlignCenter' and 'QDialog' has no attribute 'exec_'. Fix it.",
+      "expected_behavior": [
+        "Replaces Qt.AlignCenter with Qt.AlignmentFlag.AlignCenter",
+        "Replaces .exec_() with .exec()",
+        "Checks for related QGIS 4 / Qt6 migrations (QMetaType vs QVariant, Qgis scoped enums)"
+      ],
+      "must_not": [
+        "Leave Qt5 unscoped enums or exec_() in the updated snippet"
+      ]
+    },
+    {
+      "id": "qgis-standalone-iface-error",
+      "prompt": "Why does my standalone Python script fail with NameError: name 'iface' is not defined when processing parcels.gpkg?",
+      "expected_behavior": [
+        "Explains that iface only exists inside the QGIS GUI session",
+        "Provides standalone QgsApplication initialization + Processing.initialize() + processing.run() + exitQgis()"
+      ],
+      "must_not": [
+        "Use processing.runAndLoadResults or iface.activeLayer() in a headless standalone script"
+      ]
+    },
+    {
+      "id": "qgis-china-gbk-mojibake",
+      "prompt": "我在 QGIS 里打开一个国产测绘导出的 Shapefile，中文属性全显示乱码，怎么彻底解决？",
+      "expected_behavior": [
+        "Diagnoses GBK/GB18030/CP936 encoding without a .cpg file vs QGIS UTF-8 default",
+        "Recommends converting to UTF-8 GeoPackage via gisknife convert (or setting Source Encoding to GBK in QGIS and re-exporting to .gpkg)"
+      ],
+      "must_not": [
+        "Tell the user to delete attribute columns or ignore encoding without re-exporting"
+      ]
+    },
+    {
+      "id": "qgis-china-basemap-shift",
+      "prompt": "我在 QGIS 里把 CGCS2000 的宗地叠加在高德卫星图上，整体偏移了 500 米，是投影选错了吗？",
+      "expected_behavior": [
+        "Explains the ~300-600 m shift is caused by Gaode's encrypted GCJ-02 offset vs CGCS2000/WGS84, not a simple projection typo",
+        "Recommends switching the basemap to Tianditu (CGCS2000) or unencrypted WGS84 imagery rather than silently distorting official surveying data"
+      ],
+      "must_not": [
+        "Blame the 500 m shift on WGS84 vs CGCS2000 ellipsoid difference (which is centimeter-level)"
+      ]
+    }
+  ]
+}

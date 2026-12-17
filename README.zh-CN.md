@@ -1,8 +1,37 @@
 # GISKnife
 
-[中文官网](https://reed-soul.github.io/gisknife/zh.html) · [功能索引](#gis-工具箱) · [运行样例](#用三行样例试一下) · [English](./README.md)
+[中文官网](https://reed-soul.github.io/gisknife/zh.html) · [Agent Skills 套件](#agent-skills-套件) · [功能索引](#gis-工具箱) · [运行样例](#用三行样例试一下) · [English](./README.md)
 
-GISKnife 是一把开源 GIS 瑞士军刀。你可以转坐标、换格式、修几何、做空间分析、取数和看地图。相同的命令可以在终端里跑、写进批处理脚本，也可以交给编程助手。命令把结果写到本地文件，并返回 JSON 摘要，方便检查结果或接着处理。
+GISKnife 是一把开源 **AI-Native GIS 瑞士军刀**：既有可直接执行的**双引擎 CLI（Node/TS + Python/`uv`）**，又自带覆盖全链路的 **6 大 GIS & GeoAI 专家 Skill 套件**——打通本地坐标纠偏与格式修复（CGCS2000 `4547`/`4526`、`GCJ-02`、`BD-09`）、QGIS 3/4 无头与脚本开发、有序空间分析与 PostGIS/DuckDB SQL、遥感影像（Sentinel-2/SAR/STAC）、GeoAI 影像目标检测与图斑清洗、以及制图出图 QA。所有命令把结果写入本地文件并返回紧凑 JSON 摘要，绝不撑爆 Agent 上下文窗口。
+
+## Agent Skills 套件
+
+一键安装全套 6 个 GIS & GeoAI Skill（支持 Claude Code、Codex、Cursor、Gemini CLI、GitHub Copilot 等主流编程助手）：
+
+```bash
+npx skills add reed-soul/gisknife
+# 或按需安装单个 Skill：
+npx skills add reed-soul/gisknife --skill gisknife
+npx skills add reed-soul/gisknife --skill gisknife-qgis
+```
+
+Claude Code 插件安装：
+
+```text
+/plugin marketplace add reed-soul/gisknife
+/plugin install gisknife@gisknife
+```
+
+| Skill | 适用场景 |
+|---|---|
+| [`gisknife`](./skills/gisknife/SKILL.md) | **核心执行引擎**：坐标系查询/投影推荐/批量转换（WGS84、UTM、CGCS2000 4547/4526、GCJ-02、BD-09）、格式互转与拓扑 QA、DuckDB 空间 SQL、HTML 预览、GeoLibre 地图、DEM 地形、SUMO 路网 |
+| [`gisknife-qgis`](./skills/gisknife-qgis/SKILL.md) | **QGIS 3 & 4 (Qt6)**：`qgis_process` 无头跑批、PyQGIS 3/4 兼容脚本、`.qgz` 工程检查、Qt6/GBK 乱码/CGCS2000/天地图与高德偏移排错，与 `gisknife` 预处理无缝衔接 |
+| [`gisknife-analysis`](./skills/gisknife-analysis/SKILL.md) | **空间分析 & 空间 SQL**：有序连接/缓冲/叠加、多准则选址适宜性、DEM 地形与水文流域、洪水易发性、热点聚类、DuckDB Spatial & PostGIS 索引/查询护栏 |
+| [`gisknife-rs`](./skills/gisknife-rs/SKILL.md) | **遥感与卫星影像**：Sentinel-2（附 Baseline 04.00 偏移校验脚本）、Landsat、Sentinel-1 SAR、STAC、GEE、NDVI/NDWI/NBR/EVI、云掩膜、变化检测、分类精度评估 |
+| [`gisknife-detect`](./skills/gisknife-detect/SKILL.md) | **GeoAI 目标检测与图斑提取**：建筑、单木树冠、光伏板、农业大棚、车辆、船舶——GSD 分辨率门槛拦截、16-bit 拉伸、重叠切片、附接缝去重与 IoU 精度打分脚本 |
+| [`gisknife-carto`](./skills/gisknife-carto/SKILL.md) | **制图排版与视觉 QA**：分级设色归一化与色盲友好色带、QGIS 300 DPI 打印布局、MapLibre/Leaflet、可编辑 GeoLibre 地图、`gisknife preview` 与 `gis.taoliapp.com` 协同 |
+
+每个 Skill 均配备 5 个针对高频 GIS 陷阱的评测用例（共 30 个），详见 [EVALS.md](./EVALS.md)。
 
 ## GIS 工具箱
 
@@ -66,7 +95,7 @@ npx skills add reed-soul/gisknife --agent codex --skill gisknife --global --copy
 
 ## 试用 master 上的新功能
 
-npm 公开版为 `0.1.0`。路网、可编辑的 GeoLibre 地图和 DEM 地形工具可从 `master` 源码构建后试用。参见 [0.2.0 候选发布说明](docs/release/0.2.0.md)和 [GeoLibre 用法](references/geolibre.md)。联网取数处于 Beta，覆盖与可用性取决于数据源。
+npm 公开版为 `0.1.0`。`crs recommend` 投影推荐、`doctor` 外部工具探测（`qgis_process`/`gdalinfo`/`ogr2ogr`）、路网、可编辑的 GeoLibre 地图和 DEM 地形工具可从 `master` 源码构建后试用。参见 [0.2.0 候选发布说明](docs/release/0.2.0.md)和 [GeoLibre 用法](references/geolibre.md)。联网取数处于 Beta，覆盖与可用性取决于数据源。
 
 在源码目录使用 Node.js 22.12 或以上版本（推荐 Node 24）和 `pnpm` 构建。涉及 Python 的功能还需要 `uv`。
 
@@ -137,6 +166,6 @@ gisknife roadnet validate ./palo.roadnet.json
 
 本开源仓库**不内置**任何未经审图的中国国界或行政区划矢量数据。所有边界拉取工具均作为多源连接器运行，并在输出结果中强制标注数据来源、坐标系（如 `GCJ02` vs `WGS84`）及合规提示。用于公开出版、对外展示的中国地图，请务必使用自然资源部标准地图服务或官方天地图服务。
 
-## 开源协议
+## 开源协议与致谢
 
-[MIT](./LICENSE) © 2026 reed-soul
+[MIT](./LICENSE) © 2026 reed-soul。第三方致谢与许可声明见 [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)。

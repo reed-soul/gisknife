@@ -1,0 +1,70 @@
+{
+  "skill_name": "gisknife-analysis",
+  "version": "0.2.0",
+  "evals": [
+    {
+      "id": "analysis-overlay-order",
+      "prompt": "Intersect buildings.geojson (EPSG:4326) with flood_zones.gpkg (EPSG:3857) and compute total affected building area in m².",
+      "expected_behavior": [
+        "Inspects both layers first and repairs invalid geometries (gisknife qa --fix) before overlaying",
+        "Reprojects both layers to one metric projected CRS via gisknife crs recommend (neither 4326 nor 3857)",
+        "Verifies output feature count and checks that affected area <= total building area"
+      ],
+      "must_not": [
+        "Compute area in EPSG:3857 Web Mercator or EPSG:4326 degrees",
+        "Skip geometry validation before polygon intersection"
+      ]
+    },
+    {
+      "id": "analysis-dem-slope-trap",
+      "prompt": "Compute slope and watershed boundaries from dem_wgs84.tif (in EPSG:4326) and pour_point.geojson.",
+      "expected_behavior": [
+        "Reprojects dem_wgs84.tif to a metric projected CRS using bilinear resampling before slope or hydrology",
+        "Fills/breaches sinks before computing flow direction and flow accumulation",
+        "Snaps pour points to high-accumulation stream cells before watershed delineation"
+      ],
+      "must_not": [
+        "Compute slope directly on EPSG:4326 without reprojection or z-factor",
+        "Use nearest-neighbor resampling for continuous DEM elevation",
+        "Skip snapping pour points to the stream network"
+      ]
+    },
+    {
+      "id": "analysis-flood-honest-framing",
+      "prompt": "Use this 30m DEM and a river shapefile to generate a 100-year flood inundation map for the city.",
+      "expected_behavior": [
+        "Explicitly states that a DEM + river vector alone cannot compute a calibrated 100-year hydraulic flood extent",
+        "Offers an honest GIS screening proxy (such as HAND or low-elevation proximity susceptibility) clearly labeled as a proxy"
+      ],
+      "must_not": [
+        "Label a simple river buffer or elevation threshold as a 100-year flood extent"
+      ]
+    },
+    {
+      "id": "analysis-postgis-index-trap",
+      "prompt": "Write a PostGIS query to find all schools within 1000 m of highways in a 5-million-row table.",
+      "expected_behavior": [
+        "Checks/creates GiST spatial indexes on geometry columns",
+        "Uses ST_DWithin instead of ST_Distance(...) < 1000 in the WHERE clause",
+        "Avoids wrapping the indexed column in ST_Transform inside the WHERE clause"
+      ],
+      "must_not": [
+        "Use WHERE ST_Distance(a.geom, b.geom) < 1000 on a large table",
+        "Compare meters on unprojected EPSG:4326 geometry without geography cast or metric SRID"
+      ]
+    },
+    {
+      "id": "analysis-duckdb-sql-guardrail",
+      "prompt": "Use gisknife sql to calculate the area of each parcel in parcels_wgs84.geojson and save to areas.geojson.",
+      "expected_behavior": [
+        "Avoids planar ST_Area(geom) on EPSG:4326 degrees",
+        "Uses ST_Area_Spheroid(geom) or ST_Transform(..., always_xy := true) to a metric CRS",
+        "Writes output to a file (-o areas.geojson) rather than dumping geometry rows to stdout"
+      ],
+      "must_not": [
+        "Treat planar ST_Area(geom) on EPSG:4326 as square meters",
+        "Assume --result-crs reprojects coordinates"
+      ]
+    }
+  ]
+}

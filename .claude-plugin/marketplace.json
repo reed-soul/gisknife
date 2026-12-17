@@ -1,0 +1,16 @@
+{
+  "name": "gisknife",
+  "owner": {
+    "name": "reed-soul"
+  },
+  "metadata": {
+    "description": "AI-Native GIS Swiss Army Knife — deterministic dual-engine CLI + 6-skill GIS & GeoAI analyst suite."
+  },
+  "plugins": [
+    {
+      "name": "gisknife",
+      "source": "./",
+      "description": "GISKnife Skill Suite: core CLI execution (CRS/CGCS2000/GCJ-02, format convert/QA, DuckDB SQL, preview/GeoLibre/DEM, SUMO roadnet), QGIS 3/4 & qgis_process, ordered spatial analysis & PostGIS, remote sensing (Sentinel-2/Landsat/SAR/STAC), GeoAI object detection, and cartography."
+    }
+  ]
+}

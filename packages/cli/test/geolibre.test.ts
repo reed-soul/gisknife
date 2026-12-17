@@ -7,8 +7,8 @@ const repoRoot = path.resolve(__dirname, '../../..')
 
 describe('GeoLibre CLI runtime', () => {
   it('keeps the Skill as CLI routing, not a second runtime', () => {
-    const skill = fs.readFileSync(path.join(repoRoot, 'SKILL.md'), 'utf8')
-    const geolibre = fs.readFileSync(path.join(repoRoot, 'references/geolibre.md'), 'utf8')
+    const skill = fs.readFileSync(path.join(repoRoot, 'skills/gisknife/SKILL.md'), 'utf8')
+    const geolibre = fs.readFileSync(path.join(repoRoot, 'skills/gisknife/references/geolibre.md'), 'utf8')
     expect(skill).toMatch(/## Install Contract/)
     expect(skill).toMatch(/gisknife map/)
     expect(skill).toMatch(/gisknife terrain/)

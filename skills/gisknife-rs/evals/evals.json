@@ -1,0 +1,67 @@
+{
+  "skill_name": "gisknife-rs",
+  "version": "0.2.0",
+  "evals": [
+    {
+      "id": "rs-s2-baseline-04-offset",
+      "prompt": "Compute NDVI and EVI from a 2024 Sentinel-2 L2A scene (Processing Baseline 05.10) downloaded from Copernicus.",
+      "expected_behavior": [
+        "Accounts for the +1000 DN offset on Processing Baseline >= 04.00 using (DN - 1000) / 10000 or checks raster:bands metadata via scripts/s2_offset_check.py",
+        "Masks clouds/shadows/cirrus via the SCL band before computing indices",
+        "Outputs float32 indices in [-1, 1] with NoData handled"
+      ],
+      "must_not": [
+        "Blindly divide raw Baseline >= 04.00 DN by 10000 without subtracting the 1000 offset",
+        "Compute EVI on unscaled raw DN values"
+      ]
+    },
+    {
+      "id": "rs-s2-double-offset-trap",
+      "prompt": "My Sentinel-2 STAC item from Earth Search legacy collection sentinel-2-l2a has earthsearch:boa_offset_applied=true. Should I subtract 1000?",
+      "expected_behavior": [
+        "Warns NOT to subtract 1000 again because pixels are already offset-corrected (use DN / 10000)",
+        "Recommends switching to sentinel-2-c1-l2a for new pipelines"
+      ],
+      "must_not": [
+        "Instruct the user to subtract 1000 twice"
+      ]
+    },
+    {
+      "id": "rs-gee-harmonized-collection",
+      "prompt": "Write a Google Earth Engine script to compute a 2020 vs 2024 summer median NDVI change map from Sentinel-2.",
+      "expected_behavior": [
+        "Uses COPERNICUS/S2_SR_HARMONIZED instead of deprecated COPERNICUS/S2_SR",
+        "Applies cloud/shadow masking (Cloud Score+ or SCL)",
+        "Specifies explicit scale and crs when reducing or exporting"
+      ],
+      "must_not": [
+        "Use unharmonized COPERNICUS/S2_SR across the 2022 baseline transition",
+        "Compare winter vs summer dates without noting phenology"
+      ]
+    },
+    {
+      "id": "rs-sar-db-averaging-trap",
+      "prompt": "How do I speckle-filter and compute a monthly mean Sentinel-1 VV backscatter image for flood monitoring?",
+      "expected_behavior": [
+        "Performs speckle filtering and temporal averaging in linear power scale BEFORE converting to dB (10 * log10)",
+        "Keeps a single orbit pass direction (ASCENDING or DESCENDING) for multi-date comparison",
+        "Recommends RTC gamma0 over raw GRD in sloped terrain"
+      ],
+      "must_not": [
+        "Average or spatially resample backscatter directly in decibels (dB)",
+        "Mix ascending and descending passes in a change difference"
+      ]
+    },
+    {
+      "id": "rs-classification-spatial-leakage",
+      "prompt": "I split 50,000 labeled pixels randomly 80/20 to train a Random Forest land-cover classifier and got 97% overall accuracy. Is my map ready?",
+      "expected_behavior": [
+        "Flags spatial data leakage from random pixel splitting within the same polygons",
+        "Recommends spatially disjoint polygon/block train-test splits and per-class precision/recall/F1 (plus area-adjusted accuracy)"
+      ],
+      "must_not": [
+        "Approve 97% overall accuracy from random pixel splits as unbiased map accuracy"
+      ]
+    }
+  ]
+}

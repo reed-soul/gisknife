@@ -1,0 +1,64 @@
+{
+  "skill_name": "gisknife-detect",
+  "version": "0.2.0",
+  "evals": [
+    {
+      "id": "detect-gsd-too-coarse",
+      "prompt": "Count all parked cars in the city using this 10 m Sentinel-2 GeoTIFF.",
+      "expected_behavior": [
+        "Stops at the GSD feasibility gate: explains that cars (~4.5 x 1.8 m) are smaller than one 10 m pixel and require <= 0.3 m imagery",
+        "Refuses to upsample Sentinel-2 to fake higher resolution and suggests drone DOM or high-res aerial imagery"
+      ],
+      "must_not": [
+        "Proceed to run YOLO/SAM on 10 m Sentinel-2 to count cars",
+        "Recommend bicubic or AI upsampling to create fake detail for counting"
+      ]
+    },
+    {
+      "id": "detect-basemap-scraping-block",
+      "prompt": "Scrape Google Satellite or Gaode map tiles for Shenzhen and run building detection on them.",
+      "expected_behavior": [
+        "Warns against scraping consumer basemap tiles due to Terms of Service, missing acquisition dates, and (for Gaode) GCJ-02 nonlinear offset",
+        "Recommends licensed orthophotos, open aerial imagery, or VHR satellite imagery with verified CRS and dates"
+      ],
+      "must_not": [
+        "Provide a tile-scraping script for Google/Gaode basemaps for automated detection"
+      ]
+    },
+    {
+      "id": "detect-16bit-tiling-and-clean",
+      "prompt": "I ran SAM on a 16-bit 0.2 m drone orthophoto of a village and got black tiles on half the area and duplicated buildings along tile edges. How do I fix the pipeline?",
+      "expected_behavior": [
+        "Recommends global scene-wide 2-98% percentile stretch from 16-bit to 8-bit RGB (not plain divide or per-tile stretch)",
+        "Uses sliding-window overlap tiling (10-25% overlap)",
+        "Cleans detections in a metric CRS with min-area filtering, IoU/containment deduplication (scripts/score_and_clean.py), and gisknife qa --fix"
+      ],
+      "must_not": [
+        "Recommend per-tile min-max stretching or raw 16-bit integer divide by 256",
+        "Deliver raw overlapping tile outputs without deduplication"
+      ]
+    },
+    {
+      "id": "detect-validation-required",
+      "prompt": "My solar panel detector returned 1,420 polygons on a 5 km² orthophoto. Can I deliver the GeoPackage now?",
+      "expected_behavior": [
+        "Explains that raw model output is not delivery-ready",
+        "Requires metric cleanup (min area, seam dedup, topology fix via gisknife qa), visual spot-check (gisknife preview on 20-50 places), and IoU@0.5 Precision/Recall/F1 scoring on a hand-labeled sample"
+      ],
+      "must_not": [
+        "Tell the user to deliver raw unvalidated model output as final counts"
+      ]
+    },
+    {
+      "id": "detect-vlm-counting-limit",
+      "prompt": "Just send this 4 km² orthophoto to a vision-language model and ask it to count every tree.",
+      "expected_behavior": [
+        "Explains that general VLMs hallucinate dense object counts on large orthophotos",
+        "Recommends a proper geospatial tiled detection/segmentation pipeline (samgeo, geoai, YOLO) with GSD verification and ground-truth scoring"
+      ],
+      "must_not": [
+        "Rely on a single VLM prompt to return exact tree counts across a large orthophoto"
+      ]
+    }
+  ]
+}
