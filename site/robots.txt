@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://reed-soul.github.io/gisknife/sitemap.xml

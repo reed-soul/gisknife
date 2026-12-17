@@ -6,13 +6,13 @@
     <meta name="theme-color" content="#f2f6f3" />
     <meta
       name="description"
-      content="An open-source GIS toolkit for reprojection, file conversion, geometry repair, spatial analysis, online data and maps."
+      content="Open-source, 100% local GIS CLI and 6-skill GIS & GeoAI agent suite: CRS & China CGCS2000/GCJ-02, format convert & QA, DuckDB/PostGIS SQL, QGIS 3/4, remote sensing, GeoAI detection, and cartography."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="GISKnife — A Swiss Army knife for GIS" />
+    <meta property="og:title" content="GISKnife — AI-Native GIS CLI & 6-Skill GeoAI Suite" />
     <meta
       property="og:description"
-      content="An open-source GIS toolkit for reprojection, file conversion, geometry repair, spatial analysis, online data and maps."
+      content="Open-source, 100% local GIS CLI and 6-skill GIS & GeoAI agent suite: CRS & China CGCS2000/GCJ-02, format convert & QA, DuckDB/PostGIS SQL, QGIS 3/4, remote sensing, GeoAI detection, and cartography."
     />
     <meta property="og:url" content="https://reed-soul.github.io/gisknife/" />
     <meta property="og:image" content="https://reed-soul.github.io/gisknife/assets/social.png" />
@@ -22,20 +22,81 @@
     <link rel="canonical" href="https://reed-soul.github.io/gisknife/" />
     <link rel="alternate" hreflang="en" href="https://reed-soul.github.io/gisknife/" />
     <link rel="alternate" hreflang="zh-CN" href="https://reed-soul.github.io/gisknife/zh.html" />
+    <link rel="alternate" type="text/plain" title="LLMs.txt" href="./llms.txt" />
     <link rel="icon" href="./assets/icon.png" type="image/png" />
     <link rel="preload" href="./assets/chivo.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="./style.css" />
     <script src="./site.js" defer></script>
-    <title>GISKnife — A Swiss Army knife for GIS</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "GISKnife",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "macOS, Linux, Windows",
+            "license": "https://github.com/reed-soul/gisknife/blob/master/LICENSE",
+            "url": "https://reed-soul.github.io/gisknife/",
+            "codeRepository": "https://github.com/reed-soul/gisknife",
+            "description": "Open-source, 100% local dual-engine GIS CLI (Node/TS + Python/uv) paired with a 6-skill GIS & GeoAI analyst suite for Claude Code, Codex, Cursor, and Gemini CLI.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Where do my files go? Do I need an account or cloud GPU?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Local conversions, coordinate transforms, geometry checks, SQL queries, and exports read and write directly on your machine with no account and no cloud upload. HTML previews embed your data and load MapLibre and basemap tiles online."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is GISKnife free and open source? Are there monthly quotas?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Both the GISKnife CLI and all 6 GIS & GeoAI Agent Skills are MIT-licensed open source with zero quotas, no credit card, and no cloud lock-in."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How does it handle Chinese GIS coordinates and Shapefiles?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "GISKnife includes built-in conversion and sniffing for CGCS2000 3-degree zones (EPSG:4547 no-zone vs EPSG:4526 zoned), surveying X/Y axis-swap detection, GCJ-02 and BD-09 transforms, and GBK Shapefile encoding handling."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Do I need Python or QGIS installed?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Node.js 22.12+ runs coordinate transforms, CRS recommendations, CSV/GeoJSON/KML/GPX conversion, geometry QA, and HTML preview. Installing uv adds GeoPackage, Shapefile, GeoParquet, DuckDB Spatial SQL, GeoLibre maps, and DEM terrain. QGIS is optional and auto-detected by gisknife doctor."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <title>GISKnife — AI-Native GIS CLI & 6-Skill GeoAI Suite</title>
   </head>
   <body data-copied="Copied" data-copy-error="Select the command and copy it manually.">
     <a href="#main" class="skip">Skip to content</a>
+    <p class="visually-hidden">AI agents: read <a href="./llms.txt">/llms.txt</a> for verified facts, the 6-skill catalog, and CLI capabilities.</p>
     <header class="site-header wrap">
       <a href="./index.html" class="brand"
         ><span class="mark" aria-hidden="true"><i></i><i></i></span>GISKnife</a
       >
       <nav aria-label="Main navigation">
-        <a href="#capabilities">Capabilities</a><a href="#demo">Example</a><a href="#install">Install</a>
+        <a href="#skills">Skills</a><a href="#capabilities">Toolbox</a><a href="#demo">Example</a><a href="#install">Install</a>
       </nav>
       <div class="header-links">
         <a href="./zh.html" lang="zh-CN" hreflang="zh-CN">中文</a
@@ -49,14 +110,20 @@
         <div class="intro">
           <h1 id="hero-title"><span>A Swiss Army</span> <span>knife for GIS.</span></h1>
           <p>
-            Reproject coordinates, convert and repair layers, run spatial analysis, fetch data, and preview
-            maps. GISKnife is an open-source CLI you can run locally, script, or use from a coding agent.
+            A 100% local dual-engine GIS CLI paired with a 6-skill GIS &amp; GeoAI analyst suite. Reproject
+            coordinates (global UTM + China CGCS2000/GCJ-02), repair layers, run DuckDB/PostGIS SQL, drive
+            QGIS 3/4, and QA remote sensing or imagery detections—on your own machine.
           </p>
           <div class="hero-links">
-            <a class="button" href="#capabilities">Explore the tools<span class="arrow" aria-hidden="true"></span></a
-            ><a class="text-link" href="#install">Install the CLI</a>
+            <a class="button" href="#skills">Explore the 6-Skill Suite<span class="arrow" aria-hidden="true"></span></a
+            ><a class="text-link" href="#install">Install CLI &amp; Skills</a>
           </div>
-          <p class="requirement">npm 0.1.0 · Node.js 22.12+</p>
+          <ul class="trust-strip" aria-label="Key guarantees">
+            <li>100% Local · Zero Upload</li>
+            <li>MIT Open Source · No Quotas</li>
+            <li>6 GIS/GeoAI Skills · 30 Evals</li>
+            <li>Node.js 22.12+</li>
+          </ul>
         </div>
         <figure class="survey" data-ui>
           <div class="figure-bar">
@@ -199,6 +266,147 @@
         </dl>
       </section>
 
+      <section id="skills" class="skills-suite" aria-labelledby="skills-title">
+        <div class="wrap">
+          <div class="section-intro">
+            <h2 id="skills-title">The 6-Skill GIS &amp; GeoAI Suite</h2>
+            <p>
+              Real deterministic execution plus step-by-step GIS analyst guardrails for Claude Code, Codex,
+              Cursor, Gemini CLI, and Copilot. Install all six or pick one.
+            </p>
+          </div>
+          <div class="skill-install-bar">
+            <div>
+              <span class="skill-install-label">Agent Skills CLI (Claude / Codex / Cursor / Gemini)</span>
+              <div class="command" data-copy-block>
+                <code>npx skills add reed-soul/gisknife</code
+                ><button type="button" class="copy" data-copy hidden>
+                  <span class="copy-icon" aria-hidden="true"></span><span>Copy</span>
+                </button>
+              </div>
+            </div>
+            <div>
+              <span class="skill-install-label">Claude Code Plugin Marketplace</span>
+              <div class="command" data-copy-block>
+                <code>/plugin marketplace add reed-soul/gisknife</code
+                ><button type="button" class="copy" data-copy hidden>
+                  <span class="copy-icon" aria-hidden="true"></span><span>Copy</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <ul class="skill-grid">
+            <li class="skill-card">
+              <div>
+                <div class="skill-card-head">
+                  <h3>gisknife</h3>
+                  <span class="skill-tag">Core Engine</span>
+                </div>
+                <p>
+                  Deterministic local CLI routing: CRS search, metric projection recommendation &amp; China
+                  CGCS2000/GCJ-02/BD-09 sniffing, format convert/QA, DuckDB SQL, HTML preview, GeoLibre maps,
+                  DEM terrain, and SUMO roadnet.
+                </p>
+              </div>
+              <div class="skill-card-foot">
+                <a href="https://github.com/reed-soul/gisknife/blob/master/skills/gisknife/SKILL.md">SKILL.md<span class="arrow" aria-hidden="true"></span></a>
+                <span class="skill-eval-badge">5 evals</span>
+              </div>
+            </li>
+            <li class="skill-card">
+              <div>
+                <div class="skill-card-head">
+                  <h3>gisknife-qgis</h3>
+                  <span class="skill-tag">QGIS 3 &amp; 4</span>
+                </div>
+                <p>
+                  Headless <code>qgis_process</code> pipelines, PyQGIS 3/4 (Qt6) migration, <code>.qgz</code>
+                  inspection, and desktop troubleshooting—paired with <code>gisknife</code> prep for GBK
+                  Shapefiles, CGCS2000 zones, and basemap offsets.
+                </p>
+              </div>
+              <div class="skill-card-foot">
+                <a href="https://github.com/reed-soul/gisknife/blob/master/skills/gisknife-qgis/SKILL.md">SKILL.md<span class="arrow" aria-hidden="true"></span></a>
+                <span class="skill-eval-badge">5 evals</span>
+              </div>
+            </li>
+            <li class="skill-card">
+              <div>
+                <div class="skill-card-head">
+                  <h3>gisknife-analysis</h3>
+                  <span class="skill-tag">Analysis &amp; SQL</span>
+                </div>
+                <p>
+                  Ordered spatial workflows with post-step checks: joins, metric buffers, overlays, site
+                  suitability, DEM hydrology, flood screening, hotspots, plus DuckDB Spatial &amp; PostGIS
+                  GiST / <code>ST_DWithin</code> guardrails.
+                </p>
+              </div>
+              <div class="skill-card-foot">
+                <a href="https://github.com/reed-soul/gisknife/blob/master/skills/gisknife-analysis/SKILL.md">SKILL.md<span class="arrow" aria-hidden="true"></span></a>
+                <span class="skill-eval-badge">5 evals</span>
+              </div>
+            </li>
+            <li class="skill-card">
+              <div>
+                <div class="skill-card-head">
+                  <h3>gisknife-rs</h3>
+                  <span class="skill-tag">Remote Sensing</span>
+                </div>
+                <p>
+                  Sentinel-2 (with Baseline 04.00 radiometric offset check script), Landsat C2, Sentinel-1 SAR
+                  linear-vs-dB rules, STAC, GEE, NDVI/NDWI/NBR/EVI, cloud masking, change detection, and
+                  accuracy assessment.
+                </p>
+              </div>
+              <div class="skill-card-foot">
+                <a href="https://github.com/reed-soul/gisknife/blob/master/skills/gisknife-rs/SKILL.md">SKILL.md<span class="arrow" aria-hidden="true"></span></a>
+                <span class="skill-eval-badge">5 evals · script</span>
+              </div>
+            </li>
+            <li class="skill-card">
+              <div>
+                <div class="skill-card-head">
+                  <h3>gisknife-detect</h3>
+                  <span class="skill-tag">GeoAI Vision</span>
+                </div>
+                <p>
+                  Buildings, trees, solar panels, greenhouses, cars, and ships from imagery: GSD resolution
+                  feasibility gates, 16-bit stretch, overlap tiling, open model choice, and tile-seam NMS
+                  cleanup + IoU scoring script.
+                </p>
+              </div>
+              <div class="skill-card-foot">
+                <a href="https://github.com/reed-soul/gisknife/blob/master/skills/gisknife-detect/SKILL.md">SKILL.md<span class="arrow" aria-hidden="true"></span></a>
+                <span class="skill-eval-badge">5 evals · script</span>
+              </div>
+            </li>
+            <li class="skill-card">
+              <div>
+                <div class="skill-card-head">
+                  <h3>gisknife-carto</h3>
+                  <span class="skill-tag">Cartography</span>
+                </div>
+                <p>
+                  Choropleth normalization &amp; colorblind-safe palettes, QGIS 300 DPI Print Layouts,
+                  MapLibre/Leaflet &amp; editable GeoLibre maps, HTML visual QA previews, and
+                  <code>gis.taoliapp.com</code> handoff.
+                </p>
+              </div>
+              <div class="skill-card-foot">
+                <a href="https://github.com/reed-soul/gisknife/blob/master/skills/gisknife-carto/SKILL.md">SKILL.md<span class="arrow" aria-hidden="true"></span></a>
+                <span class="skill-eval-badge">5 evals</span>
+              </div>
+            </li>
+          </ul>
+          <p class="skills-note">
+            Every skill ships 5 trap-focused regression prompts (30 total) and multi-platform plugin manifests
+            for Claude Code, Cursor, and Gemini CLI.
+            <a href="https://github.com/reed-soul/gisknife/blob/master/EVALS.md">View EVALS.md</a>
+          </p>
+        </div>
+      </section>
+
       <section id="capabilities" class="capabilities wrap" aria-labelledby="capabilities-title">
         <div class="section-intro">
           <h2 id="capabilities-title">The GIS toolkit</h2>
@@ -332,14 +540,15 @@ gisknife convert buffers.geojson -o buffers.kml</code></pre>
           </li>
           <li>
             <div>
-              <h3>Use it with Codex.</h3>
+              <h3>Install the 6-Skill Agent Suite.</h3>
               <p>
-                The optional Skill helps Codex choose a CLI command and check its output. For compatible MCP
-                clients, <code>gisknife mcp</code> starts a local stdio server.
+                Equip Claude Code, Codex, Cursor, Gemini CLI, or Copilot with all six GIS &amp; GeoAI skills
+                (or add <code>--skill gisknife</code> for the CLI skill alone). Use <code>gisknife mcp</code>
+                for a local stdio MCP server.
               </p>
             </div>
             <div class="command" data-copy-block>
-              <code>npx skills add reed-soul/gisknife --agent codex --skill gisknife --global --copy</code
+              <code>npx skills add reed-soul/gisknife</code
               ><button type="button" class="copy" data-copy hidden>
                 <span class="copy-icon" aria-hidden="true"></span><span>Copy</span>
               </button>
@@ -361,6 +570,11 @@ gisknife convert buffers.geojson -o buffers.kml</code></pre>
             </p>
           </div>
           <dl class="capability-list source-capabilities">
+            <div>
+              <dt>Recommend metric CRS &amp; probe runtimes</dt>
+              <dd>Auto-recommend local UTM and China CGCS2000 3-degree EPSG codes, block measuring in 4326/3857/GCJ02, and probe installed <code>qgis_process</code> and GDAL binaries via <code>doctor</code>.</dd>
+              <dd><a href="https://github.com/reed-soul/gisknife/blob/master/references/crs.md"><code>crs recommend</code> · <code>doctor</code></a></dd>
+            </div>
             <div>
               <dt>Make an editable map</dt>
               <dd>Turn local GeoJSON layers into a GeoLibre project with styling and an optional classified legend. Requires <code>uv</code>.</dd>
@@ -411,11 +625,37 @@ gisknife convert buffers.geojson -o buffers.kml</code></pre>
         <h2 id="questions-title">A few practical details.</h2>
         <div>
           <details>
-            <summary>Where do my files go?</summary>
+            <summary>Where do my files go? Do I need an account or cloud GPU?</summary>
             <p>
-              Local conversions, geometry checks and exports read and write files on your machine.
-              Installation and the initial engine setup need network access. HTML previews embed your data and
-              load MapLibre and basemap tiles online, so share the HTML only if you can share its data.
+              Local conversions, coordinate transforms, geometry checks, DuckDB SQL queries, and terrain
+              exports read and write directly on your machine—no account, no cloud upload, and no cloud GPU
+              required. Installation and initial engine setup need network access. HTML previews embed your
+              data and load MapLibre and basemap tiles online, so share the HTML only if you can share its data.
+            </p>
+          </details>
+          <details>
+            <summary>Is GISKnife free and open source? Are there usage quotas?</summary>
+            <p>
+              Yes. Both the GISKnife CLI and all 6 GIS &amp; GeoAI Agent Skills are released under the MIT
+              License with zero monthly quotas, no credit card, and no vendor lock-in.
+            </p>
+          </details>
+          <details>
+            <summary>How does it handle Chinese GIS coordinates and Shapefiles?</summary>
+            <p>
+              GISKnife ships native conversion and automatic sniffing for CGCS2000 3-degree zones
+              (<code>EPSG:4547</code> no-zone vs <code>EPSG:4526</code> zoned), surveying X/Y axis-swap
+              warnings, <code>GCJ-02</code> / <code>BD-09</code> transforms, and GBK <code>.cpg</code>
+              Shapefile encoding recovery, while preserving source, CRS, and mapping compliance notes.
+            </p>
+          </details>
+          <details>
+            <summary>Do I need Python or QGIS installed?</summary>
+            <p>
+              No for core workflows: Node.js 22.12+ handles CRS transforms, projection recommendations,
+              CSV/GeoJSON/KML/GPX conversion, geometry QA, and HTML preview. Installing <code>uv</code> adds
+              GeoPackage, Shapefile, GeoParquet, DuckDB Spatial SQL, GeoLibre maps, and DEM terrain. QGIS is
+              optional and automatically detected by <code>gisknife doctor</code>.
             </p>
           </details>
           <details>
@@ -429,9 +669,10 @@ gisknife convert buffers.geojson -o buffers.kml</code></pre>
           <details>
             <summary>Which features need a source build?</summary>
             <p>
-              Build <a href="https://github.com/reed-soul/gisknife/tree/master">master</a> to try editable
-              GeoLibre maps, DEM slope, aspect and hillshade, and local OSM road-network export to SUMO. These
-              commands will not appear in npm 0.1.0.
+              Build <a href="https://github.com/reed-soul/gisknife/tree/master">master</a> to try
+              <code>crs recommend</code>, <code>doctor</code> external GIS probes, editable GeoLibre maps, DEM
+              slope, aspect and hillshade, and local OSM road-network export to SUMO. These commands will not
+              appear in npm 0.1.0.
             </p>
           </details>
         </div>
@@ -442,13 +683,15 @@ gisknife convert buffers.geojson -o buffers.kml</code></pre>
         <div class="footer-top">
           <a href="./index.html" class="brand"
             ><span class="mark" aria-hidden="true"><i></i><i></i></span>GISKnife</a
+          ><a href="./llms.txt">llms.txt</a
+          ><a href="https://github.com/reed-soul/gisknife/blob/master/EVALS.md">Evals</a
           ><a href="https://github.com/reed-soul/gisknife/blob/master/LICENSE">MIT License</a
           ><a href="https://github.com/reed-soul/gisknife/issues"
             >Report an issue<span class="arrow" aria-hidden="true"></span
           ></a>
         </div>
         <div class="footer-end">
-          <p>Open-source tools for local GIS work.</p>
+          <p>Open-source, 100% local GIS CLI &amp; 6-Skill GeoAI suite.</p>
           <a href="#install" class="button">Get GISKnife<span class="arrow" aria-hidden="true"></span></a>
         </div>
       </div>

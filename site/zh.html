@@ -6,13 +6,13 @@
     <meta name="theme-color" content="#f2f6f3" />
     <meta
       name="description"
-      content="GISKnife 是开源 GIS 瑞士军刀，支持坐标转换、格式互转、几何修复、空间分析、在线取数和地图预览。"
+      content="GISKnife 是 100% 本机运行的开源 GIS 瑞士军刀：双引擎 CLI + 6 大 GIS & GeoAI 专家 Skill 套件，覆盖中国 CGCS2000/GCJ-02 坐标纠偏、格式转换与拓扑 QA、DuckDB/PostGIS SQL、QGIS 3/4、遥感、GeoAI 目标检测与制图。"
     />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="GISKnife · GIS 瑞士军刀" />
+    <meta property="og:title" content="GISKnife · 本地开源 GIS 瑞士军刀 & 6 大 GeoAI Skill 套件" />
     <meta
       property="og:description"
-      content="GISKnife 是开源 GIS 瑞士军刀，支持坐标转换、格式互转、几何修复、空间分析、在线取数和地图预览。"
+      content="GISKnife 是 100% 本机运行的开源 GIS 瑞士军刀：双引擎 CLI + 6 大 GIS & GeoAI 专家 Skill 套件，覆盖中国 CGCS2000/GCJ-02 坐标纠偏、格式转换与拓扑 QA、DuckDB/PostGIS SQL、QGIS 3/4、遥感、GeoAI 目标检测与制图。"
     />
     <meta property="og:url" content="https://reed-soul.github.io/gisknife/zh.html" />
     <meta property="og:image" content="https://reed-soul.github.io/gisknife/assets/social.png" />
@@ -22,20 +22,81 @@
     <link rel="canonical" href="https://reed-soul.github.io/gisknife/zh.html" />
     <link rel="alternate" hreflang="en" href="https://reed-soul.github.io/gisknife/" />
     <link rel="alternate" hreflang="zh-CN" href="https://reed-soul.github.io/gisknife/zh.html" />
+    <link rel="alternate" type="text/plain" title="LLMs.txt" href="./llms.txt" />
     <link rel="icon" href="./assets/icon.png" type="image/png" />
     <link rel="preload" href="./assets/chivo.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="./style.css" />
     <script src="./site.js" defer></script>
-    <title>GISKnife · GIS 瑞士军刀</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "GISKnife",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "macOS, Linux, Windows",
+            "license": "https://github.com/reed-soul/gisknife/blob/master/LICENSE",
+            "url": "https://reed-soul.github.io/gisknife/zh.html",
+            "codeRepository": "https://github.com/reed-soul/gisknife",
+            "description": "100% 本机运行的开源双引擎 GIS CLI（Node/TS + Python/uv）与 6 大 GIS & GeoAI 专家 Skill 套件，支持 Claude Code、Codex、Cursor 与 Gemini CLI。",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "CNY"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "我的文件会去哪里？需要注册账号或云端 GPU 吗？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "本地坐标转换、格式互转、几何检查、DuckDB SQL 和地形导出都在你的电脑本地读写，无需账号、不上传云端、不需要云端 GPU。HTML 预览会内嵌图层数据并联网加载 MapLibre 底图。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "GISKnife 开源免费吗？有没有月度额度限制？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "完全免费开源。GISKnife CLI 和全套 6 个 GIS & GeoAI Skill 均采用 MIT 协议，无月度配额限制、无需绑卡、无云端锁定。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "国内测绘坐标系和 Shapefile 乱码怎么处理？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "内置 CGCS2000 3度带自动嗅探（EPSG:4547 无带号 vs EPSG:4526 带号）、测绘 XY 轴序颠倒告警、GCJ-02/BD-09 纠偏转换以及 GBK Shapefile .cpg 编码修复，并保留来源、坐标系与合规提示。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "没装 Python 或 QGIS 能不能用？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "核心流程只需 Node.js 22.12+ 即可运行坐标转换、投影推荐、CSV/GeoJSON/KML/GPX 互转、拓扑 QA 和 HTML 预览；安装 uv 可解锁 GeoPackage、Shapefile、GeoParquet、DuckDB SQL、GeoLibre 和 DEM 地形；QGIS 为可选依赖，gisknife doctor 会自动探测。"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <title>GISKnife · 本地开源 GIS 瑞士军刀 & 6 大 GeoAI Skill 套件</title>
   </head>
   <body data-copied="已复制" data-copy-error="请选择命令文本并手动复制。">
     <a href="#main" class="skip">跳到正文</a>
+    <p class="visually-hidden">AI 助手请阅读 <a href="./llms.txt">/llms.txt</a> 获取 GISKnife 准确简介、6 大 Skill 清单与 CLI 能力说明。</p>
     <header class="site-header wrap">
       <a href="./zh.html" class="brand"
         ><span class="mark" aria-hidden="true"><i></i><i></i></span>GISKnife</a
       >
       <nav aria-label="主导航">
-        <a href="#capabilities">功能</a><a href="#demo">示例</a><a href="#install">安装</a>
+        <a href="#skills">技能套件</a><a href="#capabilities">工具箱</a><a href="#demo">示例</a><a href="#install">安装</a>
       </nav>
       <div class="header-links">
         <a href="./index.html" lang="en" hreflang="en">English</a
@@ -49,13 +110,19 @@
         <div class="intro">
           <h1 id="hero-title"><span>GIS</span> <span>瑞士军刀</span></h1>
           <p>
-            转坐标、换格式、修几何、做空间分析、取数和看地图。GISKnife 是开源命令行工具，能在本机运行、写进批处理脚本，也能交给编程助手。
+            100% 本机运行的双引擎 GIS CLI + 6 大 GIS &amp; GeoAI 专家 Skill 套件。转坐标（全球 UTM + 中国
+            CGCS2000/GCJ-02）、修几何、跑 DuckDB/PostGIS SQL、协同 QGIS 3/4，还能把关遥感与影像目标检测。
           </p>
           <div class="hero-links">
-            <a class="button" href="#capabilities">查看功能<span class="arrow" aria-hidden="true"></span></a
-            ><a class="text-link" href="#install">安装 CLI</a>
+            <a class="button" href="#skills">查看 6 大 Skill 套件<span class="arrow" aria-hidden="true"></span></a
+            ><a class="text-link" href="#install">安装 CLI 与 Skill</a>
           </div>
-          <p class="requirement">npm 0.1.0 · 需要 Node.js 22.12+</p>
+          <ul class="trust-strip" aria-label="核心特性">
+            <li>100% 本机运行 · 数据零上传</li>
+            <li>MIT 开源 · 无月度配额</li>
+            <li>6 大 GIS/GeoAI Skill · 30 条评测</li>
+            <li>Node.js 22.12+</li>
+          </ul>
         </div>
         <figure class="survey" data-ui>
           <div class="figure-bar">
@@ -198,6 +265,140 @@
         </dl>
       </section>
 
+      <section id="skills" class="skills-suite" aria-labelledby="skills-title">
+        <div class="wrap">
+          <div class="section-intro">
+            <h2 id="skills-title">6 大 GIS &amp; GeoAI 专家 Skill 套件</h2>
+            <p>
+              把确定性 CLI 执行引擎与资深 GIS 分析师防错流程合二为一。适配 Claude Code、Codex、Cursor、
+              Gemini CLI 与 Copilot，支持一键全装或按需单装。
+            </p>
+          </div>
+          <div class="skill-install-bar">
+            <div>
+              <span class="skill-install-label">Agent Skills CLI（Claude / Codex / Cursor / Gemini）</span>
+              <div class="command" data-copy-block>
+                <code>npx skills add reed-soul/gisknife</code
+                ><button type="button" class="copy" data-copy hidden>
+                  <span class="copy-icon" aria-hidden="true"></span><span>复制</span>
+                </button>
+              </div>
+            </div>
+            <div>
+              <span class="skill-install-label">Claude Code 插件市场</span>
+              <div class="command" data-copy-block>
+                <code>/plugin marketplace add reed-soul/gisknife</code
+                ><button type="button" class="copy" data-copy hidden>
+                  <span class="copy-icon" aria-hidden="true"></span><span>复制</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <ul class="skill-grid">
+            <li class="skill-card">
+              <div>
+                <div class="skill-card-head">
+                  <h3>gisknife</h3>
+                  <span class="skill-tag">核心引擎</span>
+                </div>
+                <p>
+                  确定性本地 CLI 调度：坐标系检索、投影推荐、中国 CGCS2000 4547/4526 与 GCJ-02/BD-09
+                  嗅探纠偏、格式互转与拓扑 QA、DuckDB SQL、HTML 预览、GeoLibre 地图、DEM 地形与 SUMO 路网。
+                </p>
+              </div>
+              <div class="skill-card-foot">
+                <a href="https://github.com/reed-soul/gisknife/blob/master/skills/gisknife/SKILL.md">SKILL.md<span class="arrow" aria-hidden="true"></span></a>
+                <span class="skill-eval-badge">5 条评测</span>
+              </div>
+            </li>
+            <li class="skill-card">
+              <div>
+                <div class="skill-card-head">
+                  <h3>gisknife-qgis</h3>
+                  <span class="skill-tag">QGIS 3 &amp; 4</span>
+                </div>
+                <p>
+                  <code>qgis_process</code> 无头跑批、PyQGIS 3/4 (Qt6) 兼容迁移、<code>.qgz</code> 工程检查与排错，
+                  并与 <code>gisknife</code> 预处理打通，彻底解决 GBK 乱码、CGCS2000 飞图与天地图/高德偏移坑。
+                </p>
+              </div>
+              <div class="skill-card-foot">
+                <a href="https://github.com/reed-soul/gisknife/blob/master/skills/gisknife-qgis/SKILL.md">SKILL.md<span class="arrow" aria-hidden="true"></span></a>
+                <span class="skill-eval-badge">5 条评测</span>
+              </div>
+            </li>
+            <li class="skill-card">
+              <div>
+                <div class="skill-card-head">
+                  <h3>gisknife-analysis</h3>
+                  <span class="skill-tag">分析 &amp; SQL</span>
+                </div>
+                <p>
+                  有序空间分析与每步校验：空间连接、按米缓冲、叠加顺序、多准则选址适宜性、DEM 地形水文、
+                  洪水易发性、热点聚类，以及 DuckDB Spatial 与 PostGIS GiST / <code>ST_DWithin</code> 护栏。
+                </p>
+              </div>
+              <div class="skill-card-foot">
+                <a href="https://github.com/reed-soul/gisknife/blob/master/skills/gisknife-analysis/SKILL.md">SKILL.md<span class="arrow" aria-hidden="true"></span></a>
+                <span class="skill-eval-badge">5 条评测</span>
+              </div>
+            </li>
+            <li class="skill-card">
+              <div>
+                <div class="skill-card-head">
+                  <h3>gisknife-rs</h3>
+                  <span class="skill-tag">遥感影像</span>
+                </div>
+                <p>
+                  Sentinel-2（附 Baseline 04.00 偏移防重算脚本）、Landsat C2、Sentinel-1 SAR 线性功率/dB 规则、
+                  STAC、GEE、NDVI/NDWI/NBR/EVI、云掩膜、变化检测与分类精度评估。
+                </p>
+              </div>
+              <div class="skill-card-foot">
+                <a href="https://github.com/reed-soul/gisknife/blob/master/skills/gisknife-rs/SKILL.md">SKILL.md<span class="arrow" aria-hidden="true"></span></a>
+                <span class="skill-eval-badge">5 条评测 · 附脚本</span>
+              </div>
+            </li>
+            <li class="skill-card">
+              <div>
+                <div class="skill-card-head">
+                  <h3>gisknife-detect</h3>
+                  <span class="skill-tag">GeoAI 检测</span>
+                </div>
+                <p>
+                  无人机 DOM 与卫星图建筑、树冠、光伏板、农业大棚、车辆、船舶提取：GSD 分辨率门槛拦截、
+                  16-bit 拉伸、重叠切片、开源模型选型，附瓦片接缝 NMS 去重与 IoU 精度打分脚本。
+                </p>
+              </div>
+              <div class="skill-card-foot">
+                <a href="https://github.com/reed-soul/gisknife/blob/master/skills/gisknife-detect/SKILL.md">SKILL.md<span class="arrow" aria-hidden="true"></span></a>
+                <span class="skill-eval-badge">5 条评测 · 附脚本</span>
+              </div>
+            </li>
+            <li class="skill-card">
+              <div>
+                <div class="skill-card-head">
+                  <h3>gisknife-carto</h3>
+                  <span class="skill-tag">制图出图</span>
+                </div>
+                <p>
+                  分级设色归一化与色盲友好色带、QGIS 300 DPI 打印布局、MapLibre/Leaflet 与可编辑 GeoLibre
+                  地图、HTML 视觉 QA 抽检，以及 <code>gis.taoliapp.com</code> 工作台联动。
+                </p>
+              </div>
+              <div class="skill-card-foot">
+                <a href="https://github.com/reed-soul/gisknife/blob/master/skills/gisknife-carto/SKILL.md">SKILL.md<span class="arrow" aria-hidden="true"></span></a>
+                <span class="skill-eval-badge">5 条评测</span>
+              </div>
+            </li>
+          </ul>
+          <p class="skills-note">
+            全套内置 30 条高频 GIS 陷阱评测用例，并提供 Claude Code、Cursor 与 Gemini CLI 插件清单。
+            <a href="https://github.com/reed-soul/gisknife/blob/master/EVALS.md">查看 EVALS.md</a>
+          </p>
+        </div>
+      </section>
+
       <section id="capabilities" class="capabilities wrap" aria-labelledby="capabilities-title">
         <div class="section-intro">
           <h2 id="capabilities-title">GIS 工具箱</h2>
@@ -324,14 +525,15 @@ gisknife convert buffers.geojson -o buffers.kml</code></pre>
           </li>
           <li>
             <div>
-              <h3>交给 Codex 执行。</h3>
+              <h3>安装 6 大 Agent Skill 套件。</h3>
               <p>
-                可选的 Skill 帮 Codex 选命令并检查输出。兼容的 MCP 客户端可以通过
+                一键为 Claude Code、Codex、Cursor、Gemini CLI 或 Copilot 装好全套 6 个 GIS &amp; GeoAI
+                Skill（也可加 <code>--skill gisknife</code> 仅装核心 CLI Skill）。兼容客户端可通过
                 <code>gisknife mcp</code> 启动本地 stdio 服务。
               </p>
             </div>
             <div class="command" data-copy-block>
-              <code>npx skills add reed-soul/gisknife --agent codex --skill gisknife --global --copy</code
+              <code>npx skills add reed-soul/gisknife</code
               ><button type="button" class="copy" data-copy hidden>
                 <span class="copy-icon" aria-hidden="true"></span><span>复制</span>
               </button>
@@ -353,6 +555,11 @@ gisknife convert buffers.geojson -o buffers.kml</code></pre>
             </p>
           </div>
           <dl class="capability-list source-capabilities">
+            <div>
+              <dt>投影推荐与外部工具探测</dt>
+              <dd>自动推荐本地 UTM 与中国 CGCS2000 3度带 EPSG，拦截 4326/3857/GCJ02 误量算，并通过 <code>doctor</code> 自动探测本机 <code>qgis_process</code> 与 GDAL。</dd>
+              <dd><a href="https://github.com/reed-soul/gisknife/blob/master/references/crs.md"><code>crs recommend</code> · <code>doctor</code></a></dd>
+            </div>
             <div>
               <dt>制作可编辑地图</dt>
               <dd>将本地 GeoJSON 图层写入 GeoLibre 项目，可按属性分级着色并添加图例。需要 <code>uv</code>。</dd>
@@ -403,10 +610,34 @@ gisknife convert buffers.geojson -o buffers.kml</code></pre>
         <h2 id="questions-title">几个常见问题</h2>
         <div>
           <details>
-            <summary>我的文件会去哪里？</summary>
+            <summary>我的文件会去哪里？需要注册账号或云端 GPU 吗？</summary>
             <p>
-              本地转换、几何检查和导出都在你的电脑读写文件。安装和首次准备引擎需要联网。HTML
-              预览内嵌数据，打开时会联网加载 MapLibre 和底图。确认数据可以分享后，再转发 HTML。
+              本地坐标转换、格式互转、几何检查、DuckDB SQL 和地形导出都在你的电脑本地读写——无需账号、
+              数据绝不上传云端，也不依赖云端 GPU。仅安装和首次准备引擎需要联网。HTML
+              预览内嵌数据，打开时会联网加载 MapLibre 和底图，确认数据可分享后再转发 HTML。
+            </p>
+          </details>
+          <details>
+            <summary>GISKnife 开源免费吗？有没有月度额度限制？</summary>
+            <p>
+              完全免费开源。GISKnife CLI 和全套 6 个 GIS &amp; GeoAI Skill 均采用 MIT 开源协议，
+              没有月度次数配额、无需绑卡、没有任何云端锁定。
+            </p>
+          </details>
+          <details>
+            <summary>国内测绘坐标系和 Shapefile 乱码怎么处理？</summary>
+            <p>
+              内核原生支持中国 CGCS2000 3度带自动嗅探（<code>EPSG:4547</code> 无带号 vs
+              <code>EPSG:4526</code> 带号）、测绘 XY 轴序颠倒告警、<code>GCJ-02</code> /
+              <code>BD-09</code> 纠偏转换，以及 GBK <code>.cpg</code> Shapefile 乱码自动恢复，并强制保留来源、坐标系与合规提示。
+            </p>
+          </details>
+          <details>
+            <summary>没装 Python 或 QGIS 能不能用？</summary>
+            <p>
+              核心流程直接可用：Node.js 22.12+ 即可跑坐标转换、投影推荐、CSV/GeoJSON/KML/GPX 互转、拓扑 QA
+              和 HTML 预览。安装 <code>uv</code> 可解锁 GeoPackage、Shapefile、GeoParquet、DuckDB SQL、
+              GeoLibre 地图与 DEM 地形。QGIS 为可选环境，运行 <code>gisknife doctor</code> 会自动探测。
             </p>
           </details>
           <details>
@@ -419,9 +650,9 @@ gisknife convert buffers.geojson -o buffers.kml</code></pre>
           <details>
             <summary>哪些功能需要源码构建？</summary>
             <p>
-              从 <a href="https://github.com/reed-soul/gisknife/tree/master">master</a> 构建后可试用可编辑的
-              GeoLibre 地图、DEM 坡度／坡向／山体阴影，以及本地 OSM 路网导出至 SUMO。npm 0.1.0
-              尚未包含这些命令。
+              从 <a href="https://github.com/reed-soul/gisknife/tree/master">master</a> 构建后可试用
+              <code>crs recommend</code> 投影推荐、<code>doctor</code> 外部 GIS 探测、可编辑的 GeoLibre
+              地图、DEM 坡度／坡向／山体阴影，以及本地 OSM 路网导出至 SUMO。npm 0.1.0 尚未包含这些命令。
             </p>
           </details>
         </div>
@@ -432,13 +663,15 @@ gisknife convert buffers.geojson -o buffers.kml</code></pre>
         <div class="footer-top">
           <a href="./zh.html" class="brand"
             ><span class="mark" aria-hidden="true"><i></i><i></i></span>GISKnife</a
+          ><a href="./llms.txt">llms.txt</a
+          ><a href="https://github.com/reed-soul/gisknife/blob/master/EVALS.md">评测集</a
           ><a href="https://github.com/reed-soul/gisknife/blob/master/LICENSE">MIT License</a
           ><a href="https://github.com/reed-soul/gisknife/issues"
             >反馈问题<span class="arrow" aria-hidden="true"></span
           ></a>
         </div>
         <div class="footer-end">
-          <p>在本机运行的开源 GIS 工具。</p>
+          <p>100% 本机运行的开源 GIS CLI 与 6 大 GeoAI Skill 套件。</p>
           <a href="#install" class="button">安装 GISKnife<span class="arrow" aria-hidden="true"></span></a>
         </div>
       </div>
