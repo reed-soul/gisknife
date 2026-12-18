@@ -404,11 +404,24 @@ code, pre { font-family: var(--mono); }
   100% { transform: scale(1.06); opacity: 0; }
 }
 
+/* Prompt Bubble inside Theater (Shows human -> AI workflow clearly!) */
+.theater-prompt {
+  display: flex; align-items: flex-start; gap: .6rem;
+  padding: .75rem 1rem; border-bottom: 1px solid var(--line);
+  background: linear-gradient(90deg, rgba(184, 242, 77, 0.08), rgba(52, 211, 153, 0.04));
+  font-size: .88rem; color: var(--ink); line-height: 1.45;
+}
+.prompt-badge {
+  flex: none; font: 600 .7rem var(--mono); padding: .18rem .48rem; border-radius: 6px;
+  background: var(--lime); color: #06100b; margin-top: .1rem;
+}
+.theater-prompt span:last-child { color: #eef6f2; font-weight: 500; }
+
 /* Theater Terminal Drawer */
 .theater-terminal {
-  padding: .85rem 1rem; border-top: 1px solid var(--line);
-  background: #050a08; font: .78rem/1.6 var(--mono); color: #cde2d8;
-  min-height: 7.4rem;
+  padding: .72rem 1rem; border-top: 1px solid var(--line);
+  background: #050a08; font: .76rem/1.55 var(--mono); color: #cde2d8;
+  min-height: 5.4rem;
 }
 .term-cmd { color: var(--lime); margin-bottom: .35rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .term-json { color: var(--ink-soft); margin: 0; white-space: pre-wrap; }
@@ -550,9 +563,12 @@ code, pre { font-family: var(--mono); }
   background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line); color: var(--ink-soft);
 }
 .bento-card h3 {
-  font: 600 1.08rem var(--mono); color: var(--ink); margin-top: .85rem;
+  font-size: 1.15rem; font-weight: 700; color: var(--ink); margin-top: .85rem; letter-spacing: -.02em;
 }
-.bento-card p { font-size: .92rem; color: var(--ink-soft); margin-top: .45rem; }
+.bento-card .skill-id {
+  display: inline-block; font: .74rem var(--mono); color: var(--lime); margin-top: .22rem; opacity: .88;
+}
+.bento-card p { font-size: .92rem; color: var(--ink-soft); margin-top: .45rem; line-height: 1.6; }
 
 .micro-chips { display: flex; flex-wrap: wrap; gap: .38rem; margin-top: .85rem; }
 .micro-chips span {
@@ -659,10 +675,11 @@ code, pre { font-family: var(--mono); }
 .pg-field input:focus, .pg-field select:focus { border-color: var(--cyan); outline: none; }
 
 .pg-alert {
-  margin-top: 1rem; padding: .72rem .95rem; border-radius: 10px;
-  font: .84rem var(--mono); display: flex; align-items: flex-start; gap: .6rem;
+  margin-top: 1rem; padding: .78rem 1rem; border-radius: 10px;
+  font-size: .88rem; line-height: 1.5; display: flex; align-items: flex-start; gap: .6rem;
 }
-.pg-alert-err { background: rgba(251, 113, 133, 0.1); border: 1px solid rgba(251, 113, 133, 0.34); color: #fecdd3; }
+.pg-alert-info { background: rgba(56, 189, 248, 0.09); border: 1px solid rgba(56, 189, 248, 0.28); color: #d8f1ff; }
+.pg-alert-warn { background: rgba(251, 191, 36, 0.09); border: 1px solid rgba(251, 191, 36, 0.3); color: #fef3c7; }
 .pg-alert-ok { background: rgba(52, 211, 153, 0.1); border: 1px solid rgba(52, 211, 153, 0.34); color: #bbf7d0; }
 
 .pg-results {

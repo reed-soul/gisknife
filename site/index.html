@@ -122,7 +122,7 @@
               <span class="line grad">a real local GIS engine.</span>
             </h1>
             <p class="hero-lead">
-              Not just another prompt pack—a <strong>deterministic dual-engine GIS CLI paired with a 6-skill GeoAI analyst suite</strong>. Reproject global UTM &amp; China CGCS2000/GCJ-02, repair geometries, run DuckDB/PostGIS SQL, drive QGIS 3/4, and QA satellite or drone detections locally.
+              Install in Claude Code, Cursor, or Codex—<strong>just ask in plain English or Chinese</strong> to reproject data, repair layers, run DuckDB/PostGIS SQL, drive QGIS 3/4, fetch Sentinel-2, and QA maps locally with zero cloud uploads.
             </p>
 
             <div class="hero-install" data-hero-install>
@@ -163,15 +163,20 @@
               </div>
               <button type="button" class="play-toggle" data-theater-play data-play-label="▶ Play" data-pause-label="❚❚ Pause">❚❚ Pause</button>
             </div>
+            <div class="theater-prompt" aria-live="polite">
+              <span class="prompt-badge">YOU ASK</span>
+              <span data-theater-prompt>“Reproject this Shenzhen EPSG:4547 survey CSV to WGS84 and check for any zone-prefix or offset bugs.”</span>
+            </div>
 
             <div class="theater-stage">
               <!-- Scene 0: CRS Sniffer -->
               <div
                 class="scene is-active"
                 data-scene="0"
-                data-title="crs convert · CGCS2000 4547/4526 &amp; GCJ-02 Auto-Sniffer"
+                data-title="CRS Sniffer · CGCS2000 4547/4526 &amp; GCJ-02"
+                data-prompt="“Reproject this Shenzhen EPSG:4547 survey CSV to WGS84 and check for any zone-prefix or offset bugs.”"
                 data-cmd="$ gisknife crs convert --csv sites.csv --from EPSG:4547 --to WGS84 -o sites_84.csv"
-                data-json='{ "ok": <b>true</b>, "sniffer": <span class="warn">"ZONE_PREFIX_MISMATCH (4526 → 4547)"</span>, "transformed": <b>2</b>, "skipped": 1, "output": "sites_84.csv" }'
+                data-json='{ "ok": <b>true</b>, "sniffer": <span class="warn">"ZONE_PREFIX_MISMATCH (4526 → 4547)"</span>, "transformed": <b>2</b>, "output": "sites_84.csv" }'
               >
                 <img class="scene-bg" src="./assets/survey-map.webp" alt="Terrain contours map preview" />
                 <svg class="scene-svg" viewBox="0 0 1000 562" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -201,9 +206,10 @@
               <div
                 class="scene"
                 data-scene="1"
-                data-title="gisknife-rs · Zero-Account Sentinel-2 STAC Search + NDVI Offset Fix"
+                data-title="Sentinel-2 · Zero-Account STAC Search &amp; Offset Check"
+                data-prompt="“Find the clearest recent Sentinel-2 scene over Shenzhen, verify Baseline 04.00 scaling, and compute NDVI.”"
                 data-cmd="$ python3 s2_search.py --bbox 113.85 22.45 114.15 22.65 --max-clouds 15"
-                data-json='{ "ok": <b>true</b>, "scene": <b>"S2C_T50QKL_20251129"</b>, "cloudPct": <b>0.01</b>, "baseline": 5.11, "formula": <span class="warn">"DN * 0.0001 + (-0.1)"</span> }'
+                data-json='{ "ok": <b>true</b>, "scene": <b>"S2C_T50QKL_20251129"</b>, "cloudPct": <b>0.01</b>, "formula": <span class="warn">"DN * 0.0001 + (-0.1)"</span> }'
               >
                 <img class="scene-bg" src="./assets/aerial-ortho.jpg" alt="Sentinel-2 imagery and NDVI spectral sweep" style="filter:saturate(1.15) contrast(1.05)" />
                 <div class="ndvi-sweep" aria-hidden="true"></div>
@@ -217,7 +223,8 @@
               <div
                 class="scene"
                 data-scene="2"
-                data-title="gisknife-detect · Aerial Building/Solar Extraction &amp; Seam NMS"
+                data-title="GeoAI Vision · Building/Solar Cleanup &amp; IoU Score"
+                data-prompt="“Extract buildings and rooftop solar panels from this 0.2m orthophoto, drop tile-seam duplicates, and score IoU.”"
                 data-cmd="$ uv run python score_and_clean.py clean --input preds.geojson --min-area 15 --dedup-iou 0.4"
                 data-json='{ "ok": <b>true</b>, "gsd_m": <b>0.20</b>, "keptBuildings": <b>42</b>, "droppedTileSeamDups": <span class="warn">7</span>, "F1@IoU0.5": <b>0.942</b> }'
               >
@@ -252,9 +259,10 @@
               <div
                 class="scene"
                 data-scene="3"
-                data-title="terrain · DEM Slope, Aspect &amp; Hillshade Derivatives"
+                data-title="DEM Terrain · Slope, Aspect &amp; Hillshade"
+                data-prompt="“Generate metric slope and hillshade GeoTIFFs from this projected DEM.”"
                 data-cmd="$ gisknife terrain slope ./dem_4547.tif -o ./slope.tif && gisknife terrain hillshade ./dem_4547.tif -o ./hillshade.tif"
-                data-json='{ "ok": <b>true</b>, "engine": "geolibre-uv", "crs": <b>"EPSG:4547"</b>, "minSlopeDeg": 0.0, "maxSlopeDeg": <b>38.4</b>, "output": "slope.tif" }'
+                data-json='{ "ok": <b>true</b>, "crs": <b>"EPSG:4547"</b>, "minSlopeDeg": 0.0, "maxSlopeDeg": <b>38.4</b>, "output": "slope.tif" }'
               >
                 <img class="scene-bg" src="./assets/hillshade.webp" alt="DEM Hillshade raster" />
                 <div class="dem-wipe">
@@ -270,9 +278,10 @@
               <div
                 class="scene"
                 data-scene="4"
-                data-title="gisknife-qgis · Headless qgis_process + Metric Buffer &amp; QA"
+                data-title="QGIS 3/4 + Spatial Buffer · QA &amp; Metric Area"
+                data-prompt="“Fix invalid parcel polygons first, create 500m station buffers in meters, and write a verified work report.”"
                 data-cmd="$ gisknife qa parcels.geojson --fix -o clean.gpkg && gisknife analyze buffer stations.geojson --distance 500 -o buf.geojson"
-                data-json='{ "ok": <b>true</b>, "repairedGeoms": <b>3</b>, "metricCrs": <b>"EPSG:32650"</b>, "bufferM": 500, "affectedAreaM2": <b>785398.2</b> }'
+                data-json='{ "ok": <b>true</b>, "repairedGeoms": <b>3</b>, "metricCrs": <b>"EPSG:32650"</b>, "affectedAreaM2": <b>785398.2</b> }'
               >
                 <img class="scene-bg" src="./assets/survey-map.webp" alt="Station metric buffer analysis" style="filter:brightness(.62) saturate(.85)" />
                 <svg class="scene-svg" viewBox="0 0 1000 562" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -477,9 +486,10 @@
                 </div>
                 <span class="skill-badge">Core Execution Engine</span>
               </div>
-              <h3>gisknife</h3>
+              <h3>CRS, Formats &amp; Local Engine</h3>
+              <span class="skill-id">skill: gisknife</span>
               <p>
-                Deterministic local CLI routing: global EPSG/UTM + China CGCS2000 (4547/4526 zone sniffing, X/Y axis-swap warnings, GCJ-02/BD-09), format convert &amp; QA, DuckDB Spatial SQL, HTML preview, editable GeoLibre maps, DEM terrain, and SUMO roadnet. Always returns compact JSON envelopes.
+                Core daily GIS execution: 6,985+ EPSG &amp; China CGCS2000/GCJ-02/BD-09, format conversion, geometry QA, DuckDB SQL, HTML previews, and SUMO roadnets.
               </p>
               <div class="micro-chips">
                 <span>crs recommend</span>
@@ -504,9 +514,10 @@
                 </div>
                 <span class="skill-badge">QGIS 3 &amp; 4</span>
               </div>
-              <h3>gisknife-qgis</h3>
+              <h3>Headless QGIS 3 &amp; 4 Automation</h3>
+              <span class="skill-id">skill: gisknife-qgis</span>
               <p>
-                Headless <code>qgis_process</code> &amp; <code>qgis_python.sh</code> launcher, PyQGIS 3 → 4 (Qt6) template, numbered step scripts &amp; factual <code>work_report.md</code>, paired with <code>gisknife</code> GBK &amp; CRS prep.
+                Drive local QGIS headlessly via <code>qgis_process</code> &amp; <code>qgis_python.sh</code>, migrate PyQGIS to Qt6, and output reproducible <code>work_report.md</code> summaries.
               </p>
               <div class="micro-chips">
                 <span>qgis_python.sh</span>
@@ -529,9 +540,10 @@
                 </div>
                 <span class="skill-badge">Analysis &amp; SQL</span>
               </div>
-              <h3>gisknife-analysis</h3>
+              <h3>Ordered Spatial Analysis &amp; SQL</h3>
+              <span class="skill-id">skill: gisknife-analysis</span>
               <p>
-                Ordered spatial workflows with post-step verification: joins, metric buffers, overlays, site suitability, DEM hydrology, hotspots, plus DuckDB &amp; PostGIS query checks.
+                Step-verified joins, metric buffers, overlays, site suitability, DEM hydrology, hotspots, plus DuckDB Spatial &amp; PostGIS index guardrails.
               </p>
               <div class="micro-chips">
                 <span>ST_DWithin + GiST</span>
@@ -553,9 +565,10 @@
                 </div>
                 <span class="skill-badge">Remote Sensing</span>
               </div>
-              <h3>gisknife-rs</h3>
+              <h3>Zero-Account Sentinel-2 &amp; RS</h3>
+              <span class="skill-id">skill: gisknife-rs</span>
               <p>
-                Zero-account Sentinel-2 Earth Search STAC search &amp; band download scripts (<code>s2_search.py</code> / <code>s2_download.py</code>), Baseline 04.00 offset checker, Landsat C2, SAR linear rules, GEE, and accuracy assessment.
+                Search &amp; crop public Sentinel-2 STAC imagery with no account, verify Baseline 04.00 offsets automatically, and handle Landsat, SAR &amp; GEE.
               </p>
               <div class="micro-chips">
                 <span>s2_search.py</span>
@@ -578,9 +591,10 @@
                 </div>
                 <span class="skill-badge">GeoAI Vision</span>
               </div>
-              <h3>gisknife-detect</h3>
+              <h3>GeoAI Imagery Detection QA</h3>
+              <span class="skill-id">skill: gisknife-detect</span>
               <p>
-                Buildings, trees, solar panels, greenhouses, cars &amp; ships: GSD resolution feasibility gates, 16-bit stretch, overlap tiling, and tile-seam NMS + IoU scoring script.
+                Extract buildings, trees, solar panels, greenhouses &amp; ships: enforces GSD resolution gates, overlap tiling, tile-seam NMS cleanup &amp; IoU F1 scoring.
               </p>
               <div class="micro-chips">
                 <span>GSD Gate</span>
@@ -602,9 +616,10 @@
                 </div>
                 <span class="skill-badge">Cartography QA</span>
               </div>
-              <h3>gisknife-carto</h3>
+              <h3>Cartography &amp; Map QA</h3>
+              <span class="skill-id">skill: gisknife-carto</span>
               <p>
-                Normalized choropleths, colorblind-safe palettes, QGIS 300 DPI Print Layouts, MapLibre/Leaflet &amp; editable GeoLibre maps, and <code>gis.taoliapp.com</code> handoff.
+                Normalized choropleths, colorblind-safe palettes, QGIS 300 DPI Print Layouts, standalone HTML previews, GeoLibre maps &amp; <code>gis.taoliapp.com</code>.
               </p>
               <div class="palette-bar" aria-label="ColorBrewer YlGnBu 5-class palette">
                 <i style="background:#ffffcc"></i><i style="background:#a1dab4"></i><i style="background:#41b6c4"></i><i style="background:#2c7fb8"></i><i style="background:#253494"></i>
@@ -632,12 +647,12 @@
 
         <div data-cmd-filter>
           <div class="filter-row" role="group" aria-label="Filter commands by category">
-            <button type="button" class="filter-pill" aria-pressed="true" data-cat-btn="all">All (15)</button>
-            <button type="button" class="filter-pill" aria-pressed="false" data-cat-btn="crs-io">CRS &amp; Formats (5)</button>
+            <button type="button" class="filter-pill" aria-pressed="true" data-cat-btn="crs-io">CRS &amp; Formats (5)</button>
             <button type="button" class="filter-pill" aria-pressed="false" data-cat-btn="analysis">Analysis &amp; SQL (3)</button>
             <button type="button" class="filter-pill" aria-pressed="false" data-cat-btn="rs-dem">RS &amp; Terrain (2)</button>
             <button type="button" class="filter-pill" aria-pressed="false" data-cat-btn="fetch-road">Fetch &amp; Roadnet (2)</button>
             <button type="button" class="filter-pill" aria-pressed="false" data-cat-btn="ui-agent">UI &amp; Protocols (3)</button>
+            <button type="button" class="filter-pill" aria-pressed="false" data-cat-btn="all">Show All (15)</button>
           </div>
 
           <div class="cmd-grid">
@@ -791,8 +806,6 @@
             </div>
           </div>
 
-          <div class="pg-alert pg-alert-err" data-pg-alert role="status"></div>
-
           <div class="pg-results">
             <div class="pg-card">
               <div class="pg-card-k">Global Metric CRS (UTM)</div>
@@ -810,6 +823,8 @@
               <div class="pg-card-sub" data-pg-conv-sub>GCJ-02 · BD-09</div>
             </div>
           </div>
+
+          <div class="pg-alert pg-alert-info" data-pg-alert role="status"></div>
 
           <div class="pg-cli-wrap">
             <div class="cmd-box" data-copy-block>

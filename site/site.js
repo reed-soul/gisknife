@@ -52,6 +52,7 @@ if (theater) {
   const cmdEl = theater.querySelector('[data-theater-cmd]')
   const jsonEl = theater.querySelector('[data-theater-json]')
   const titleEl = theater.querySelector('[data-theater-title]')
+  const promptEl = theater.querySelector('[data-theater-prompt]')
   const playBtn = theater.querySelector('[data-theater-play]')
   let idx = 0
   let paused = false
@@ -72,6 +73,7 @@ if (theater) {
     if (cmdEl) cmdEl.textContent = active.dataset.cmd || ''
     if (jsonEl) jsonEl.innerHTML = active.dataset.json || ''
     if (titleEl) titleEl.textContent = active.dataset.title || ''
+    if (promptEl) promptEl.textContent = active.dataset.prompt || ''
   }
 
   function schedule() {
@@ -286,20 +288,21 @@ if (pg) {
       convSub.textContent = isZh ? '海外区域无 GCJ-02 加密偏移' : 'No GCJ-02 shift outside China'
     }
 
-    const unfit = ['EPSG:4326', 'EPSG:3857', 'GCJ02', 'BD09'].includes(srcCrs)
-    alertEl.className = `pg-alert ${unfit ? 'pg-alert-err' : 'pg-alert-ok'}`
     if (srcCrs === 'EPSG:4326') {
+      alertEl.className = 'pg-alert pg-alert-info'
       alertEl.textContent = isZh
-        ? `⚠ ${srcCrs} 为经纬度地理坐标系（单位：度），直接算面积/缓冲区会严重失真 — 请先投影到 ${utm.code}${inCn ? ` 或 ${cnVal.textContent.split(' / ')[0]}` : ''}。`
-        : `⚠ ${srcCrs} is geographic (degrees). Planar area/buffers will fail — reproject to ${utm.code}${inCn ? ` or ${cnVal.textContent.split(' / ')[0]}` : ''} first.`
+        ? `💡 专家建议：WGS84 经纬度适合数据存储与全球定位；如果你要计算面积、距离或做缓冲区，请先投影到 ${utm.code}${inCn ? ` 或中国测绘 ${cnVal.textContent.split(' / ')[0]}` : ''}（避免按“度”算错）。`
+        : `💡 Projection tip: WGS84 (degrees) is great for storage & GPS; reproject to ${utm.code}${inCn ? ` or ${cnVal.textContent.split(' / ')[0]}` : ''} before measuring areas, distances, or buffers.`
     } else if (srcCrs === 'EPSG:3857') {
+      alertEl.className = 'pg-alert pg-alert-warn'
       alertEl.textContent = isZh
-        ? `⚠ EPSG:3857（Web 墨卡托）在中高纬度面积严重夸大（40°N 误差 >70%），禁止用于精准量算 — 推荐 ${utm.code}。`
-        : `⚠ EPSG:3857 (Web Mercator) severely distorts area away from the equator — use ${utm.code} instead.`
+        ? `💡 专家建议：EPSG:3857（Web 墨卡托）适合网页瓦片展示，但在中高纬度面积误差超过 70%——做精准量算请先转到 ${utm.code}。`
+        : `💡 Projection tip: EPSG:3857 (Web Mercator) is for web tiles only and distorts area away from the equator—switch to ${utm.code} for measurements.`
     } else {
+      alertEl.className = 'pg-alert pg-alert-warn'
       alertEl.textContent = isZh
-        ? `⚠ ${srcCrs} 为加密火星/百度坐标（含 50–700m 非线性偏移且为经纬度），请先转为 WGS84 再投影到米制坐标系。`
-        : `⚠ ${srcCrs} is an encrypted geographic CRS (50–700m nonlinear offset). Convert to WGS84 then project to meters.`
+        ? `💡 纠偏完成：${srcCrs} 含国内 50–700m 非线性偏移，已在下方自动反算为 WGS84 坐标；如需量算请继续投影到 ${utm.code}${inCn ? ` 或 ${cnVal.textContent.split(' / ')[0]}` : ''}。`
+        : `💡 Offset converted: ${srcCrs} carries a 50–700m nonlinear China offset. Converted to WGS84 below; project to ${utm.code}${inCn ? ` or ${cnVal.textContent.split(' / ')[0]}` : ''} for metric math.`
     }
 
     const cliCmd =
@@ -327,15 +330,17 @@ const cmdFilter = document.querySelector('[data-cmd-filter]')
 if (cmdFilter) {
   const pills = cmdFilter.querySelectorAll('[data-cat-btn]')
   const cards = cmdFilter.querySelectorAll('[data-cat]')
-  pills.forEach(pill => {
-    pill.addEventListener('click', () => {
-      pills.forEach(p => p.setAttribute('aria-pressed', String(p === pill)))
-      const cat = pill.dataset.catBtn
-      cards.forEach(card => {
-        card.hidden = cat !== 'all' && card.dataset.cat !== cat
-      })
+  function applyCat(cat) {
+    pills.forEach(p => p.setAttribute('aria-pressed', String(p.dataset.catBtn === cat)))
+    cards.forEach(card => {
+      card.hidden = cat !== 'all' && card.dataset.cat !== cat
     })
+  }
+  pills.forEach(pill => {
+    pill.addEventListener('click', () => applyCat(pill.dataset.catBtn))
   })
+  const initial = cmdFilter.querySelector('[data-cat-btn][aria-pressed="true"]')?.dataset.catBtn
+  if (initial) applyCat(initial)
 }
 
 /* ==================== SCROLL REVEAL ==================== */
