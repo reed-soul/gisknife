@@ -28,4 +28,10 @@ The multi-skill GIS analyst taxonomy, ordered workflow guardrail framing, Sentin
 > OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 > SOFTWARE.
 
+## Verification-First QGIS & Sentinel-2 STAC Workflow Inspiration
+
+The cross-platform headless `qgis_python.sh` launcher pattern, numbered PyQGIS step script template, factual `work_report_template.md` discipline, and zero-account Earth Search STAC `s2_search.py` / `s2_download.py` workflow were inspired by **abdelaalimouid/qgis-agent** (MIT License):
+
+> MIT License — Copyright (c) 2026 Abdelaali Mouid (`https://github.com/abdelaalimouid/qgis-agent`).
+
 All skills, CLI commands (`gisknife crs recommend`, `gisknife doctor` external probes, TS/Python dual engine), China GIS support (CGCS2000 `4547`/`4526`, GCJ-02/BD-09, GBK Shapefile handling, Tianditu compliance), helper scripts, and evaluation suites in this repository were authored and tailored specifically for GISKnife.

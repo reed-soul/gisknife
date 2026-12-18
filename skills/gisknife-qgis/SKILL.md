@@ -54,6 +54,18 @@ Run `gisknife doctor` first when available. Check `externalTools.qgisProcess` be
 | Print layout / choropleth export from QGIS | Pair with cartography QA rules | Skill `gisknife-carto` |
 | Spatial analysis workflow design (suitability, hydrology, hotspots) | Follow ordered analysis checkpoints | Skill `gisknife-analysis` |
 
+## Verification-First Research Workflow (Multi-Step Jobs)
+
+For multi-step GIS or remote sensing pipelines (e.g., Sentinel-2 NDVI -> classification -> class areas -> print map), scale rigor to the task:
+1. **Scope & Plan First**: Inventory inputs, verify runtimes (`gisknife doctor` + `bash scripts/qgis_python.sh --info`), and present a brief numbered step plan before running heavy processing.
+2. **Protect Raw Data**: Keep source files untouched under `data/raw/`; write intermediate outputs to `data/` and final maps/tables to `outputs/`.
+3. **Numbered Reproducible Scripts**: Start standalone PyQGIS steps from `scripts/pyqgis_template.py` (works on QGIS 3 & 4 / Qt6 and adds Processing on Windows `python-qgis.bat`) and save as `scripts/01_...py`, `scripts/02_...py`. Run headlessly on macOS/Linux via:
+   ```bash
+   bash scripts/qgis_python.sh --info
+   bash scripts/qgis_python.sh scripts/01_step.py
+   ```
+4. **Factual Work Report**: For multi-step research/client deliverables, deliver a factual report using [assets/work_report_template.md](assets/work_report_template.md) with verified CRS, counts, area cross-checks, attribution, and compliance notes.
+
 ## Headless `qgis_process` Pattern
 
 ```bash

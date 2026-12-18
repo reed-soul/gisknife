@@ -48,10 +48,25 @@ Silent radiometric and grid errors ruin remote sensing results without raising e
 | Detecting/counting discrete objects (buildings, trees, solar panels, greenhouses, cars, ships) | Skill `gisknife-detect` |
 | Vectorizing masks & running spatial analysis / QA / HTML preview | Skill `gisknife` & `gisknife-analysis` |
 
-## Helper Script
+## Helper Scripts (Zero-Account Earth Search STAC & Offset Check)
+
+No ESA/Copernicus account or API key is needed to search and download Sentinel-2 L2A scenes via public AWS Earth Search STAC:
 
 ```bash
-# Check the exact reflectance formula for a Sentinel-2 STAC item JSON or URL
+# 1. Search low-cloud Sentinel-2 L2A scenes and auto-check Baseline >= 04.00 reflectance formula
+python3 scripts/s2_search.py \
+  --bbox 113.85 22.45 114.15 22.65 \
+  --start 2025-07-01 --end 2025-10-31 --max-clouds 15 --limit 5
+
+# 2. Download only the needed bands (+ metadata.json with reflectance formula & attribution)
+#    Add --bbox with `uv run --with rasterio` to HTTP-Range crop ONLY the study area!
+python3 scripts/s2_download.py \
+  --item https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/<item_id> \
+  --bands red,nir,green,scl --out ./data/raw/s2_scene
+
+# 3. Standalone reflectance offset check on any STAC item JSON or URL
 python3 scripts/s2_offset_check.py https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a/items/<item_id>
 python3 scripts/s2_offset_check.py ./item.json
 ```
+
+For multi-step research pipelines (e.g., Sentinel-2 download -> cloud mask -> NDVI classification -> class areas -> print map), follow the **Verification-First** discipline in `gisknife-qgis`: propose a short plan first, never overwrite `data/raw/`, save numbered step scripts (`01_...py`, `02_...py`), cross-check class area totals against the study-area polygon, and hand back a factual `work_report.md`.
