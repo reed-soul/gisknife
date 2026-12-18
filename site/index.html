@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#060b09" />
     <meta
       name="description"
-      content="GISKnife is an open-source, 100% local dual-engine GIS CLI paired with a 6-skill GIS & GeoAI analyst suite: global UTM + China CGCS2000/GCJ-02, format convert & QA, DuckDB/PostGIS SQL, QGIS 3/4, remote sensing, GeoAI detection, and cartography."
+      content="GISKnife is an open-source, 100% local dual-engine GIS CLI paired with a 6-skill GIS & GeoAI analyst suite: 6,985+ global EPSG & national grids (UTM, NAD83, ETRS89, BNG, CGCS2000/GCJ-02), format convert & QA, DuckDB/PostGIS SQL, QGIS 3/4, Sentinel-2 RS, GeoAI detection, and cartography."
     />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="GISKnife — AI-Native Local GIS CLI & 6-Skill GeoAI Suite" />
@@ -25,8 +25,8 @@
     <link rel="alternate" type="text/plain" title="LLMs.txt" href="./llms.txt" />
     <link rel="icon" href="./assets/icon.png" type="image/png" />
     <link rel="preload" href="./assets/chivo.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="./style.css?v=0.2.1d" />
-    <script src="./site.js?v=0.2.1d" defer></script>
+    <link rel="stylesheet" href="./style.css?v=0.2.1e" />
+    <script src="./site.js?v=0.2.1e" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -67,10 +67,10 @@
               },
               {
                 "@type": "Question",
-                "name": "How does it handle Chinese GIS coordinates and Shapefiles?",
+                "name": "Which global and regional coordinate systems are supported?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "GISKnife includes built-in conversion and sniffing for CGCS2000 3-degree zones (EPSG:4547 no-zone vs EPSG:4526 zoned), surveying X/Y axis-swap detection, GCJ-02 and BD-09 transforms, and GBK Shapefile encoding handling."
+                  "text": "GISKnife bundles 6,985+ EPSG definitions including WGS84, Web Mercator, global UTM zones, US NAD83 / Conus Albers, Europe ETRS89 / Lambert-93, UK British National Grid, Japan JGD2011, Australia GDA2020, plus China CGCS2000 3-degree zones, GCJ-02/BD-09 de-offsetting, and legacy Shapefile encoding recovery."
                 }
               },
               {
@@ -159,13 +159,13 @@
               <div class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></div>
               <div class="chrome-title">
                 <span class="live-pill">● LIVE DEMO</span>
-                <span data-theater-title>crs convert · CGCS2000 / GCJ-02 Sniffer</span>
+                <span data-theater-title>crs convert · Global UTM / Datum Sniffer</span>
               </div>
               <button type="button" class="play-toggle" data-theater-play data-play-label="▶ Play" data-pause-label="❚❚ Pause">❚❚ Pause</button>
             </div>
             <div class="theater-prompt" aria-live="polite">
               <span class="prompt-badge">YOU ASK</span>
-              <span data-theater-prompt>“Reproject this Shenzhen EPSG:4547 survey CSV to WGS84 and check for any zone-prefix or offset bugs.”</span>
+              <span data-theater-prompt>“Reproject this San Francisco UTM 10N survey CSV to WGS84 and check for any axis-swap or CRS mismatch bugs.”</span>
             </div>
 
             <div class="theater-stage">
@@ -173,10 +173,10 @@
               <div
                 class="scene is-active"
                 data-scene="0"
-                data-title="CRS Sniffer · CGCS2000 4547/4526 &amp; GCJ-02"
-                data-prompt="“Reproject this Shenzhen EPSG:4547 survey CSV to WGS84 and check for any zone-prefix or offset bugs.”"
-                data-cmd="$ gisknife crs convert --csv sites.csv --from EPSG:4547 --to WGS84 -o sites_84.csv"
-                data-json='{ "ok": <b>true</b>, "sniffer": <span class="warn">"ZONE_PREFIX_MISMATCH (4526 → 4547)"</span>, "transformed": <b>2</b>, "output": "sites_84.csv" }'
+                data-title="Global CRS Engine · 6,985+ EPSG &amp; Datum Sniffer"
+                data-prompt="“Reproject this San Francisco UTM 10N survey CSV to WGS84 and check for any axis-swap or CRS mismatch bugs.”"
+                data-cmd="$ gisknife crs convert --csv survey.csv --from EPSG:32610 --to WGS84 -o survey_84.csv"
+                data-json='{ "ok": <b>true</b>, "crs": <b>"EPSG:32610 → EPSG:4326"</b>, "sniffer": <span class="warn">"AXIS_AND_RANGE_VERIFIED"</span>, "transformed": <b>2</b>, "skipped": 1 }'
               >
                 <img class="scene-bg" src="./assets/survey-map.webp" alt="Terrain contours map preview" />
                 <svg class="scene-svg" viewBox="0 0 1000 562" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -195,11 +195,11 @@
                   <circle class="snap-dot snap-dot-3" cx="605" cy="315" r="9" stroke="#060b09" stroke-width="2.5" />
                 </svg>
                 <div class="hud-tl">
-                  <span class="snap-alert" style="color:#fbbf24">⚠ 520m offset / zone mismatch caught</span>
-                  <span class="snap-ok" style="color:#34d399;position:absolute;left:.62rem">✓ Snapped cleanly to WGS84 / CGCS2000</span>
+                  <span class="snap-alert" style="color:#fbbf24">⚠ Datum shift / axis mismatch caught</span>
+                  <span class="snap-ok" style="color:#34d399;position:absolute;left:.62rem">✓ Reprojected cleanly to WGS84 (EPSG:4326)</span>
                 </div>
-                <div class="hud-tr">EPSG:4547 → 4326</div>
-                <div class="hud-bl">22.5978°N · 114.0000°E · Compact Envelope</div>
+                <div class="hud-tr">EPSG:32610 → 4326</div>
+                <div class="hud-bl">37.7749°N · 122.4194°W · Compact Envelope</div>
               </div>
 
               <!-- Scene 1: Sentinel-2 STAC Zero-Account Search + NDVI Sweep -->
@@ -207,14 +207,14 @@
                 class="scene"
                 data-scene="1"
                 data-title="Sentinel-2 · Zero-Account STAC Search &amp; Offset Check"
-                data-prompt="“Find the clearest recent Sentinel-2 scene over Shenzhen, verify Baseline 04.00 scaling, and compute NDVI.”"
-                data-cmd="$ python3 s2_search.py --bbox 113.85 22.45 114.15 22.65 --max-clouds 15"
-                data-json='{ "ok": <b>true</b>, "scene": <b>"S2C_T50QKL_20251129"</b>, "cloudPct": <b>0.01</b>, "formula": <span class="warn">"DN * 0.0001 + (-0.1)"</span> }'
+                data-prompt="“Find the clearest recent Sentinel-2 scene over the Bay Area, verify Baseline 04.00 scaling, and compute NDVI.”"
+                data-cmd="$ python3 s2_search.py --bbox -122.55 37.65 -122.25 37.90 --max-clouds 15"
+                data-json='{ "ok": <b>true</b>, "scene": <b>"S2C_T10SEG_20251129"</b>, "cloudPct": <b>0.02</b>, "formula": <span class="warn">"DN * 0.0001 + (-0.1)"</span> }'
               >
                 <img class="scene-bg" src="./assets/aerial-ortho.jpg" alt="Sentinel-2 imagery and NDVI spectral sweep" style="filter:saturate(1.15) contrast(1.05)" />
                 <div class="ndvi-sweep" aria-hidden="true"></div>
                 <div class="dem-wipe-line" aria-hidden="true"></div>
-                <div class="hud-tl">S2C_T50QKL · 0.01% Cloud · Zero-Account STAC</div>
+                <div class="hud-tl">S2C_T10SEG · 0.02% Cloud · Zero-Account STAC</div>
                 <div class="hud-tr">Baseline 5.11 ✓</div>
                 <div class="hud-bl">Auto Offset (DN-1000)/10000 · SCL Mask · NDVI/NDWI</div>
               </div>
@@ -261,8 +261,8 @@
                 data-scene="3"
                 data-title="DEM Terrain · Slope, Aspect &amp; Hillshade"
                 data-prompt="“Generate metric slope and hillshade GeoTIFFs from this projected DEM.”"
-                data-cmd="$ gisknife terrain slope ./dem_4547.tif -o ./slope.tif && gisknife terrain hillshade ./dem_4547.tif -o ./hillshade.tif"
-                data-json='{ "ok": <b>true</b>, "crs": <b>"EPSG:4547"</b>, "minSlopeDeg": 0.0, "maxSlopeDeg": <b>38.4</b>, "output": "slope.tif" }'
+                data-cmd="$ gisknife terrain slope ./dem_32610.tif -o ./slope.tif && gisknife terrain hillshade ./dem_32610.tif -o ./hillshade.tif"
+                data-json='{ "ok": <b>true</b>, "crs": <b>"EPSG:32610"</b>, "minSlopeDeg": 0.0, "maxSlopeDeg": <b>38.4</b>, "output": "slope.tif" }'
               >
                 <img class="scene-bg" src="./assets/hillshade.webp" alt="DEM Hillshade raster" />
                 <div class="dem-wipe">
@@ -281,7 +281,7 @@
                 data-title="QGIS 3/4 + Spatial Buffer · QA &amp; Metric Area"
                 data-prompt="“Fix invalid parcel polygons first, create 500m station buffers in meters, and write a verified work report.”"
                 data-cmd="$ gisknife qa parcels.geojson --fix -o clean.gpkg && gisknife analyze buffer stations.geojson --distance 500 -o buf.geojson"
-                data-json='{ "ok": <b>true</b>, "repairedGeoms": <b>3</b>, "metricCrs": <b>"EPSG:32650"</b>, "affectedAreaM2": <b>785398.2</b> }'
+                data-json='{ "ok": <b>true</b>, "repairedGeoms": <b>3</b>, "metricCrs": <b>"EPSG:32610"</b>, "affectedAreaM2": <b>785398.2</b> }'
               >
                 <img class="scene-bg" src="./assets/survey-map.webp" alt="Station metric buffer analysis" style="filter:brightness(.62) saturate(.85)" />
                 <svg class="scene-svg" viewBox="0 0 1000 562" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -302,14 +302,14 @@
             </div>
 
             <div class="theater-terminal" aria-live="polite">
-              <div class="term-cmd" data-theater-cmd>$ gisknife crs convert --csv sites.csv --from EPSG:4547 --to WGS84 -o sites_84.csv</div>
-              <pre class="term-json" data-theater-json>{ "ok": <b>true</b>, "sniffer": <span class="warn">"ZONE_PREFIX_MISMATCH (4526 → 4547)"</span>, "transformed": <b>2</b>, "skipped": 1 }</pre>
+              <div class="term-cmd" data-theater-cmd>$ gisknife crs convert --csv survey.csv --from EPSG:32610 --to WGS84 -o survey_84.csv</div>
+              <pre class="term-json" data-theater-json>{ "ok": <b>true</b>, "crs": <b>"EPSG:32610 → EPSG:4326"</b>, "sniffer": <span class="warn">"AXIS_AND_RANGE_VERIFIED"</span>, "transformed": <b>2</b>, "skipped": 1 }</pre>
             </div>
 
             <div class="theater-tabs" role="tablist" aria-label="Demo scenarios">
               <button type="button" class="theater-tab" role="tab" aria-selected="true" data-theater-tab>
-                <strong>CRS Sniffer</strong>
-                <span>4547 · GCJ-02</span>
+                <strong>CRS Engine</strong>
+                <span>6,985+ EPSG</span>
               </button>
               <button type="button" class="theater-tab" role="tab" aria-selected="false" data-theater-tab>
                 <strong>Sentinel-2</strong>
@@ -333,7 +333,7 @@
 
         <!-- Telemetry Impact Strip -->
         <div class="stats-bar" aria-label="Key metrics">
-          <div class="stat-cell"><div class="stat-val">6,985<em>+</em></div><div class="stat-lbl">EPSG + China CRS Definitions</div></div>
+          <div class="stat-cell"><div class="stat-val">6,985<em>+</em></div><div class="stat-lbl">Global EPSG &amp; National Grids</div></div>
           <div class="stat-cell"><div class="stat-val">15<em> cmds</em></div><div class="stat-lbl">Deterministic Local CLI Commands</div></div>
           <div class="stat-cell"><div class="stat-val">6 <em>/ 30</em></div><div class="stat-lbl">Specialist Skills · Regression Evals</div></div>
           <div class="stat-cell"><div class="stat-val">4<em> specs</em></div><div class="stat-lbl">Skills · MCP · A2UI · WebMCP</div></div>
@@ -489,12 +489,12 @@
               <h3>CRS, Formats &amp; Local Engine</h3>
               <span class="skill-id">skill: gisknife</span>
               <p>
-                Core daily GIS execution: 6,985+ EPSG &amp; China CGCS2000/GCJ-02/BD-09, format conversion, geometry QA, DuckDB SQL, HTML previews, and SUMO roadnets.
+                Core daily GIS execution: 6,985+ global EPSG &amp; national grids (UTM, NAD83, ETRS89, BNG, plus China CGCS2000/GCJ-02), format convert, geometry QA, DuckDB SQL, HTML previews, and SUMO roadnets.
               </p>
               <div class="micro-chips">
+                <span>6,985+ EPSG</span>
                 <span>crs recommend</span>
-                <span>4547 ↔ 4526 Sniffer</span>
-                <span>GCJ-02 / BD-09</span>
+                <span>CRS Sniffer</span>
                 <span>DuckDB SQL</span>
                 <span>SUMO roadnet</span>
                 <span>MCP / WebMCP</span>
@@ -661,18 +661,18 @@
           <ul class="ledger-list">
             <li class="ledger-row" data-cat="crs-io">
               <div class="ledger-id"><span class="cmd-name">crs convert / search</span><span class="eng-tag eng-ts">Node Core</span></div>
-              <p class="ledger-desc">Points, DMS, WKT, CSV batch rewrite &amp; GeoJSON reprojection; sniffs CGCS2000 4547/4526 zone prefixes, X/Y swaps, and GCJ-02/BD-09.</p>
-              <div class="ledger-cmd" data-copy-block><code>gisknife crs convert --csv a.csv --from 4547 --to 84 -o out.csv</code><button type="button" class="ledger-copy" data-copy><span>Copy</span></button></div>
+              <p class="ledger-desc">Points, DMS, WKT, CSV batch rewrite &amp; GeoJSON reprojection across 6,985+ EPSG (UTM, NAD83, ETRS89, BNG, plus CGCS2000 &amp; GCJ-02/BD-09).</p>
+              <div class="ledger-cmd" data-copy-block><code>gisknife crs convert --csv survey.csv --from EPSG:32610 --to WGS84 -o out.csv</code><button type="button" class="ledger-copy" data-copy><span>Copy</span></button></div>
             </li>
             <li class="ledger-row" data-cat="crs-io">
               <div class="ledger-id"><span class="cmd-name">crs recommend</span><span class="eng-tag eng-ts">Node · 0.2.1</span></div>
-              <p class="ledger-desc">Recommends optimal UTM &amp; China CGCS2000 3-degree EPSG from coordinates or GeoJSON, blocking 4326/3857/GCJ-02 measurement traps.</p>
-              <div class="ledger-cmd" data-copy-block><code>gisknife crs recommend "114.05,22.54" --check EPSG:4326</code><button type="button" class="ledger-copy" data-copy><span>Copy</span></button></div>
+              <p class="ledger-desc">Recommends optimal local UTM &amp; national metric EPSG from any coordinate or GeoJSON, preventing 4326/3857 measurement distortion.</p>
+              <div class="ledger-cmd" data-copy-block><code>gisknife crs recommend "-122.4194,37.7749" --check EPSG:4326</code><button type="button" class="ledger-copy" data-copy><span>Copy</span></button></div>
             </li>
             <li class="ledger-row" data-cat="crs-io">
               <div class="ledger-id"><span class="cmd-name">convert</span><span class="eng-tag eng-uv">TS + uv</span></div>
-              <p class="ledger-desc">Converts GeoJSON, CSV, KML, GPX, WKT, TopoJSON; add <code>uv</code> for Shapefile (GBK <code>.cpg</code> recovery), GPKG, GeoParquet, FGB &amp; DXF.</p>
-              <div class="ledger-cmd" data-copy-block><code>gisknife convert legacy_gbk.shp -o clean_utf8.gpkg</code><button type="button" class="ledger-copy" data-copy><span>Copy</span></button></div>
+              <p class="ledger-desc">Converts GeoJSON, CSV, KML, GPX, WKT, TopoJSON; add <code>uv</code> for Shapefile (auto <code>.cpg</code> encoding fix), GPKG, GeoParquet, FGB &amp; DXF.</p>
+              <div class="ledger-cmd" data-copy-block><code>gisknife convert parcels.shp -o parcels.gpkg</code><button type="button" class="ledger-copy" data-copy><span>Copy</span></button></div>
             </li>
             <li class="ledger-row" data-cat="crs-io">
               <div class="ledger-id"><span class="cmd-name">inspect</span><span class="eng-tag eng-uv">TS + uv</span></div>
@@ -702,12 +702,12 @@
             <li class="ledger-row" data-cat="rs-dem">
               <div class="ledger-id"><span class="cmd-name">terrain</span><span class="eng-tag eng-uv">GeoLibre · uv</span></div>
               <p class="ledger-desc">Derives slope, aspect, and hillshade GeoTIFFs from projected DEM rasters for terrain modeling and cartography.</p>
-              <div class="ledger-cmd" data-copy-block><code>gisknife terrain hillshade ./dem_4547.tif -o ./hillshade.tif</code><button type="button" class="ledger-copy" data-copy><span>Copy</span></button></div>
+              <div class="ledger-cmd" data-copy-block><code>gisknife terrain hillshade ./dem_32610.tif -o ./hillshade.tif</code><button type="button" class="ledger-copy" data-copy><span>Copy</span></button></div>
             </li>
             <li class="ledger-row" data-cat="rs-dem">
               <div class="ledger-id"><span class="cmd-name">s2_search / download</span><span class="eng-tag eng-proto">Zero-Account STAC</span></div>
               <p class="ledger-desc">Searches public Earth Search Sentinel-2 L2A scenes, detects Baseline 04.00 reflectance offsets, and downloads or HTTP-Range crops bands.</p>
-              <div class="ledger-cmd" data-copy-block><code>python3 s2_search.py --bbox 113.85 22.45 114.15 22.65 --max-clouds 15</code><button type="button" class="ledger-copy" data-copy><span>Copy</span></button></div>
+              <div class="ledger-cmd" data-copy-block><code>python3 s2_search.py --bbox -122.55 37.65 -122.25 37.90 --max-clouds 15</code><button type="button" class="ledger-copy" data-copy><span>Copy</span></button></div>
             </li>
             <li class="ledger-row" data-cat="fetch-road">
               <div class="ledger-id"><span class="cmd-name">fetch (Beta)</span><span class="eng-tag eng-uv">Multi-Source</span></div>
@@ -743,65 +743,66 @@
         <div class="sec-head">
           <div>
             <span class="eyebrow">ZERO-BACKEND BROWSER TOOL · 100% CLIENT-SIDE</span>
-            <h2 id="pg-title">Try Live: Metric CRS Recommender &amp; China Offset Converter</h2>
+            <h2 id="pg-title">Try Live: Global Metric CRS Recommender &amp; Coordinate Inspector</h2>
           </div>
           <p>
-            Powered by the exact math in <code>@gisknife/core</code>—zero server calls. Click any city or type coordinates to get UTM, CGCS2000 3° EPSG codes, WGS84/GCJ-02/BD-09 conversion, and the exact CLI command.
+            Powered by <code>@gisknife/core</code> math right in your browser—zero uploads. Pick any city worldwide or type coordinates to get optimal UTM, national metric grids (US NAD83, UK BNG, France Lambert-93, Japan JGD2011, China CGCS2000), and the exact CLI command.
           </p>
         </div>
 
         <div class="playground" data-crs-playground>
-          <div class="preset-row" role="group" aria-label="City presets">
-            <button type="button" class="preset-btn" aria-pressed="true" data-preset data-lon="114.0545" data-lat="22.5431" data-crs="EPSG:4326">Shenzhen (WGS84)</button>
-            <button type="button" class="preset-btn" aria-pressed="false" data-preset data-lon="116.4675" data-lat="39.9102" data-crs="GCJ02">Beijing CBD (GCJ-02)</button>
-            <button type="button" class="preset-btn" aria-pressed="false" data-preset data-lon="121.5064" data-lat="31.2454" data-crs="BD09">Shanghai (BD-09)</button>
-            <button type="button" class="preset-btn" aria-pressed="false" data-preset data-lon="2.3522" data-lat="48.8566" data-crs="EPSG:3857">Paris (EPSG:3857)</button>
-            <button type="button" class="preset-btn" aria-pressed="false" data-preset data-lon="-122.1430" data-lat="37.4419" data-crs="EPSG:4326">Palo Alto, CA</button>
+          <div class="preset-row" role="group" aria-label="Global city presets">
+            <button type="button" class="preset-btn" aria-pressed="true" data-preset data-lon="-122.4194" data-lat="37.7749" data-crs="EPSG:4326">San Francisco, US</button>
+            <button type="button" class="preset-btn" aria-pressed="false" data-preset data-lon="2.3522" data-lat="48.8566" data-crs="EPSG:3857">Paris, FR (3857)</button>
+            <button type="button" class="preset-btn" aria-pressed="false" data-preset data-lon="-0.1276" data-lat="51.5072" data-crs="EPSG:4326">London, UK</button>
+            <button type="button" class="preset-btn" aria-pressed="false" data-preset data-lon="139.6917" data-lat="35.6895" data-crs="EPSG:4326">Tokyo, JP</button>
+            <button type="button" class="preset-btn" aria-pressed="false" data-preset data-lon="114.0545" data-lat="22.5431" data-crs="GCJ02">Shenzhen, CN (GCJ-02)</button>
           </div>
 
           <div class="pg-inputs">
             <div class="pg-field">
               <label for="pg-lon">Longitude (X)</label>
-              <input id="pg-lon" type="number" step="0.0001" value="114.0545" data-pg-lon />
+              <input id="pg-lon" type="number" step="0.0001" value="-122.4194" data-pg-lon />
             </div>
             <div class="pg-field">
               <label for="pg-lat">Latitude (Y)</label>
-              <input id="pg-lat" type="number" step="0.0001" value="22.5431" data-pg-lat />
+              <input id="pg-lat" type="number" step="0.0001" value="37.7749" data-pg-lat />
             </div>
             <div class="pg-field">
-              <label for="pg-crs">Declared Input CRS</label>
+              <label for="pg-crs">Input CRS</label>
               <select id="pg-crs" data-pg-crs>
-                <option value="EPSG:4326">EPSG:4326 (WGS84 lon/lat)</option>
-                <option value="GCJ02">GCJ-02 (Amap / Tencent Mars)</option>
-                <option value="BD09">BD-09 (Baidu)</option>
+                <option value="EPSG:4326">EPSG:4326 (WGS 84 Geographic)</option>
                 <option value="EPSG:3857">EPSG:3857 (Web Mercator)</option>
+                <option value="EPSG:4269">EPSG:4269 (NAD83 — North America)</option>
+                <option value="EPSG:4258">EPSG:4258 (ETRS89 — Europe)</option>
+                <option value="GCJ02">GCJ-02 (China Mars Offset)</option>
               </select>
             </div>
           </div>
 
           <div class="pg-results">
             <div class="pg-card">
-              <div class="pg-card-k">Global Metric CRS (UTM)</div>
-              <div class="pg-card-v" data-pg-utm>EPSG:32650</div>
-              <div class="pg-card-sub" data-pg-utm-sub>WGS 84 / UTM 50N</div>
+              <div class="pg-card-k">Local UTM Projection</div>
+              <div class="pg-card-v" data-pg-utm>EPSG:32610</div>
+              <div class="pg-card-sub" data-pg-utm-sub>WGS 84 / UTM 10N</div>
             </div>
             <div class="pg-card">
-              <div class="pg-card-k">China Surveying (CGCS2000)</div>
-              <div class="pg-card-v" data-pg-cn>EPSG:4547 / EPSG:4526</div>
-              <div class="pg-card-sub" data-pg-cn-sub>CGCS2000 3° Gauss-Kruger CM 114°E</div>
+              <div class="pg-card-k">National / Regional Metric CRS</div>
+              <div class="pg-card-v" data-pg-cn>EPSG:5070</div>
+              <div class="pg-card-sub" data-pg-cn-sub>US NAD83 / Conus Albers (Equal Area)</div>
             </div>
             <div class="pg-card">
-              <div class="pg-card-k">Live Converted Coordinate</div>
-              <div class="pg-card-v" data-pg-conv>114.059632, 22.540328</div>
-              <div class="pg-card-sub" data-pg-conv-sub>GCJ-02 · BD-09</div>
+              <div class="pg-card-k" data-pg-conv-k>Web Mercator (EPSG:3857 m)</div>
+              <div class="pg-card-v" data-pg-conv>-13,627,665, 4,547,675</div>
+              <div class="pg-card-sub" data-pg-conv-sub>WGS84: -122.41940°, 37.77490°</div>
             </div>
           </div>
 
-          <div class="pg-alert pg-alert-info" data-pg-alert role="status"></div>
+          <div class="pg-alert pg-alert-ok" data-pg-alert role="status">✓ Valid EPSG:4326 coordinates. Reproject to EPSG:32610 or EPSG:5070 above before measuring areas, distances, or buffers.</div>
 
           <div class="pg-cli-wrap">
             <div class="cmd-box" data-copy-block>
-              <code><span class="cmd-prefix">$</span><span data-pg-cli>gisknife crs recommend "114.05450,22.54310" --check EPSG:4326</span></code>
+              <code><span class="cmd-prefix">$</span><span data-pg-cli>gisknife crs recommend "-122.41940,37.77490" --check EPSG:4326</span></code>
               <button type="button" class="copy-btn" data-copy><span>Copy CLI</span></button>
             </div>
           </div>
@@ -867,10 +868,10 @@
                 <td class="no-tag">Cloud upload · Paid plans</td>
               </tr>
               <tr>
-                <td>China GIS &amp; CRS</td>
-                <td class="col-gk"><span class="ok-tag">✓ CGCS2000 4547/4526 · GCJ-02 · GBK</span></td>
-                <td class="no-tag">Western CRS focus only</td>
-                <td class="no-tag">No China CRS support</td>
+                <td>Global + Regional CRS</td>
+                <td class="col-gk"><span class="ok-tag">✓ 6,985+ EPSG · UTM · NAD83 · ETRS89 · CGCS2000</span></td>
+                <td class="no-tag">Manual EPSG lookups</td>
+                <td class="no-tag">Limited regional datums</td>
               </tr>
               <tr>
                 <td>Domain breadth</td>
@@ -926,8 +927,8 @@
               <span>Three-row example · Zero Python required</span>
               <span class="live-pill">Node.js 22.12+</span>
             </div>
-            <pre><code><span class="cm"># 1. Reproject survey CSV from EPSG:4547 → WGS84 (skips missing rows safely)</span>
-<span class="hl">gisknife crs convert</span> --csv survey.csv --from EPSG:4547 --to WGS84 -o survey-wgs84.csv
+            <pre><code><span class="cm"># 1. Reproject survey CSV from UTM 10N (EPSG:32610) → WGS84 (skips missing rows safely)</span>
+<span class="hl">gisknife crs convert</span> --csv survey.csv --from EPSG:32610 --to WGS84 -o survey-wgs84.csv
 
 <span class="cm"># 2. Convert to GeoJSON, check geometry, and create 500 m metric buffers</span>
 <span class="hl">gisknife convert</span> survey-wgs84.csv -o survey.geojson
@@ -962,8 +963,8 @@
             <p>100% MIT open source. Both the CLI and all 6 GIS &amp; GeoAI skills have zero monthly quotas, no credit card requirement, and no cloud lock-in.</p>
           </details>
           <details class="faq-item">
-            <summary>How does it handle Chinese GIS coordinates and Shapefiles?</summary>
-            <p>Native conversion and automatic sniffing for CGCS2000 3-degree zones (<code>EPSG:4547</code> unzoned vs <code>EPSG:4526</code> zoned), surveying X/Y axis-swap warnings, <code>GCJ-02</code>/<code>BD-09</code> transforms, and GBK <code>.cpg</code> Shapefile recovery.</p>
+            <summary>Which global and regional coordinate systems are supported?</summary>
+            <p>Built-in support for 6,985+ EPSG definitions including WGS84, Web Mercator, global UTM zones, US NAD83 / Conus Albers, Europe ETRS89 / Lambert-93, UK British National Grid, Japan JGD2011, Australia GDA2020—plus China CGCS2000 3-degree zones, <code>GCJ-02</code>/<code>BD-09</code> transforms, and legacy Shapefile encoding recovery.</p>
           </details>
           <details class="faq-item">
             <summary>Do I need Python or QGIS installed?</summary>

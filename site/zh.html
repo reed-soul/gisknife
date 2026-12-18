@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#060b09" />
     <meta
       name="description"
-      content="GISKnife 是 100% 本机运行的开源 GIS 瑞士军刀：双引擎 CLI + 6 大 GIS & GeoAI 专家 Skill 套件，覆盖中国 CGCS2000/GCJ-02 坐标纠偏、格式转换与拓扑 QA、DuckDB/PostGIS SQL、QGIS 3/4、遥感、GeoAI 目标检测与制图。"
+      content="GISKnife 是 100% 本机运行的开源 GIS 瑞士军刀：双引擎 CLI + 6 大 GIS & GeoAI 专家 Skill 套件，覆盖 6,985+ 全球 EPSG 与国家投影（UTM / NAD83 / ETRS89 / BNG / CGCS2000 & GCJ-02）、格式转换与拓扑 QA、DuckDB/PostGIS SQL、QGIS 3/4、遥感、GeoAI 目标检测与制图。"
     />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="GISKnife · AI-Native 本地开源 GIS 引擎 & 6 大 GeoAI Skill 套件" />
@@ -25,8 +25,8 @@
     <link rel="alternate" type="text/plain" title="LLMs.txt" href="./llms.txt" />
     <link rel="icon" href="./assets/icon.png" type="image/png" />
     <link rel="preload" href="./assets/chivo.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="./style.css?v=0.2.1d" />
-    <script src="./site.js?v=0.2.1d" defer></script>
+    <link rel="stylesheet" href="./style.css?v=0.2.1e" />
+    <script src="./site.js?v=0.2.1e" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -67,10 +67,10 @@
               },
               {
                 "@type": "Question",
-                "name": "国内测绘坐标系和 Shapefile 乱码怎么处理？",
+                "name": "支持哪些全球与区域坐标系？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "内置 CGCS2000 3度带自动嗅探（EPSG:4547 无带号 vs EPSG:4526 带号）、测绘 XY 轴序颠倒告警、GCJ-02/BD-09 纠偏转换以及 GBK Shapefile .cpg 编码修复，并保留来源、坐标系与合规提示。"
+                  "text": "内置 6,985+ EPSG 定义，覆盖全球 WGS84、Web 墨卡托、UTM 分带、美国 NAD83 / Conus Albers、欧洲 ETRS89 / Lambert-93、英国 BNG、日本 JGD2011、澳大利亚 GDA2020，同时兼容中国 CGCS2000 3度带、GCJ-02/BD-09 纠偏与旧版 Shapefile 编码修复。"
                 }
               },
               {
@@ -159,26 +159,26 @@
               <div class="chrome-dots" aria-hidden="true"><i></i><i></i><i></i></div>
               <div class="chrome-title">
                 <span class="live-pill">● LIVE DEMO</span>
-                <span data-theater-title>crs convert · CGCS2000 / GCJ-02 嗅探纠偏</span>
+                <span data-theater-title>crs convert · 全球 UTM / 坐标系自动嗅探</span>
               </div>
               <button type="button" class="play-toggle" data-theater-play data-play-label="▶ 播放" data-pause-label="❚❚ 暂停">❚❚ 暂停</button>
             </div>
             <div class="theater-prompt" aria-live="polite">
               <span class="prompt-badge">你说</span>
-              <span data-theater-prompt>“把这份深圳 4547 测绘 CSV 纠偏转 WGS84，顺便检查有没有带号或坐标偏移问题。”</span>
+              <span data-theater-prompt>“把这份旧金山 UTM 10N (EPSG:32610) 测绘 CSV 转成 WGS84，顺便检查有没有轴序或基准面错位。”</span>
             </div>
 
             <div class="theater-stage">
-              <!-- Scene 0: China CRS Sniffer & GCJ-02 Snap -->
+              <!-- Scene 0: Global CRS Sniffer -->
               <div
                 class="scene is-active"
                 data-scene="0"
-                data-title="中国坐标嗅探 · CGCS2000 4547/4526 &amp; GCJ-02"
-                data-prompt="“把这份深圳 4547 测绘 CSV 纠偏转 WGS84，顺便检查有没有带号或坐标偏移问题。”"
-                data-cmd="$ gisknife crs convert --csv sites.csv --from EPSG:4547 --to WGS84 -o sites_84.csv"
-                data-json='{ "ok": <b>true</b>, "sniffer": <span class="warn">"ZONE_PREFIX_MISMATCH (4526 → 4547)"</span>, "transformed": <b>2</b>, "output": "sites_84.csv" }'
+                data-title="全球坐标引擎 · 6,985+ EPSG &amp; 异常嗅探"
+                data-prompt="“把这份旧金山 UTM 10N (EPSG:32610) 测绘 CSV 转成 WGS84，顺便检查有没有轴序或基准面错位。”"
+                data-cmd="$ gisknife crs convert --csv survey.csv --from EPSG:32610 --to WGS84 -o survey_84.csv"
+                data-json='{ "ok": <b>true</b>, "crs": <b>"EPSG:32610 → EPSG:4326"</b>, "sniffer": <span class="warn">"AXIS_AND_RANGE_VERIFIED"</span>, "transformed": <b>2</b>, "skipped": 1 }'
               >
-                <img class="scene-bg" src="./assets/survey-map.webp" alt="深圳地形等高线底图" />
+                <img class="scene-bg" src="./assets/survey-map.webp" alt="地形等高线底图" />
                 <svg class="scene-svg" viewBox="0 0 1000 562" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
                   <!-- Target true survey locations -->
                   <g stroke="#34d399" stroke-width="1.5" fill="none" opacity="0.65">
@@ -198,11 +198,11 @@
                   <circle class="snap-dot snap-dot-3" cx="605" cy="315" r="9" stroke="#060b09" stroke-width="2.5" />
                 </svg>
                 <div class="hud-tl">
-                  <span class="snap-alert" style="color:#fbbf24">⚠ 检测到 520m 偏移 / 带号混用</span>
-                  <span class="snap-ok" style="color:#34d399;position:absolute;left:.62rem">✓ 已精准对齐 WGS84 / CGCS2000</span>
+                  <span class="snap-alert" style="color:#fbbf24">⚠ 检测到基准偏移 / 轴序错位风险</span>
+                  <span class="snap-ok" style="color:#34d399;position:absolute;left:.62rem">✓ 已精准重投影至 WGS84 (EPSG:4326)</span>
                 </div>
-                <div class="hud-tr">EPSG:4547 → 4326</div>
-                <div class="hud-bl">22.5978°N · 114.0000°E · Compact Envelope</div>
+                <div class="hud-tr">EPSG:32610 → 4326</div>
+                <div class="hud-bl">37.7749°N · 122.4194°W · Compact Envelope</div>
               </div>
 
               <!-- Scene 1: Sentinel-2 STAC Zero-Account Search + NDVI Sweep -->
@@ -210,14 +210,14 @@
                 class="scene"
                 data-scene="1"
                 data-title="Sentinel-2 遥感 · 免账号搜图与 NDVI 偏移校正"
-                data-prompt="“帮我拉一景深圳最近云量最低的 Sentinel-2 卫星图，自动校偏移并算 NDVI。”"
-                data-cmd="$ python3 s2_search.py --bbox 113.85 22.45 114.15 22.65 --max-clouds 15"
-                data-json='{ "ok": <b>true</b>, "scene": <b>"S2C_T50QKL_20251129"</b>, "cloudPct": <b>0.01</b>, "formula": <span class="warn">"DN * 0.0001 + (-0.1)"</span> }'
+                data-prompt="“帮我拉一景旧金山湾区最近云量最低的 Sentinel-2 卫星图，自动校偏移并算 NDVI。”"
+                data-cmd="$ python3 s2_search.py --bbox -122.55 37.65 -122.25 37.90 --max-clouds 15"
+                data-json='{ "ok": <b>true</b>, "scene": <b>"S2C_T10SEG_20251129"</b>, "cloudPct": <b>0.02</b>, "formula": <span class="warn">"DN * 0.0001 + (-0.1)"</span> }'
               >
-                <img class="scene-bg" src="./assets/aerial-ortho.jpg" alt="Sentinel-2 深圳海岸线影像与 NDVI 分级扫描" style="filter:saturate(1.15) contrast(1.05)" />
+                <img class="scene-bg" src="./assets/aerial-ortho.jpg" alt="Sentinel-2 海岸线影像与 NDVI 分级扫描" style="filter:saturate(1.15) contrast(1.05)" />
                 <div class="ndvi-sweep" aria-hidden="true"></div>
                 <div class="dem-wipe-line" aria-hidden="true"></div>
-                <div class="hud-tl">S2C_T50QKL · 云量 0.01% · 免账号直连</div>
+                <div class="hud-tl">S2C_T10SEG · 云量 0.02% · 免账号直连</div>
                 <div class="hud-tr">Baseline 5.11 ✓</div>
                 <div class="hud-bl">自动校正 (DN-1000)/10000 · SCL 云掩膜 · NDVI/NDWI</div>
               </div>
@@ -267,8 +267,8 @@
                 data-scene="3"
                 data-title="DEM 地形衍算 · 坡度 / 坡向 / 山体阴影"
                 data-prompt="“用这份 DEM 高程图生成坡度图和山体阴影，确认是米制投影别算错。”"
-                data-cmd="$ gisknife terrain slope ./dem_4547.tif -o ./slope.tif && gisknife terrain hillshade ./dem_4547.tif -o ./hillshade.tif"
-                data-json='{ "ok": <b>true</b>, "crs": <b>"EPSG:4547"</b>, "minSlopeDeg": 0.0, "maxSlopeDeg": <b>38.4</b>, "output": "slope.tif" }'
+                data-cmd="$ gisknife terrain slope ./dem_32610.tif -o ./slope.tif && gisknife terrain hillshade ./dem_32610.tif -o ./hillshade.tif"
+                data-json='{ "ok": <b>true</b>, "crs": <b>"EPSG:32610"</b>, "minSlopeDeg": 0.0, "maxSlopeDeg": <b>38.4</b>, "output": "slope.tif" }'
               >
                 <img class="scene-bg" src="./assets/hillshade.webp" alt="DEM 山体阴影栅格" />
                 <div class="dem-wipe">
@@ -287,7 +287,7 @@
                 data-title="QGIS 3/4 + 空间分析 · 拓扑修复与 500m 缓冲"
                 data-prompt="“先修复宗地自相交错误，再给站点做 500 米缓冲区求覆盖面积，导出核验报告。”"
                 data-cmd="$ gisknife qa parcels.geojson --fix -o clean.gpkg && gisknife analyze buffer stations.geojson --distance 500 -o buf.geojson"
-                data-json='{ "ok": <b>true</b>, "repairedGeoms": <b>3</b>, "metricCrs": <b>"EPSG:32650"</b>, "affectedAreaM2": <b>785398.2</b> }'
+                data-json='{ "ok": <b>true</b>, "repairedGeoms": <b>3</b>, "metricCrs": <b>"EPSG:32610"</b>, "affectedAreaM2": <b>785398.2</b> }'
               >
                 <img class="scene-bg" src="./assets/survey-map.webp" alt="站点缓冲区空间分析底图" style="filter:brightness(.62) saturate(.85)" />
                 <svg class="scene-svg" viewBox="0 0 1000 562" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
@@ -310,14 +310,14 @@
             </div>
 
             <div class="theater-terminal" aria-live="polite">
-              <div class="term-cmd" data-theater-cmd>$ gisknife crs convert --csv sites.csv --from EPSG:4547 --to WGS84 -o sites_84.csv</div>
-              <pre class="term-json" data-theater-json>{ "ok": <b>true</b>, "sniffer": <span class="warn">"ZONE_PREFIX_MISMATCH (4526 → 4547)"</span>, "transformed": <b>2</b>, "skipped": 1 }</pre>
+              <div class="term-cmd" data-theater-cmd>$ gisknife crs convert --csv survey.csv --from EPSG:32610 --to WGS84 -o survey_84.csv</div>
+              <pre class="term-json" data-theater-json>{ "ok": <b>true</b>, "crs": <b>"EPSG:32610 → EPSG:4326"</b>, "sniffer": <span class="warn">"AXIS_AND_RANGE_VERIFIED"</span>, "transformed": <b>2</b>, "skipped": 1 }</pre>
             </div>
 
             <div class="theater-tabs" role="tablist" aria-label="演示场景切换">
               <button type="button" class="theater-tab" role="tab" aria-selected="true" data-theater-tab>
-                <strong>CRS 纠偏</strong>
-                <span>4547 · GCJ-02</span>
+                <strong>CRS 引擎</strong>
+                <span>6,985+ EPSG</span>
               </button>
               <button type="button" class="theater-tab" role="tab" aria-selected="false" data-theater-tab>
                 <strong>Sentinel-2</strong>
@@ -341,7 +341,7 @@
 
         <!-- Telemetry Impact Strip -->
         <div class="stats-bar" aria-label="核心规模指标">
-          <div class="stat-cell"><div class="stat-val">6,985<em>+</em></div><div class="stat-lbl">内置 EPSG + 中国坐标系</div></div>
+          <div class="stat-cell"><div class="stat-val">6,985<em>+</em></div><div class="stat-lbl">内置全球 EPSG 与国家投影</div></div>
           <div class="stat-cell"><div class="stat-val">15<em> cmds</em></div><div class="stat-lbl">确定性本地 CLI 命令</div></div>
           <div class="stat-cell"><div class="stat-val">6 <em>/ 30</em></div><div class="stat-lbl">专家 Skill · 回归评测用例</div></div>
           <div class="stat-cell"><div class="stat-val">4<em> 协议</em></div><div class="stat-lbl">Skills · MCP · A2UI · WebMCP</div></div>
@@ -502,12 +502,12 @@
               <h3>坐标纠偏与数据引擎</h3>
               <span class="skill-id">skill: gisknife</span>
               <p>
-                日常高频 GIS 脏活一键搞定：全球 EPSG/UTM 与中国 CGCS2000 4547/4526、GCJ-02/BD-09 纠偏、格式互转、拓扑修复、DuckDB SQL、HTML 预览与 SUMO 路网。
+                日常高频 GIS 脏活一键搞定：6,985+ 全球 EPSG 与各国国家投影（UTM、NAD83、ETRS89、BNG，及中国 CGCS2000/GCJ-02）、格式互转、拓扑修复、DuckDB SQL、HTML 预览与 SUMO 路网。
               </p>
               <div class="micro-chips">
+                <span>6,985+ EPSG</span>
                 <span>crs recommend</span>
-                <span>4547 ↔ 4526 嗅探</span>
-                <span>GCJ-02 / BD-09</span>
+                <span>CRS 自动嗅探</span>
                 <span>DuckDB SQL</span>
                 <span>SUMO roadnet</span>
                 <span>MCP / WebMCP</span>
@@ -679,18 +679,18 @@
           <ul class="ledger-list">
             <li class="ledger-row" data-cat="crs-io">
               <div class="ledger-id"><span class="cmd-name">crs convert / search</span><span class="eng-tag eng-ts">Node 零依赖</span></div>
-              <p class="ledger-desc">单点、DMS、WKT、CSV 批量重写与 GeoJSON 重投影；自动嗅探 CGCS2000 4547/4526 带号混用与 XY 轴序颠倒，支持 GCJ-02/BD-09。</p>
-              <div class="ledger-cmd" data-copy-block><code>gisknife crs convert --csv a.csv --from 4547 --to 84 -o out.csv</code><button type="button" class="ledger-copy" data-copy><span>复制</span></button></div>
+              <p class="ledger-desc">单点、DMS、WKT、CSV 批量重写与 GeoJSON 重投影，覆盖 6,985+ 全球 EPSG（UTM / NAD83 / ETRS89 / BNG，兼容 CGCS2000 与 GCJ-02/BD-09）。</p>
+              <div class="ledger-cmd" data-copy-block><code>gisknife crs convert --csv survey.csv --from EPSG:32610 --to WGS84 -o out.csv</code><button type="button" class="ledger-copy" data-copy><span>复制</span></button></div>
             </li>
             <li class="ledger-row" data-cat="crs-io">
               <div class="ledger-id"><span class="cmd-name">crs recommend</span><span class="eng-tag eng-ts">Node · 0.2.1</span></div>
-              <p class="ledger-desc">输入任意经纬度或 GeoJSON，自动推荐最优 UTM 与中国 CGCS2000 3度带 EPSG，并拦截 4326/3857/GCJ-02 误量算。</p>
-              <div class="ledger-cmd" data-copy-block><code>gisknife crs recommend "114.05,22.54" --check EPSG:4326</code><button type="button" class="ledger-copy" data-copy><span>复制</span></button></div>
+              <p class="ledger-desc">输入全球任意经纬度或 GeoJSON，自动推荐最优 UTM 与各国国家米制坐标系，规避 4326/3857 误量算。</p>
+              <div class="ledger-cmd" data-copy-block><code>gisknife crs recommend "-122.4194,37.7749" --check EPSG:4326</code><button type="button" class="ledger-copy" data-copy><span>复制</span></button></div>
             </li>
             <li class="ledger-row" data-cat="crs-io">
               <div class="ledger-id"><span class="cmd-name">convert</span><span class="eng-tag eng-uv">TS + uv</span></div>
-              <p class="ledger-desc">GeoJSON、CSV、KML、GPX、WKT、TopoJSON 极速互转；装 <code>uv</code> 解锁 SHP（自动修 GBK <code>.cpg</code>）、GPKG、GeoParquet、FGB 与 DXF。</p>
-              <div class="ledger-cmd" data-copy-block><code>gisknife convert legacy_gbk.shp -o clean_utf8.gpkg</code><button type="button" class="ledger-copy" data-copy><span>复制</span></button></div>
+              <p class="ledger-desc">GeoJSON、CSV、KML、GPX、WKT、TopoJSON 极速互转；装 <code>uv</code> 解锁 SHP（自动修 <code>.cpg</code> 编码）、GPKG、GeoParquet、FGB 与 DXF。</p>
+              <div class="ledger-cmd" data-copy-block><code>gisknife convert parcels.shp -o parcels.gpkg</code><button type="button" class="ledger-copy" data-copy><span>复制</span></button></div>
             </li>
             <li class="ledger-row" data-cat="crs-io">
               <div class="ledger-id"><span class="cmd-name">inspect</span><span class="eng-tag eng-uv">TS + uv</span></div>
@@ -720,17 +720,17 @@
             <li class="ledger-row" data-cat="rs-dem">
               <div class="ledger-id"><span class="cmd-name">terrain</span><span class="eng-tag eng-uv">GeoLibre · uv</span></div>
               <p class="ledger-desc">从米制投影 DEM GeoTIFF 一键生成坡度（slope）、坡向（aspect）与山体阴影（hillshade）栅格，直接用于地形分析与出图。</p>
-              <div class="ledger-cmd" data-copy-block><code>gisknife terrain hillshade ./dem_4547.tif -o ./hillshade.tif</code><button type="button" class="ledger-copy" data-copy><span>复制</span></button></div>
+              <div class="ledger-cmd" data-copy-block><code>gisknife terrain hillshade ./dem_32610.tif -o ./hillshade.tif</code><button type="button" class="ledger-copy" data-copy><span>复制</span></button></div>
             </li>
             <li class="ledger-row" data-cat="rs-dem">
               <div class="ledger-id"><span class="cmd-name">s2_search / download</span><span class="eng-tag eng-proto">STAC 零账号</span></div>
               <p class="ledger-desc">免注册查询公开 Earth Search Sentinel-2 L2A 影像，自动判定 Baseline 04.00 偏移公式，支持按波段/范围 HTTP Range 裁剪下载。</p>
-              <div class="ledger-cmd" data-copy-block><code>python3 s2_search.py --bbox 113.85 22.45 114.15 22.65 --max-clouds 15</code><button type="button" class="ledger-copy" data-copy><span>复制</span></button></div>
+              <div class="ledger-cmd" data-copy-block><code>python3 s2_search.py --bbox -122.55 37.65 -122.25 37.90 --max-clouds 15</code><button type="button" class="ledger-copy" data-copy><span>复制</span></button></div>
             </li>
             <li class="ledger-row" data-cat="fetch-road">
               <div class="ledger-id"><span class="cmd-name">fetch (Beta)</span><span class="eng-tag eng-uv">Multi-Source</span></div>
-              <p class="ledger-desc">多源拉取全球/中国行政区与街道边界（含重名消歧）、OpenStreetMap 建筑/路网与 Overture Parquet，强制标注来源与合规信息。</p>
-              <div class="ledger-cmd" data-copy-block><code>gisknife fetch boundary "深圳南山区" --level street -o nanshan.geojson</code><button type="button" class="ledger-copy" data-copy><span>复制</span></button></div>
+              <p class="ledger-desc">多源拉取全球行政区边界（含重名消歧）、OpenStreetMap 建筑/路网与 Overture Parquet，强制标注来源与合规信息。</p>
+              <div class="ledger-cmd" data-copy-block><code>gisknife fetch boundary "Washington, D.C." -o dc.geojson</code><button type="button" class="ledger-copy" data-copy><span>复制</span></button></div>
             </li>
             <li class="ledger-row" data-cat="fetch-road">
               <div class="ledger-id"><span class="cmd-name">roadnet (Beta)</span><span class="eng-tag eng-wasm">WASM · SUMO</span></div>
@@ -761,38 +761,39 @@
         <div class="sec-head">
           <div>
             <span class="eyebrow">ZERO-BACKEND BROWSER TOOL · 纯本地即时计算</span>
-            <h2 id="pg-title">直接在浏览器里试一下：投影推荐 &amp; GCJ-02 实时纠偏</h2>
+            <h2 id="pg-title">直接在浏览器里试一下：全球米制投影推荐 &amp; 坐标转换</h2>
           </div>
           <p>
-            复用 <code>@gisknife/core</code> 同源算法，零服务器请求。点选城市或输入任意经纬度，立即获得最优 UTM / CGCS2000 3度带 EPSG、量算安全诊断和可复制 CLI 命令。
+            复用 <code>@gisknife/core</code> 同源算法，零服务器请求。点选全球任意城市或输入经纬度，立即获得最优 UTM、各国国家米制坐标系（美国 NAD83、英国 BNG、法国 Lambert-93、日本 JGD2011、中国 CGCS2000）及可复制 CLI 命令。
           </p>
         </div>
 
         <div class="playground" data-crs-playground>
-          <div class="preset-row" role="group" aria-label="城市坐标预设">
-            <button type="button" class="preset-btn" aria-pressed="true" data-preset data-lon="114.0545" data-lat="22.5431" data-crs="EPSG:4326">深圳南山 (WGS84)</button>
-            <button type="button" class="preset-btn" aria-pressed="false" data-preset data-lon="116.4675" data-lat="39.9102" data-crs="GCJ02">北京国贸 (高德 GCJ-02)</button>
-            <button type="button" class="preset-btn" aria-pressed="false" data-preset data-lon="121.5064" data-lat="31.2454" data-crs="BD09">上海陆家嘴 (百度 BD-09)</button>
-            <button type="button" class="preset-btn" aria-pressed="false" data-preset data-lon="2.3522" data-lat="48.8566" data-crs="EPSG:3857">巴黎 (Web Mercator 3857)</button>
-            <button type="button" class="preset-btn" aria-pressed="false" data-preset data-lon="-122.1430" data-lat="37.4419" data-crs="EPSG:4326">硅谷帕洛阿尔托</button>
+          <div class="preset-row" role="group" aria-label="全球城市坐标预设">
+            <button type="button" class="preset-btn" aria-pressed="true" data-preset data-lon="-122.4194" data-lat="37.7749" data-crs="EPSG:4326">旧金山 · US</button>
+            <button type="button" class="preset-btn" aria-pressed="false" data-preset data-lon="2.3522" data-lat="48.8566" data-crs="EPSG:3857">巴黎 · FR (3857)</button>
+            <button type="button" class="preset-btn" aria-pressed="false" data-preset data-lon="-0.1276" data-lat="51.5072" data-crs="EPSG:4326">伦敦 · UK</button>
+            <button type="button" class="preset-btn" aria-pressed="false" data-preset data-lon="139.6917" data-lat="35.6895" data-crs="EPSG:4326">东京 · JP</button>
+            <button type="button" class="preset-btn" aria-pressed="false" data-preset data-lon="114.0545" data-lat="22.5431" data-crs="GCJ02">深圳 · CN (GCJ-02)</button>
           </div>
 
           <div class="pg-inputs">
             <div class="pg-field">
               <label for="pg-lon">经度 Longitude (X)</label>
-              <input id="pg-lon" type="number" step="0.0001" value="114.0545" data-pg-lon />
+              <input id="pg-lon" type="number" step="0.0001" value="-122.4194" data-pg-lon />
             </div>
             <div class="pg-field">
               <label for="pg-lat">纬度 Latitude (Y)</label>
-              <input id="pg-lat" type="number" step="0.0001" value="22.5431" data-pg-lat />
+              <input id="pg-lat" type="number" step="0.0001" value="37.7749" data-pg-lat />
             </div>
             <div class="pg-field">
-              <label for="pg-crs">当前数据声明的坐标系</label>
+              <label for="pg-crs">输入坐标系</label>
               <select id="pg-crs" data-pg-crs>
-                <option value="EPSG:4326">EPSG:4326 (WGS84 经纬度)</option>
-                <option value="GCJ02">GCJ-02 (高德 / 腾讯火星坐标)</option>
-                <option value="BD09">BD-09 (百度坐标)</option>
+                <option value="EPSG:4326">EPSG:4326 (WGS 84 全球经纬度)</option>
                 <option value="EPSG:3857">EPSG:3857 (Web 墨卡托)</option>
+                <option value="EPSG:4269">EPSG:4269 (NAD83 · 北美)</option>
+                <option value="EPSG:4258">EPSG:4258 (ETRS89 · 欧洲)</option>
+                <option value="GCJ02">GCJ-02 (中国高德 / 腾讯偏移)</option>
               </select>
             </div>
           </div>
@@ -800,26 +801,26 @@
           <div class="pg-results">
             <div class="pg-card">
               <div class="pg-card-k">全球米制投影 (UTM)</div>
-              <div class="pg-card-v" data-pg-utm>EPSG:32650</div>
-              <div class="pg-card-sub" data-pg-utm-sub>WGS 84 / UTM 50N</div>
+              <div class="pg-card-v" data-pg-utm>EPSG:32610</div>
+              <div class="pg-card-sub" data-pg-utm-sub>WGS 84 / UTM 10N</div>
             </div>
             <div class="pg-card">
-              <div class="pg-card-k">中国测绘推荐 (CGCS2000)</div>
-              <div class="pg-card-v" data-pg-cn>EPSG:4547 / EPSG:4526</div>
-              <div class="pg-card-sub" data-pg-cn-sub>CGCS2000 3度带 · 中央经线 114°E</div>
+              <div class="pg-card-k">国家 / 区域米制坐标系</div>
+              <div class="pg-card-v" data-pg-cn>EPSG:5070</div>
+              <div class="pg-card-sub" data-pg-cn-sub>美国 NAD83 / Conus Albers 等积投影</div>
             </div>
             <div class="pg-card">
-              <div class="pg-card-k">实时纠偏 / 对应坐标</div>
-              <div class="pg-card-v" data-pg-conv>114.059632, 22.540328</div>
-              <div class="pg-card-sub" data-pg-conv-sub>GCJ-02 · BD-09</div>
+              <div class="pg-card-k" data-pg-conv-k>Web 墨卡托 (EPSG:3857 米)</div>
+              <div class="pg-card-v" data-pg-conv>-13,627,665, 4,547,675</div>
+              <div class="pg-card-sub" data-pg-conv-sub>WGS84: -122.41940°, 37.77490°</div>
             </div>
           </div>
 
-          <div class="pg-alert pg-alert-info" data-pg-alert role="status"></div>
+          <div class="pg-alert pg-alert-ok" data-pg-alert role="status">✓ 坐标有效（EPSG:4326）。需要计算面积、距离或缓冲区时，直接投影到上方推荐的 EPSG:32610 或 EPSG:5070 即可。</div>
 
           <div class="pg-cli-wrap">
             <div class="cmd-box" data-copy-block>
-              <code><span class="cmd-prefix">$</span><span data-pg-cli>gisknife crs recommend "114.05450,22.54310" --check EPSG:4326</span></code>
+              <code><span class="cmd-prefix">$</span><span data-pg-cli>gisknife crs recommend "-122.41940,37.77490" --check EPSG:4326</span></code>
               <button type="button" class="copy-btn" data-copy><span>复制命令</span></button>
             </div>
           </div>
@@ -885,10 +886,10 @@
                 <td class="no-tag">需上传云端 · 月费/按量计费</td>
               </tr>
               <tr>
-                <td>中国 GIS 深度支持</td>
-                <td class="col-gk"><span class="ok-tag">✓ CGCS2000 4547/4526 · GCJ-02 · GBK</span></td>
-                <td class="no-tag">基本空白（偏欧美坐标系）</td>
-                <td class="no-tag">几乎不支持国内测绘体系</td>
+                <td>全球 + 区域 CRS 覆盖</td>
+                <td class="col-gk"><span class="ok-tag">✓ 6,985+ EPSG · UTM · NAD83 · ETRS89 · CGCS2000</span></td>
+                <td class="no-tag">需人工查 EPSG 代码</td>
+                <td class="no-tag">区域基准覆盖有限</td>
               </tr>
               <tr>
                 <td>专业广度覆盖</td>
@@ -944,8 +945,8 @@
               <span>三行样例 · 零 Python 依赖体验</span>
               <span class="live-pill">Node.js 22.12+</span>
             </div>
-            <pre><code><span class="cm"># 1. 批量转换深圳测量点 EPSG:4547 → WGS84（自动跳过缺值行）</span>
-<span class="hl">gisknife crs convert</span> --csv survey.csv --from EPSG:4547 --to WGS84 -o survey-wgs84.csv
+            <pre><code><span class="cm"># 1. 批量转换旧金山 UTM 10N (EPSG:32610) → WGS84（自动跳过缺值行）</span>
+<span class="hl">gisknife crs convert</span> --csv survey.csv --from EPSG:32610 --to WGS84 -o survey-wgs84.csv
 
 <span class="cm"># 2. 转成 GeoJSON、拓扑检查并生成 500 米安全缓冲区</span>
 <span class="hl">gisknife convert</span> survey-wgs84.csv -o survey.geojson
@@ -980,8 +981,8 @@
             <p>100% MIT 开源免费。CLI 引擎和全套 6 个 GIS &amp; GeoAI Skill 均没有任何月度调用次数限制，无需绑定信用卡，也无云端锁定。</p>
           </details>
           <details class="faq-item">
-            <summary>国内测绘坐标系和 Shapefile 中文乱码怎么处理？</summary>
-            <p>内核自带中国 CGCS2000 3度带嗅探（自动识别 <code>EPSG:4547</code> 无带号 vs <code>EPSG:4526</code> 带号）、测绘 XY 轴序颠倒告警、<code>GCJ-02</code>/<code>BD-09</code> 互转，以及 GBK Shapefile <code>.cpg</code> 自动转 UTF-8 GeoPackage，并强制保留合规与来源元数据。</p>
+            <summary>支持哪些全球与区域坐标系？</summary>
+            <p>内置 6,985+ EPSG 定义，覆盖全球 WGS84、Web 墨卡托、UTM 分带、美国 NAD83 / Conus Albers、欧洲 ETRS89 / Lambert-93、英国 British National Grid、日本 JGD2011、澳大利亚 GDA2020——同时也支持中国 CGCS2000 3度带、<code>GCJ-02</code>/<code>BD-09</code> 纠偏与旧版 Shapefile 编码恢复。</p>
           </details>
           <details class="faq-item">
             <summary>没装 Python 或 QGIS 能不能用？</summary>

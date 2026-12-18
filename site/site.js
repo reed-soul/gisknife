@@ -229,6 +229,76 @@ if (pg) {
     }
   }
 
+  function recommendRegionalCrs(lon, lat, isZh) {
+    // United States (contiguous)
+    if (lon >= -125 && lon <= -66.5 && lat >= 24.5 && lat <= 49.5) {
+      return {
+        code: 'EPSG:5070',
+        sub: isZh ? '美国 NAD83 / Conus Albers 等积投影' : 'US NAD83 / Conus Albers (Equal Area)',
+      }
+    }
+    // United Kingdom
+    if (lon >= -8.2 && lon <= 1.8 && lat >= 49.8 && lat <= 60.9) {
+      return {
+        code: 'EPSG:27700',
+        sub: isZh ? '英国 OSGB36 / British National Grid' : 'UK OSGB36 / British National Grid',
+      }
+    }
+    // France (metropolitan)
+    if (lon >= -5.2 && lon <= 9.6 && lat >= 41.3 && lat <= 51.2) {
+      return {
+        code: 'EPSG:2154',
+        sub: isZh ? '法国 RGF93 / Lambert-93 国家投影' : 'France RGF93 / Lambert-93',
+      }
+    }
+    // Europe (ETRS89 fallback)
+    if (lon >= -10 && lon <= 32 && lat >= 35 && lat <= 71) {
+      const z = Math.min(36, Math.max(28, Math.floor((lon + 180) / 6) + 1))
+      return {
+        code: `EPSG:${25800 + z}`,
+        sub: isZh ? `欧洲 ETRS89 / UTM ${z}N（等积推荐 EPSG:3035）` : `Europe ETRS89 / UTM ${z}N (Equal Area: EPSG:3035)`,
+      }
+    }
+    // Japan
+    if (lon >= 128 && lon <= 146 && lat >= 30 && lat <= 45.8) {
+      return {
+        code: 'EPSG:6677',
+        sub: isZh ? '日本 JGD2011 平面直角坐标系（东京 IX 带）' : 'Japan JGD2011 / Plane Rectangular CS (Tokyo IX)',
+      }
+    }
+    // Australia
+    if (lon >= 112 && lon <= 154 && lat >= -44 && lat <= -10) {
+      const z = Math.min(56, Math.max(49, Math.floor((lon + 180) / 6) + 1))
+      return {
+        code: `EPSG:${7800 + z}`,
+        sub: isZh ? `澳大利亚 GDA2020 / MGA Zone ${z}` : `Australia GDA2020 / MGA Zone ${z}`,
+      }
+    }
+    // China
+    if (lon >= 73.5 && lon <= 136.5 && lat >= 3 && lat <= 54) {
+      const z = Math.min(45, Math.max(25, Math.round(lon / 3)))
+      const noZ = `EPSG:${4534 + (z - 25)}`
+      const withZ = `EPSG:${4513 + (z - 25)}`
+      return {
+        code: `${noZ} / ${withZ}`,
+        sub: isZh
+          ? `中国 CGCS2000 3度带 · 中央经线 ${z * 3}°E（无带号 / ${z}带）`
+          : `China CGCS2000 3° CM ${z * 3}°E (unzoned / zone ${z})`,
+      }
+    }
+    return {
+      code: 'EPSG:6933',
+      sub: isZh ? '全球 WGS 84 / EASE-Grid 2.0 等积投影' : 'Global WGS 84 / NSIDC EASE-Grid 2.0 Equal Area',
+    }
+  }
+
+  function lonLatTo3857(lon, lat) {
+    const x = (lon * 20037508.34) / 180
+    const clampedLat = Math.max(-85.051129, Math.min(85.051129, lat))
+    const y = (Math.log(Math.tan(((90 + clampedLat) * PI) / 360)) / (PI / 180)) * (20037508.34 / 180)
+    return [x, y]
+  }
+
   const lonIn = pg.querySelector('[data-pg-lon]')
   const latIn = pg.querySelector('[data-pg-lat]')
   const crsIn = pg.querySelector('[data-pg-crs]')
@@ -237,6 +307,7 @@ if (pg) {
   const utmSub = pg.querySelector('[data-pg-utm-sub]')
   const cnVal = pg.querySelector('[data-pg-cn]')
   const cnSub = pg.querySelector('[data-pg-cn-sub]')
+  const convKey = pg.querySelector('[data-pg-conv-k]')
   const convVal = pg.querySelector('[data-pg-conv]')
   const convSub = pg.querySelector('[data-pg-conv-sub]')
   const cliEl = pg.querySelector('[data-pg-cli]')
@@ -255,54 +326,43 @@ if (pg) {
     if (srcCrs === 'GCJ02') wgs = gcj2wgs(lon, lat)
     else if (srcCrs === 'BD09') wgs = gcj2wgs(...bd2gcj(lon, lat))
     const gcj = wgs2gcj(wgs[0], wgs[1])
-    const bd = gcj2bd(gcj[0], gcj[1])
+    const [mx, my] = lonLatTo3857(wgs[0], wgs[1])
 
     const utm = utmEpsg(wgs[0], wgs[1])
     utmVal.textContent = utm.code
     utmSub.textContent = utm.label
 
-    const inCn = wgs[0] >= 73.5 && wgs[0] <= 136.5 && wgs[1] >= 3 && wgs[1] <= 54
-    if (inCn) {
-      const z = Math.min(45, Math.max(25, Math.round(wgs[0] / 3)))
-      const noZ = `EPSG:${4534 + (z - 25)}`
-      const withZ = `EPSG:${4513 + (z - 25)}`
-      cnVal.textContent = `${noZ} / ${withZ}`
-      cnSub.textContent = isZh
-        ? `CGCS2000 3度带 · 中央经线 ${z * 3}°E（无带号 / ${z}带）`
-        : `CGCS2000 3° Gauss-Kruger CM ${z * 3}°E (unzoned / zone ${z})`
-    } else {
-      cnVal.textContent = isZh ? '中国范围外' : 'Outside China'
-      cnSub.textContent = isZh ? `直接使用全球米制投影 ${utm.code}` : `Use local metric projection ${utm.code}`
-    }
+    const regional = recommendRegionalCrs(wgs[0], wgs[1], isZh)
+    cnVal.textContent = regional.code
+    cnSub.textContent = regional.sub
 
     if (srcCrs === 'GCJ02' || srcCrs === 'BD09') {
+      if (convKey) convKey.textContent = isZh ? '反算 WGS84 坐标' : 'De-Offset WGS84'
       convVal.textContent = `${wgs[0].toFixed(6)}, ${wgs[1].toFixed(6)}`
-      convSub.textContent = isZh ? `已反算为 WGS84（消除约 ~500m 偏移）` : `Converted to WGS84 (removes ~500m offset)`
-    } else if (inCn) {
-      convVal.textContent = `${gcj[0].toFixed(6)}, ${gcj[1].toFixed(6)}`
-      convSub.textContent = isZh
-        ? `GCJ-02 · BD-09: ${bd[0].toFixed(5)}, ${bd[1].toFixed(5)}`
-        : `GCJ-02 · BD-09: ${bd[0].toFixed(5)}, ${bd[1].toFixed(5)}`
+      convSub.textContent = isZh ? '已消除 ~500m 国内加密偏移（< 1mm 精度）' : 'Removed ~500m China GCJ-02 offset (< 1 mm)'
     } else {
-      convVal.textContent = `${wgs[0].toFixed(6)}, ${wgs[1].toFixed(6)}`
-      convSub.textContent = isZh ? '海外区域无 GCJ-02 加密偏移' : 'No GCJ-02 shift outside China'
+      if (convKey) convKey.textContent = isZh ? 'Web 墨卡托 (EPSG:3857 米)' : 'Web Mercator (EPSG:3857 m)'
+      convVal.textContent = `${Math.round(mx).toLocaleString()}, ${Math.round(my).toLocaleString()}`
+      convSub.textContent = isZh
+        ? `WGS84: ${wgs[0].toFixed(5)}°, ${wgs[1].toFixed(5)}°`
+        : `WGS84: ${wgs[0].toFixed(5)}°, ${wgs[1].toFixed(5)}°`
     }
 
-    if (srcCrs === 'EPSG:4326') {
-      alertEl.className = 'pg-alert pg-alert-ok'
-      alertEl.textContent = isZh
-        ? `✓ 坐标有效（WGS84 经纬度）。上方已为你推荐对应米制投影——需要计算面积、距离或缓冲区时直接切换到 ${utm.code}${inCn ? ` 或 ${cnVal.textContent.split(' / ')[0]}` : ''} 即可。`
-        : `✓ Valid WGS84 coordinates. Metric projections are recommended above—switch to ${utm.code}${inCn ? ` or ${cnVal.textContent.split(' / ')[0]}` : ''} when computing areas, distances, or buffers.`
-    } else if (srcCrs === 'EPSG:3857') {
+    if (srcCrs === 'EPSG:3857') {
       alertEl.className = 'pg-alert pg-alert-info'
       alertEl.textContent = isZh
-        ? `ℹ Web 墨卡托（EPSG:3857）适合地图瓦片展示；需要精准计算面积或距离时，请切换为上方推荐的 ${utm.code}。`
-        : `ℹ Web Mercator (EPSG:3857) is ideal for map tiles; use ${utm.code} above for accurate area and distance math.`
+        ? `ℹ Web 墨卡托（EPSG:3857）适合地图瓦片展示；需要精准计算面积或距离时，请切换为上方推荐的 ${utm.code} 或 ${regional.code.split(' / ')[0]}。`
+        : `ℹ Web Mercator (EPSG:3857) is for map tiles only; use ${utm.code} or ${regional.code.split(' / ')[0]} above for accurate area and distance math.`
+    } else if (srcCrs === 'GCJ02' || srcCrs === 'BD09') {
+      alertEl.className = 'pg-alert pg-alert-ok'
+      alertEl.textContent = isZh
+        ? `✓ 已自动完成 ${srcCrs} → WGS84 纠偏。如需面积/缓冲量算，推荐继续投影到 ${utm.code} 或 ${regional.code.split(' / ')[0]}。`
+        : `✓ Converted ${srcCrs} → WGS84 cleanly. For metric area or buffer calculations, project to ${utm.code} or ${regional.code.split(' / ')[0]}.`
     } else {
       alertEl.className = 'pg-alert pg-alert-ok'
       alertEl.textContent = isZh
-        ? `✓ 已完成 ${srcCrs} 偏移反算（WGS84 结果见上方右侧卡片）。如需做面积或缓冲区分析，可继续投影到 ${utm.code}${inCn ? ` 或 ${cnVal.textContent.split(' / ')[0]}` : ''}。`
-        : `✓ ${srcCrs} offset converted to WGS84 (shown above). Project to ${utm.code}${inCn ? ` or ${cnVal.textContent.split(' / ')[0]}` : ''} for metric analysis.`
+        ? `✓ 坐标有效（${srcCrs}）。需要计算面积、距离或缓冲区时，直接投影到上方推荐的 ${utm.code} 或 ${regional.code.split(' / ')[0]} 即可。`
+        : `✓ Valid ${srcCrs} coordinates. Reproject to ${utm.code} or ${regional.code.split(' / ')[0]} above before measuring areas, distances, or buffers.`
     }
 
     const cliCmd =
