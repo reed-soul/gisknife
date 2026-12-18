@@ -12,7 +12,7 @@
     <meta property="og:title" content="GISKnife · AI-Native 本地开源 GIS 引擎 & 6 大 GeoAI Skill 套件" />
     <meta
       property="og:description"
-      content="100% 本机运行、MIT 开源无配额：双引擎 GIS CLI + 6 大 GIS & GeoAI 专家 Skill 套件，适配 Claude Code、Codex、Cursor、Gemini CLI 与 QGIS 3/4。"
+      content="100% 本机运行、MIT 开源无配额：双引擎 GIS CLI + 6 大 GIS & GeoAI 专家 Skill 套件，适配 Claude Code、Antigravity（反重力）、Codex、Grok Build、Gemini CLI 与 QGIS 3/4。"
     />
     <meta property="og:url" content="https://reed-soul.github.io/gisknife/zh.html" />
     <meta property="og:image" content="https://reed-soul.github.io/gisknife/assets/social.png" />
@@ -25,8 +25,8 @@
     <link rel="alternate" type="text/plain" title="LLMs.txt" href="./llms.txt" />
     <link rel="icon" href="./assets/icon.png" type="image/png" />
     <link rel="preload" href="./assets/chivo.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="./style.css?v=0.2.1f" />
-    <script src="./site.js?v=0.2.1f" defer></script>
+    <link rel="stylesheet" href="./style.css?v=0.2.1g" />
+    <script src="./site.js?v=0.2.1g" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -39,7 +39,7 @@
             "license": "https://github.com/reed-soul/gisknife/blob/master/LICENSE",
             "url": "https://reed-soul.github.io/gisknife/zh.html",
             "codeRepository": "https://github.com/reed-soul/gisknife",
-            "description": "100% 本机运行的开源双引擎 GIS CLI（Node/TS + Python/uv）与 6 大 GIS & GeoAI 专家 Skill 套件，支持 Claude Code、Codex、Cursor 与 Gemini CLI。",
+            "description": "100% 本机运行的开源双引擎 GIS CLI（Node/TS + Python/uv）与 6 大 GIS & GeoAI 专家 Skill 套件，支持 Claude Code、Antigravity（反重力）、Codex、Grok Build 与 Gemini CLI。",
             "offers": {
               "@type": "Offer",
               "price": "0",
@@ -78,7 +78,7 @@
                 "name": "我不懂 Node.js、Python 或命令行也能用吗？",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "完全可以。把页面里的安装提示词直接粘贴给 Claude Code、Cursor、Codex 或 Gemini CLI，AI 会自动帮你装好全部技能和本地引擎。底层兼容 Node.js 24 LTS（最低 22.12+），Python (uv) 和 QGIS 都是按需可选。"
+                  "text": "完全可以。把页面里的安装提示词直接粘贴给 Claude Code、Antigravity（反重力）、Codex、Grok Build（原 Cursor）或 Gemini CLI，AI 会自动帮你装好全部技能和本地引擎。底层兼容 Node.js 24 LTS（最低 22.12+），Python (uv) 和 QGIS 都是按需可选。"
                 }
               }
             ]
@@ -122,7 +122,7 @@
               <span class="line grad">把 GIS 脏活交给本机。</span>
             </h1>
             <p class="hero-lead">
-              装在 Claude Code、Cursor 或 Codex 里，<strong>说一句大白话</strong>，就能在你自己电脑上自动跑完<strong>坐标纠偏、格式修复、空间分析、QGIS 3/4、卫星遥感与出图</strong>——自带本地双引擎，数据零上传，MIT 开源免费。
+              装在 Claude Code、Antigravity（反重力）、Codex 或 Grok Build 里，<strong>说一句大白话</strong>，就能在你自己电脑上自动跑完<strong>坐标纠偏、格式修复、空间分析、QGIS 3/4、卫星遥感与出图</strong>——自带本地双引擎，数据零上传，MIT 开源免费。
             </p>
 
             <div class="hero-install" data-hero-install>
@@ -145,11 +145,11 @@
 
             <div class="compat-strip" aria-label="支持生态">
               <span>Claude Code</span>
+              <span>Antigravity (反重力)</span>
               <span>Codex</span>
-              <span>Cursor</span>
+              <span>Grok Build</span>
               <span>Gemini CLI</span>
               <span>QGIS 3 &amp; 4</span>
-              <span>DuckDB · PostGIS</span>
               <span>数据零上传</span>
             </div>
           </div>
@@ -844,7 +844,7 @@
           <div class="arch-node">
             <div class="arch-step">01 · AGENT LAYER</div>
             <h3>多宿主无缝接入</h3>
-            <p>Claude Code、Codex、Cursor、Gemini CLI，以及本地 MCP / MCP Apps / WebMCP。</p>
+            <p>Claude Code、Antigravity（反重力）、Codex、Grok Build、Gemini CLI，以及本地 MCP / MCP Apps / WebMCP。</p>
           </div>
           <div class="arch-node">
             <div class="arch-step">02 · SKILL GUARDRAILS</div>
@@ -911,7 +911,7 @@
             <h2 id="install-title">直接把一句话喂给你的 AI 就行</h2>
           </div>
           <p>
-            不知道什么是 Node.js 或命令行？完全没关系。复制下面这段安装提示词，发给 Claude Code、Cursor、Codex 或 Gemini CLI，AI 会自动帮你装好，之后你直接用大白话吩咐它处理地图文件即可。
+            不知道什么是 Node.js 或命令行？完全没关系。复制下面这段安装提示词，发给 Claude Code、Antigravity（反重力）、Codex、Grok Build 或 Gemini CLI，AI 会自动帮你装好，之后你直接用大白话吩咐它处理地图文件即可。
           </p>
         </div>
 
@@ -944,10 +944,10 @@
                 type="button"
                 class="ai-host-pill"
                 aria-pressed="false"
-                data-ai-host="cursor"
-                data-note="在 <strong>Cursor</strong> 里打开 Agent 对话框（Cmd+I / Ctrl+I），直接把下面这段粘贴发给它。"
-                data-prompt="请帮我安装 GISKnife 全套 6 个 GIS & GeoAI Skill（npx skills add reed-soul/gisknife）以及本地 gisknife CLI（如缺少 Node.js 请先帮我安装 Node.js 24 LTS）。完成后运行 gisknife doctor，告诉我当前工作区哪些地图处理能力已经就绪。"
-              >Cursor</button>
+                data-ai-host="antigravity"
+                data-note="在 <strong>Google Antigravity（反重力）</strong> 里打开你的项目文件夹，直接粘贴发送即可自动装好技能和本地引擎。"
+                data-prompt="请帮我安装 GISKnife 全套 6 个 GIS & GeoAI Skill（npx skills add reed-soul/gisknife）以及本地 gisknife CLI（npm install -g gisknife；如果缺少 Node.js，请先帮我安装 Node.js 24 LTS）。完成后运行 gisknife doctor，用大白话告诉我哪些本地 GIS 能力已经就绪。"
+              >Antigravity (反重力)</button>
               <button
                 type="button"
                 class="ai-host-pill"
@@ -956,6 +956,14 @@
                 data-note="打开 <strong>OpenAI Codex</strong>（命令行或桌面端）直接粘贴，按提示确认执行即可。"
                 data-prompt="请安装 reed-soul/gisknife 的 6 个 GISKnife Agent Skill（npx skills add reed-soul/gisknife）和本地 gisknife CLI（npm install -g gisknife，若缺少 Node 环境请先装 Node.js 24 LTS）。最后执行 gisknife doctor，汇报坐标转换、GeoPackage、DuckDB、QGIS 和 Sentinel-2 的就绪状态。"
               >Codex</button>
+              <button
+                type="button"
+                class="ai-host-pill"
+                aria-pressed="false"
+                data-ai-host="grok-build"
+                data-note="在 <strong>Grok Build（原 Cursor）</strong> 的 Agents 窗口里打开项目文件夹，直接把下面这段粘贴发给它。"
+                data-prompt="请帮我安装 GISKnife 全套 6 个 GIS & GeoAI Skill（npx skills add reed-soul/gisknife）以及本地 gisknife CLI（如缺少 Node.js 请先帮我安装 Node.js 24 LTS）。完成后运行 gisknife doctor，告诉我当前工作区哪些地图处理能力已经就绪。"
+              >Grok Build</button>
               <button
                 type="button"
                 class="ai-host-pill"
@@ -969,9 +977,9 @@
                 class="ai-host-pill"
                 aria-pressed="false"
                 data-ai-host="any"
-                data-note="适用于 <strong>Windsurf、Antigravity、Copilot</strong> 或任何能帮你执行命令的 AI 助手。"
+                data-note="适用于 <strong>Windsurf、GitHub Copilot</strong> 或任何能帮你执行命令的 AI 智能体。"
                 data-prompt="请先阅读 https://reed-soul.github.io/gisknife/llms.txt，帮我安装 GISKnife 全部 6 个 Skill（npx skills add reed-soul/gisknife）和本地 CLI（npm install -g gisknife，缺 Node 环境则先装 Node.js 24 LTS），然后运行 gisknife doctor 告诉我准备好了没。"
-              >其他 AI 助手</button>
+              >其他 AI 智能体</button>
             </div>
 
             <div class="ai-host-note" data-ai-host-note>
@@ -1045,7 +1053,7 @@
           <ol class="qs-steps">
             <li class="qs-step">
               <div class="qs-step-head"><span class="qs-num">1</span><h3>安装全套 6 个 Agent Skill</h3></div>
-              <p>适配 Claude Code、Codex、Cursor、Gemini CLI 等客户端（也可加 <code>--skill gisknife-qgis</code> 单装）。</p>
+              <p>适配 Claude Code、Antigravity（反重力）、Codex、Grok Build（原 Cursor）、Gemini CLI 等客户端（也可加 <code>--skill gisknife-qgis</code> 单装）。</p>
               <div class="cmd-box" data-copy-block>
                 <code><span class="cmd-prefix">$</span>npx skills add reed-soul/gisknife</code>
                 <button type="button" class="copy-btn" data-copy><span>复制</span></button>
@@ -1115,7 +1123,7 @@
           </details>
           <details class="faq-item">
             <summary>我不懂 Node.js、Python 或命令行也能用吗？</summary>
-            <p>完全可以。把上方「发给 AI 装」那段提示词直接粘给 Claude Code、Cursor、Codex 或 Gemini CLI，AI 会自动帮你装好。底层兼容 <strong>Node.js 24 LTS</strong>（最低 <code>22.12+</code>）；Python（<code>uv</code>）与 QGIS 均为按需可选，<code>gisknife doctor</code> 会自动探测。</p>
+            <p>完全可以。把上方「发给 AI 装」那段提示词直接粘给 Claude Code、Antigravity（反重力）、Codex、Grok Build（原 Cursor）或 Gemini CLI，AI 会自动帮你装好。底层兼容 <strong>Node.js 24 LTS</strong>（最低 <code>22.12+</code>）；Python（<code>uv</code>）与 QGIS 均为按需可选，<code>gisknife doctor</code> 会自动探测。</p>
           </details>
           <details class="faq-item">
             <summary>联网取数和 SUMO 路网支持哪些范围？</summary>

@@ -12,7 +12,7 @@
     <meta property="og:title" content="GISKnife — AI-Native Local GIS CLI & 6-Skill GeoAI Suite" />
     <meta
       property="og:description"
-      content="100% local, MIT open source, zero quotas: dual-engine GIS CLI + 6 specialist GIS & GeoAI skills for Claude Code, Codex, Cursor, Gemini CLI, and QGIS 3/4."
+      content="100% local, MIT open source, zero quotas: dual-engine GIS CLI + 6 specialist GIS & GeoAI skills for Claude Code, Antigravity, Codex, Grok Build, Gemini CLI, and QGIS 3/4."
     />
     <meta property="og:url" content="https://reed-soul.github.io/gisknife/" />
     <meta property="og:image" content="https://reed-soul.github.io/gisknife/assets/social.png" />
@@ -25,8 +25,8 @@
     <link rel="alternate" type="text/plain" title="LLMs.txt" href="./llms.txt" />
     <link rel="icon" href="./assets/icon.png" type="image/png" />
     <link rel="preload" href="./assets/chivo.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="./style.css?v=0.2.1f" />
-    <script src="./site.js?v=0.2.1f" defer></script>
+    <link rel="stylesheet" href="./style.css?v=0.2.1g" />
+    <script src="./site.js?v=0.2.1g" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -39,7 +39,7 @@
             "license": "https://github.com/reed-soul/gisknife/blob/master/LICENSE",
             "url": "https://reed-soul.github.io/gisknife/",
             "codeRepository": "https://github.com/reed-soul/gisknife",
-            "description": "Open-source, 100% local dual-engine GIS CLI (Node/TS + Python/uv) paired with a 6-skill GIS & GeoAI analyst suite for Claude Code, Codex, Cursor, and Gemini CLI.",
+            "description": "Open-source, 100% local dual-engine GIS CLI (Node/TS + Python/uv) paired with a 6-skill GIS & GeoAI analyst suite for Claude Code, Antigravity, Codex, Grok Build, and Gemini CLI.",
             "offers": {
               "@type": "Offer",
               "price": "0",
@@ -78,7 +78,7 @@
                 "name": "Do I need to know Node.js, Python, or QGIS?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "No. Most users simply paste the one-sentence setup prompt into Claude Code, Cursor, Codex, or Gemini CLI and let their AI install everything automatically. Under the hood it runs on Node.js 24 LTS (22.12+ supported), with Python (uv) and QGIS optional for heavy rasters, DuckDB SQL, and headless QGIS layouts."
+                  "text": "No. Most users simply paste the one-sentence setup prompt into Claude Code, Antigravity, Codex, Grok Build (formerly Cursor), or Gemini CLI and let their AI install everything automatically. Under the hood it runs on Node.js 24 LTS (22.12+ supported), with Python (uv) and QGIS optional for heavy rasters, DuckDB SQL, and headless QGIS layouts."
                 }
               }
             ]
@@ -122,7 +122,7 @@
               <span class="line grad">a real local GIS engine.</span>
             </h1>
             <p class="hero-lead">
-              Install in Claude Code, Cursor, or Codex—<strong>just ask in plain English or Chinese</strong> to reproject data, repair layers, run DuckDB/PostGIS SQL, drive QGIS 3/4, fetch Sentinel-2, and QA maps locally with zero cloud uploads.
+              Install in Claude Code, Antigravity, Codex, or Grok Build—<strong>just ask in plain English or Chinese</strong> to reproject data, repair layers, run DuckDB/PostGIS SQL, drive QGIS 3/4, fetch Sentinel-2, and QA maps locally with zero cloud uploads.
             </p>
 
             <div class="hero-install" data-hero-install>
@@ -145,11 +145,11 @@
 
             <div class="compat-strip" aria-label="Ecosystem">
               <span>Claude Code</span>
+              <span>Antigravity</span>
               <span>Codex</span>
-              <span>Cursor</span>
+              <span>Grok Build</span>
               <span>Gemini CLI</span>
               <span>QGIS 3 &amp; 4</span>
-              <span>DuckDB · PostGIS</span>
               <span>Zero Cloud Upload</span>
             </div>
           </div>
@@ -826,7 +826,7 @@
           <div class="arch-node">
             <div class="arch-step">01 · AGENT LAYER</div>
             <h3>Multi-Host Ready</h3>
-            <p>Claude Code, Codex, Cursor, Gemini CLI, plus local stdio MCP, MCP Apps &amp; WebMCP.</p>
+            <p>Claude Code, Antigravity, Codex, Grok Build, Gemini CLI, plus local stdio MCP, MCP Apps &amp; WebMCP.</p>
           </div>
           <div class="arch-node">
             <div class="arch-step">02 · SKILL GUARDRAILS</div>
@@ -893,7 +893,7 @@
             <h2 id="install-title">Just paste one prompt into your AI</h2>
           </div>
           <p>
-            Don't know what Node.js or a CLI is? You don't have to. Paste the setup prompt below into Claude Code, Cursor, Codex, or Gemini CLI—your AI installs everything automatically, and you just talk to it about your map files.
+            Don't know what Node.js or a CLI is? You don't have to. Paste the setup prompt below into Claude Code, Antigravity, Codex, Grok Build, or Gemini CLI—your AI installs everything automatically, and you just talk to it about your map files.
           </p>
         </div>
 
@@ -926,10 +926,10 @@
                 type="button"
                 class="ai-host-pill"
                 aria-pressed="false"
-                data-ai-host="cursor"
-                data-note="Open <strong>Cursor Agent</strong> (Cmd+I / Ctrl+I) in your project folder and paste this prompt."
-                data-prompt="Please install the GISKnife 6-skill GIS & GeoAI suite from reed-soul/gisknife (npx skills add reed-soul/gisknife) and install the gisknife CLI globally (install Node.js 24 LTS first if missing). Then run gisknife doctor and summarize what local GIS tools are ready for this workspace."
-              >Cursor</button>
+                data-ai-host="antigravity"
+                data-note="Open <strong>Google Antigravity</strong> in your workspace and paste this prompt directly—it installs the skills and verifies your local GIS tools."
+                data-prompt="Please install the GISKnife 6-skill GIS & GeoAI suite from reed-soul/gisknife (npx skills add reed-soul/gisknife) and the local gisknife CLI (npm install -g gisknife, installing Node.js 24 LTS first if missing). Then run gisknife doctor and tell me in plain English which local GIS capabilities are ready."
+              >Antigravity</button>
               <button
                 type="button"
                 class="ai-host-pill"
@@ -938,6 +938,14 @@
                 data-note="Paste this directly into <strong>OpenAI Codex</strong> (CLI or Desktop App) and approve the install steps."
                 data-prompt="Install the GISKnife Agent Skills from reed-soul/gisknife (npx skills add reed-soul/gisknife) and the local gisknife CLI (npm install -g gisknife, ensuring Node.js 24 LTS or 22+ is available). Run gisknife doctor and report which GIS capabilities (CRS, GeoPackage, DuckDB, QGIS, Sentinel-2) are ready."
               >Codex</button>
+              <button
+                type="button"
+                class="ai-host-pill"
+                aria-pressed="false"
+                data-ai-host="grok-build"
+                data-note="Open <strong>Grok Build</strong> (formerly Cursor) Agents Window in your project folder and paste this prompt."
+                data-prompt="Please install the GISKnife 6-skill GIS & GeoAI suite from reed-soul/gisknife (npx skills add reed-soul/gisknife) and install the gisknife CLI globally (install Node.js 24 LTS first if missing). Then run gisknife doctor and summarize what local GIS tools are ready for this workspace."
+              >Grok Build</button>
               <button
                 type="button"
                 class="ai-host-pill"
@@ -951,7 +959,7 @@
                 class="ai-host-pill"
                 aria-pressed="false"
                 data-ai-host="any"
-                data-note="Works in <strong>Windsurf, Antigravity, Copilot</strong>, or any AI coding assistant that can run commands."
+                data-note="Works in <strong>Windsurf, GitHub Copilot</strong>, or any AI agent that can run local commands."
                 data-prompt="Read https://reed-soul.github.io/gisknife/llms.txt, install the GISKnife 6-skill suite (npx skills add reed-soul/gisknife) and local CLI (npm install -g gisknife, installing Node.js 24 LTS if missing), then run gisknife doctor and confirm my local GIS environment."
               >Other AI</button>
             </div>
@@ -1027,7 +1035,7 @@
           <ol class="qs-steps">
             <li class="qs-step">
               <div class="qs-step-head"><span class="qs-num">1</span><h3>Install the 6-Skill Agent Suite</h3></div>
-              <p>Works with Claude Code, Codex, Cursor, Gemini CLI, and Copilot (or pass <code>--skill gisknife-qgis</code> for one).</p>
+              <p>Works with Claude Code, Antigravity, Codex, Grok Build (formerly Cursor), Gemini CLI, and Copilot (or pass <code>--skill gisknife-qgis</code> for one).</p>
               <div class="cmd-box" data-copy-block>
                 <code><span class="cmd-prefix">$</span>npx skills add reed-soul/gisknife</code>
                 <button type="button" class="copy-btn" data-copy><span>Copy</span></button>
@@ -1097,7 +1105,7 @@
           </details>
           <details class="faq-item">
             <summary>Do I need to know Node.js, Python, or QGIS?</summary>
-            <p>Not at all. Paste the one-sentence setup prompt above into Claude Code, Cursor, Codex, or Gemini CLI and let your AI install everything for you. Under the hood the CLI runs on <strong>Node.js 24 LTS</strong> (minimum <code>22.12+</code>); Python (<code>uv</code>) and QGIS are optional for GPKG/SHP/DuckDB/DEM/layouts and are auto-detected by <code>gisknife doctor</code>.</p>
+            <p>Not at all. Paste the one-sentence setup prompt above into Claude Code, Antigravity, Codex, Grok Build (formerly Cursor), or Gemini CLI and let your AI install everything for you. Under the hood the CLI runs on <strong>Node.js 24 LTS</strong> (minimum <code>22.12+</code>); Python (<code>uv</code>) and QGIS are optional for GPKG/SHP/DuckDB/DEM/layouts and are auto-detected by <code>gisknife doctor</code>.</p>
           </details>
           <details class="faq-item">
             <summary>What can online fetching and SUMO roadnet return?</summary>
