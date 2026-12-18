@@ -220,6 +220,7 @@ code, pre { font-family: var(--mono); }
   background: #050a08; border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 9px; padding: .52rem .55rem .52rem .88rem; min-width: 0;
 }
+.hero-install .cmd-box { align-items: flex-start; padding: .62rem .6rem .62rem .9rem; }
 .cmd-box code {
   font-size: .84rem; color: #e4f7cf; overflow-wrap: anywhere; line-height: 1.45;
 }

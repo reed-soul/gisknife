@@ -25,8 +25,8 @@
     <link rel="alternate" type="text/plain" title="LLMs.txt" href="./llms.txt" />
     <link rel="icon" href="./assets/icon.png" type="image/png" />
     <link rel="preload" href="./assets/chivo.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="./style.css?v=0.2.1g" />
-    <script src="./site.js?v=0.2.1g" defer></script>
+    <link rel="stylesheet" href="./style.css?v=0.2.1h" />
+    <script src="./site.js?v=0.2.1h" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -127,13 +127,13 @@
 
             <div class="hero-install" data-hero-install>
               <div class="install-tabs" role="tablist" aria-label="安装方式">
-                <button type="button" class="install-tab" role="tab" aria-selected="true" data-install-tab data-prefix="✨" data-cmd="帮我在本机安装 GISKnife（reed-soul/gisknife）并运行 gisknife doctor 检查本地 GIS 环境。">发给 AI 自动装</button>
+                <button type="button" class="install-tab" role="tab" aria-selected="true" data-install-tab data-prefix="✨" data-cmd="帮我安装本地 GIS 工具 GISKnife（Node.js / npm 生态，非 Python pip）：1) 若缺 Node.js 22+ 先装 Node.js 24 LTS；2) 运行 npx skills add reed-soul/gisknife 装全套 6 个技能；3) 运行 npm install -g gisknife 装本地 CLI；4) 运行 gisknife doctor 检查环境并告诉我准备好了没。">发给 AI 自动装</button>
                 <button type="button" class="install-tab" role="tab" aria-selected="false" data-install-tab data-prefix="$" data-cmd="npx skills add reed-soul/gisknife">Skills 命令</button>
                 <button type="button" class="install-tab" role="tab" aria-selected="false" data-install-tab data-prefix=">" data-cmd="/plugin marketplace add reed-soul/gisknife">Claude 插件</button>
                 <button type="button" class="install-tab" role="tab" aria-selected="false" data-install-tab data-prefix="$" data-cmd="npm install -g gisknife">npm CLI</button>
               </div>
               <div class="cmd-box" data-copy-block>
-                <code><span class="cmd-prefix" data-install-prefix>✨</span><span data-install-code>帮我在本机安装 GISKnife（reed-soul/gisknife）并运行 gisknife doctor 检查本地 GIS 环境。</span></code>
+                <code><span class="cmd-prefix" data-install-prefix>✨</span><span data-install-code>帮我安装本地 GIS 工具 GISKnife（Node.js / npm 生态，非 Python pip）：1) 若缺 Node.js 22+ 先装 Node.js 24 LTS；2) 运行 npx skills add reed-soul/gisknife 装全套 6 个技能；3) 运行 npm install -g gisknife 装本地 CLI；4) 运行 gisknife doctor 检查环境并告诉我准备好了没。</span></code>
                 <button type="button" class="copy-btn" data-copy><span>复制</span></button>
               </div>
             </div>
@@ -938,7 +938,7 @@
                 aria-pressed="true"
                 data-ai-host="claude"
                 data-note="打开 <strong>Claude Code</strong> 直接粘贴发送（或直接输入 <code>/plugin marketplace add reed-soul/gisknife</code>）。"
-                data-prompt="请帮我在电脑上安装 GISKnife：安装 reed-soul/gisknife 的全部 6 个 Agent Skill（npx skills add reed-soul/gisknife）和本地引擎（npm install -g gisknife；如果我还没装 Node.js 22+，先帮我装好 Node.js 24 LTS）。装完后运行 gisknife doctor，用大白话告诉我现在能做哪些 GIS 任务。"
+                data-prompt="请帮我在电脑上安装 GISKnife（Node.js / npm 生态 + Agent Skills，来自 GitHub reed-soul/gisknife，不是 Python pip）：1) 检查 Node.js，若缺少或低于 22.12 先帮我安装 Node.js 24 LTS；2) 运行 npx skills add reed-soul/gisknife 安装全部 6 个 GIS 技能；3) 运行 npm install -g gisknife 安装本地 CLI 引擎；4) 运行 gisknife doctor，用大白话告诉我坐标、GeoPackage、DuckDB、QGIS 和遥感哪些已经就绪。"
               >Claude Code</button>
               <button
                 type="button"
@@ -946,7 +946,7 @@
                 aria-pressed="false"
                 data-ai-host="antigravity"
                 data-note="在 <strong>Google Antigravity（反重力）</strong> 里打开你的项目文件夹，直接粘贴发送即可自动装好技能和本地引擎。"
-                data-prompt="请帮我安装 GISKnife 全套 6 个 GIS & GeoAI Skill（npx skills add reed-soul/gisknife）以及本地 gisknife CLI（npm install -g gisknife；如果缺少 Node.js，请先帮我安装 Node.js 24 LTS）。完成后运行 gisknife doctor，用大白话告诉我哪些本地 GIS 能力已经就绪。"
+                data-prompt="请帮我安装 GISKnife（Node.js / npm 生态 + Agent Skills，来自 GitHub reed-soul/gisknife，不是 Python pip）：1) 确认已安装 Node.js 24 LTS（最低 22.12+）；2) 运行 npx skills add reed-soul/gisknife 安装全套 6 个 GIS & GeoAI 技能；3) 运行 npm install -g gisknife 安装本地 CLI；4) 运行 gisknife doctor，用大白话告诉我哪些本地 GIS 能力已经就绪。"
               >Antigravity (反重力)</button>
               <button
                 type="button"
@@ -954,7 +954,7 @@
                 aria-pressed="false"
                 data-ai-host="codex"
                 data-note="打开 <strong>OpenAI Codex</strong>（命令行或桌面端）直接粘贴，按提示确认执行即可。"
-                data-prompt="请安装 reed-soul/gisknife 的 6 个 GISKnife Agent Skill（npx skills add reed-soul/gisknife）和本地 gisknife CLI（npm install -g gisknife，若缺少 Node 环境请先装 Node.js 24 LTS）。最后执行 gisknife doctor，汇报坐标转换、GeoPackage、DuckDB、QGIS 和 Sentinel-2 的就绪状态。"
+                data-prompt="请安装 GISKnife（Node.js / npm 生态 + Agent Skills，来自 GitHub reed-soul/gisknife，非 pip）：1) 确保有 Node.js 24 LTS（或 22.12+）；2) 运行 npx skills add reed-soul/gisknife 安装 6 个技能；3) 运行 npm install -g gisknife 安装本地 CLI；4) 运行 gisknife doctor，汇报坐标转换、GeoPackage、DuckDB、QGIS 和 Sentinel-2 的就绪状态。"
               >Codex</button>
               <button
                 type="button"
@@ -962,7 +962,7 @@
                 aria-pressed="false"
                 data-ai-host="grok-build"
                 data-note="在 <strong>Grok Build（原 Cursor）</strong> 的 Agents 窗口里打开项目文件夹，直接把下面这段粘贴发给它。"
-                data-prompt="请帮我安装 GISKnife 全套 6 个 GIS & GeoAI Skill（npx skills add reed-soul/gisknife）以及本地 gisknife CLI（如缺少 Node.js 请先帮我安装 Node.js 24 LTS）。完成后运行 gisknife doctor，告诉我当前工作区哪些地图处理能力已经就绪。"
+                data-prompt="请帮我安装 GISKnife（Node.js / npm 生态 + Agent Skills，来自 GitHub reed-soul/gisknife，非 pip）：1) 如缺少 Node.js 22.12+ 请先装 Node.js 24 LTS；2) 运行 npx skills add reed-soul/gisknife 安装全套 6 个技能；3) 运行 npm install -g gisknife 安装本地 CLI；4) 运行 gisknife doctor，告诉我当前工作区哪些地图处理能力已经就绪。"
               >Grok Build</button>
               <button
                 type="button"
@@ -970,7 +970,7 @@
                 aria-pressed="false"
                 data-ai-host="gemini"
                 data-note="打开 <strong>Gemini CLI</strong> 直接粘贴（或通过 <code>https://github.com/reed-soul/gisknife</code> 安装扩展）。"
-                data-prompt="请帮我从 https://github.com/reed-soul/gisknife 安装 GISKnife（npx skills add reed-soul/gisknife 与 npm install -g gisknife，如缺运行环境先帮我安装 Node.js 24 LTS），然后跑一次 gisknife doctor 确认本地 GIS 环境可用。"
+                data-prompt="请安装 GISKnife（Node.js / npm 生态 + Agent Skills，项目地址 https://github.com/reed-soul/gisknife，非 pip）：1) 确保已装 Node.js 24 LTS（22.12+）；2) 运行 npx skills add reed-soul/gisknife；3) 运行 npm install -g gisknife；4) 运行 gisknife doctor 确认本地 GIS 环境可用。"
               >Gemini CLI</button>
               <button
                 type="button"
@@ -978,7 +978,7 @@
                 aria-pressed="false"
                 data-ai-host="any"
                 data-note="适用于 <strong>Windsurf、GitHub Copilot</strong> 或任何能帮你执行命令的 AI 智能体。"
-                data-prompt="请先阅读 https://reed-soul.github.io/gisknife/llms.txt，帮我安装 GISKnife 全部 6 个 Skill（npx skills add reed-soul/gisknife）和本地 CLI（npm install -g gisknife，缺 Node 环境则先装 Node.js 24 LTS），然后运行 gisknife doctor 告诉我准备好了没。"
+                data-prompt="请先阅读 https://reed-soul.github.io/gisknife/llms.txt，然后按 Node.js / npm 方式（非 pip）安装 GISKnife：1) 确保已装 Node.js 24 LTS（22.12+）；2) 运行 npx skills add reed-soul/gisknife；3) 运行 npm install -g gisknife；4) 运行 gisknife doctor 告诉我准备好了没。"
               >其他 AI 智能体</button>
             </div>
 
@@ -987,7 +987,7 @@
             </div>
 
             <div class="prompt-box" data-copy-block>
-              <code data-ai-host-prompt>请帮我在电脑上安装 GISKnife：安装 reed-soul/gisknife 的全部 6 个 Agent Skill（npx skills add reed-soul/gisknife）和本地引擎（npm install -g gisknife；如果我还没装 Node.js 22+，先帮我装好 Node.js 24 LTS）。装完后运行 gisknife doctor，用大白话告诉我现在能做哪些 GIS 任务。</code>
+              <code data-ai-host-prompt>请帮我在电脑上安装 GISKnife（Node.js / npm 生态 + Agent Skills，来自 GitHub reed-soul/gisknife，不是 Python pip）：1) 检查 Node.js，若缺少或低于 22.12 先帮我安装 Node.js 24 LTS；2) 运行 npx skills add reed-soul/gisknife 安装全部 6 个 GIS 技能；3) 运行 npm install -g gisknife 安装本地 CLI 引擎；4) 运行 gisknife doctor，用大白话告诉我坐标、GeoPackage、DuckDB、QGIS 和遥感哪些已经就绪。</code>
               <div class="prompt-box-foot">
                 <span class="prompt-box-tag">纯本地运行 · 数据零上传 · MIT 开源免费</span>
                 <button type="button" class="btn btn-primary" style="padding:.48rem .95rem;font-size:.82rem" data-copy><span>一键复制安装提示词</span></button>

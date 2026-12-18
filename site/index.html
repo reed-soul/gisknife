@@ -25,8 +25,8 @@
     <link rel="alternate" type="text/plain" title="LLMs.txt" href="./llms.txt" />
     <link rel="icon" href="./assets/icon.png" type="image/png" />
     <link rel="preload" href="./assets/chivo.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="./style.css?v=0.2.1g" />
-    <script src="./site.js?v=0.2.1g" defer></script>
+    <link rel="stylesheet" href="./style.css?v=0.2.1h" />
+    <script src="./site.js?v=0.2.1h" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -127,13 +127,13 @@
 
             <div class="hero-install" data-hero-install>
               <div class="install-tabs" role="tablist" aria-label="Install method">
-                <button type="button" class="install-tab" role="tab" aria-selected="true" data-install-tab data-prefix="✨" data-cmd="Install GISKnife (reed-soul/gisknife) and run gisknife doctor to set up my local GIS engine.">Ask Your AI</button>
+                <button type="button" class="install-tab" role="tab" aria-selected="true" data-install-tab data-prefix="✨" data-cmd="Install GISKnife (Node.js/npm CLI + Agent Skills, not pip): 1) ensure Node.js 24 LTS (22.12+); 2) run npx skills add reed-soul/gisknife; 3) run npm install -g gisknife; 4) run gisknife doctor and summarize what local GIS tools are ready.">Ask Your AI</button>
                 <button type="button" class="install-tab" role="tab" aria-selected="false" data-install-tab data-prefix="$" data-cmd="npx skills add reed-soul/gisknife">Skills CLI</button>
                 <button type="button" class="install-tab" role="tab" aria-selected="false" data-install-tab data-prefix=">" data-cmd="/plugin marketplace add reed-soul/gisknife">Claude Plugin</button>
                 <button type="button" class="install-tab" role="tab" aria-selected="false" data-install-tab data-prefix="$" data-cmd="npm install -g gisknife">npm CLI</button>
               </div>
               <div class="cmd-box" data-copy-block>
-                <code><span class="cmd-prefix" data-install-prefix>✨</span><span data-install-code>Install GISKnife (reed-soul/gisknife) and run gisknife doctor to set up my local GIS engine.</span></code>
+                <code><span class="cmd-prefix" data-install-prefix>✨</span><span data-install-code>Install GISKnife (Node.js/npm CLI + Agent Skills, not pip): 1) ensure Node.js 24 LTS (22.12+); 2) run npx skills add reed-soul/gisknife; 3) run npm install -g gisknife; 4) run gisknife doctor and summarize what local GIS tools are ready.</span></code>
                 <button type="button" class="copy-btn" data-copy><span>Copy</span></button>
               </div>
             </div>
@@ -920,7 +920,7 @@
                 aria-pressed="true"
                 data-ai-host="claude"
                 data-note="Paste this into <strong>Claude Code</strong> chat (or run <code>/plugin marketplace add reed-soul/gisknife</code> directly)."
-                data-prompt="Please set up GISKnife on my computer: install all 6 Agent Skills from reed-soul/gisknife (npx skills add reed-soul/gisknife) and the local CLI (npm install -g gisknife, installing Node.js 24 LTS first if I don't have Node 22+ yet). Then run gisknife doctor and tell me in plain English what GIS features are ready."
+                data-prompt="Please install GISKnife on my computer (Node.js/npm CLI + Agent Skills from GitHub reed-soul/gisknife, not pip): 1) check Node.js and install Node.js 24 LTS first if missing or below 22.12; 2) run npx skills add reed-soul/gisknife to install all 6 GIS & GeoAI skills; 3) run npm install -g gisknife to install the local CLI; 4) run gisknife doctor and tell me in plain English which local GIS features (CRS, GPKG, DuckDB, QGIS, Sentinel-2) are ready."
               >Claude Code</button>
               <button
                 type="button"
@@ -928,7 +928,7 @@
                 aria-pressed="false"
                 data-ai-host="antigravity"
                 data-note="Open <strong>Google Antigravity</strong> in your workspace and paste this prompt directly—it installs the skills and verifies your local GIS tools."
-                data-prompt="Please install the GISKnife 6-skill GIS & GeoAI suite from reed-soul/gisknife (npx skills add reed-soul/gisknife) and the local gisknife CLI (npm install -g gisknife, installing Node.js 24 LTS first if missing). Then run gisknife doctor and tell me in plain English which local GIS capabilities are ready."
+                data-prompt="Please install GISKnife (Node.js/npm CLI + Agent Skills from GitHub reed-soul/gisknife, not pip): 1) ensure Node.js 24 LTS (22.12+) is installed; 2) run npx skills add reed-soul/gisknife to install all 6 GIS & GeoAI skills; 3) run npm install -g gisknife to install the local CLI; 4) run gisknife doctor and tell me in plain English which local GIS capabilities are ready."
               >Antigravity</button>
               <button
                 type="button"
@@ -936,7 +936,7 @@
                 aria-pressed="false"
                 data-ai-host="codex"
                 data-note="Paste this directly into <strong>OpenAI Codex</strong> (CLI or Desktop App) and approve the install steps."
-                data-prompt="Install the GISKnife Agent Skills from reed-soul/gisknife (npx skills add reed-soul/gisknife) and the local gisknife CLI (npm install -g gisknife, ensuring Node.js 24 LTS or 22+ is available). Run gisknife doctor and report which GIS capabilities (CRS, GeoPackage, DuckDB, QGIS, Sentinel-2) are ready."
+                data-prompt="Install GISKnife (Node.js/npm CLI + Agent Skills from GitHub reed-soul/gisknife, not pip): 1) ensure Node.js 24 LTS (22.12+) is available; 2) run npx skills add reed-soul/gisknife; 3) run npm install -g gisknife; 4) run gisknife doctor and report which GIS capabilities (CRS, GeoPackage, DuckDB, QGIS, Sentinel-2) are ready."
               >Codex</button>
               <button
                 type="button"
@@ -944,7 +944,7 @@
                 aria-pressed="false"
                 data-ai-host="grok-build"
                 data-note="Open <strong>Grok Build</strong> (formerly Cursor) Agents Window in your project folder and paste this prompt."
-                data-prompt="Please install the GISKnife 6-skill GIS & GeoAI suite from reed-soul/gisknife (npx skills add reed-soul/gisknife) and install the gisknife CLI globally (install Node.js 24 LTS first if missing). Then run gisknife doctor and summarize what local GIS tools are ready for this workspace."
+                data-prompt="Please install GISKnife (Node.js/npm CLI + Agent Skills from GitHub reed-soul/gisknife, not pip): 1) install Node.js 24 LTS first if Node 22.12+ is missing; 2) run npx skills add reed-soul/gisknife; 3) run npm install -g gisknife; 4) run gisknife doctor and summarize what local GIS tools are ready for this workspace."
               >Grok Build</button>
               <button
                 type="button"
@@ -952,7 +952,7 @@
                 aria-pressed="false"
                 data-ai-host="gemini"
                 data-note="Paste into <strong>Gemini CLI</strong> (or install the extension directly from <code>https://github.com/reed-soul/gisknife</code>)."
-                data-prompt="Install GISKnife from https://github.com/reed-soul/gisknife (npx skills add reed-soul/gisknife and npm install -g gisknife, installing Node.js 24 LTS first if needed), then run gisknife doctor and let me know when I can start processing maps locally."
+                data-prompt="Install GISKnife (Node.js/npm CLI + Agent Skills from https://github.com/reed-soul/gisknife, not pip): 1) ensure Node.js 24 LTS (22.12+) is installed; 2) run npx skills add reed-soul/gisknife; 3) run npm install -g gisknife; 4) run gisknife doctor and let me know when I can start processing maps locally."
               >Gemini CLI</button>
               <button
                 type="button"
@@ -960,7 +960,7 @@
                 aria-pressed="false"
                 data-ai-host="any"
                 data-note="Works in <strong>Windsurf, GitHub Copilot</strong>, or any AI agent that can run local commands."
-                data-prompt="Read https://reed-soul.github.io/gisknife/llms.txt, install the GISKnife 6-skill suite (npx skills add reed-soul/gisknife) and local CLI (npm install -g gisknife, installing Node.js 24 LTS if missing), then run gisknife doctor and confirm my local GIS environment."
+                data-prompt="Read https://reed-soul.github.io/gisknife/llms.txt, then install GISKnife (Node.js/npm CLI + Agent Skills, not pip): 1) ensure Node.js 24 LTS (22.12+); 2) run npx skills add reed-soul/gisknife; 3) run npm install -g gisknife; 4) run gisknife doctor and confirm my local GIS environment."
               >Other AI</button>
             </div>
 
@@ -969,7 +969,7 @@
             </div>
 
             <div class="prompt-box" data-copy-block>
-              <code data-ai-host-prompt>Please set up GISKnife on my computer: install all 6 Agent Skills from reed-soul/gisknife (npx skills add reed-soul/gisknife) and the local CLI (npm install -g gisknife, installing Node.js 24 LTS first if I don't have Node 22+ yet). Then run gisknife doctor and tell me in plain English what GIS features are ready.</code>
+              <code data-ai-host-prompt>Please install GISKnife on my computer (Node.js/npm CLI + Agent Skills from GitHub reed-soul/gisknife, not pip): 1) check Node.js and install Node.js 24 LTS first if missing or below 22.12; 2) run npx skills add reed-soul/gisknife to install all 6 GIS &amp; GeoAI skills; 3) run npm install -g gisknife to install the local CLI; 4) run gisknife doctor and tell me in plain English which local GIS features (CRS, GPKG, DuckDB, QGIS, Sentinel-2) are ready.</code>
               <div class="prompt-box-foot">
                 <span class="prompt-box-tag">Zero cloud upload · Free MIT open source</span>
                 <button type="button" class="btn btn-primary" style="padding:.48rem .95rem;font-size:.82rem" data-copy><span>Copy Setup Prompt</span></button>
