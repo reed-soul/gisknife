@@ -127,7 +127,7 @@
             <div class="hero-install" data-hero-install>
               <div class="install-tabs" role="tablist" aria-label="安装方式">
                 <button type="button" class="install-tab" role="tab" aria-selected="true" data-install-tab data-cmd="npx skills add reed-soul/gisknife">Agent Skills (全套6个)</button>
-                <button type="button" class="install-tab" role="tab" aria-selected="false" data-install-tab data-cmd="npm install -g gisknife@0.1.0">npm CLI</button>
+                <button type="button" class="install-tab" role="tab" aria-selected="false" data-install-tab data-cmd="npm install -g gisknife">npm CLI</button>
                 <button type="button" class="install-tab" role="tab" aria-selected="false" data-install-tab data-cmd="/plugin marketplace add reed-soul/gisknife">Claude 插件</button>
               </div>
               <div class="cmd-box" data-copy-block>
@@ -732,9 +732,9 @@
             </li>
             <li class="qs-step">
               <div class="qs-step-head"><span class="qs-num">2</span><h3>安装本机 CLI 引擎</h3></div>
-              <p>公开 npm 包开箱即用；如需体验 <code>crs recommend</code>、GeoLibre、DEM 和 SUMO，可从 <code>master</code> 构建。</p>
+              <p>一条命令安装最新 npm 包（<code>0.2.1</code> 已包含 <code>crs recommend</code>、<code>doctor</code> QGIS/GDAL 探测、GeoLibre <code>map</code>、DEM <code>terrain</code> 与 SUMO <code>roadnet</code>）。</p>
               <div class="cmd-box" data-copy-block>
-                <code><span class="cmd-prefix">$</span>npm install -g gisknife@0.1.0</code>
+                <code><span class="cmd-prefix">$</span>npm install -g gisknife</code>
                 <button type="button" class="copy-btn" data-copy><span>复制</span></button>
               </div>
             </li>
@@ -801,8 +801,8 @@
             <p><code>fetch</code>（行政边界 / OSM / Overture）与 <code>roadnet</code>（SUMO plain XML）目前为 Beta，覆盖度与可用性取决于上游数据源（尤其是中国街道边界）。使用前请核对返回的来源、坐标系及许可条款。</p>
           </details>
           <details class="faq-item">
-            <summary>哪些命令需要从 master 源码构建试用？</summary>
-            <p><code>npm 0.1.0</code> 已包含核心 <code>crs</code>/<code>convert</code>/<code>qa</code>/<code>analyze</code>/<code>sql</code>/<code>preview</code>/<code>pick</code>/<code>mcp</code>；<code>crs recommend</code>、<code>doctor</code> 外部 QGIS/GDAL 探测、<code>map</code>、<code>terrain</code> 与 <code>roadnet</code> 可从 <a href="https://github.com/reed-soul/gisknife/tree/master" style="color:var(--lime)">master</a> 构建体验。</p>
+            <summary>应该安装哪个版本的 CLI？</summary>
+            <p>直接运行 <code>npm install -g gisknife</code> 安装最新版本（或从 <a href="https://github.com/reed-soul/gisknife/tree/master" style="color:var(--lime)">master</a> 构建）。<code>0.2.1</code> 已完整包含 <code>crs recommend</code>、<code>doctor</code> 外部 QGIS/GDAL 探测、可编辑 GeoLibre <code>map</code>、DEM <code>terrain</code> 与 SUMO <code>roadnet</code>。</p>
           </details>
         </div>
       </section>

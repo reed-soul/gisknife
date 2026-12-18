@@ -1,5 +1,5 @@
 {
   "name": "gisknife",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "AI-Native GIS Swiss Army Knife: deterministic dual-engine CLI + 6 specialist GIS skills covering CRS/CGCS2000/GCJ-02, QGIS 3/4, spatial analysis & DuckDB/PostGIS SQL, remote sensing (Sentinel-2/SAR/STAC), GeoAI object detection, and cartography."
 }

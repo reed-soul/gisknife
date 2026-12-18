@@ -25,9 +25,9 @@ Claude Code 插件安装：
 | Skill | 适用场景 |
 |---|---|
 | [`gisknife`](./skills/gisknife/SKILL.md) | **核心执行引擎**：坐标系查询/投影推荐/批量转换（WGS84、UTM、CGCS2000 4547/4526、GCJ-02、BD-09）、格式互转与拓扑 QA、DuckDB 空间 SQL、HTML 预览、GeoLibre 地图、DEM 地形、SUMO 路网 |
-| [`gisknife-qgis`](./skills/gisknife-qgis/SKILL.md) | **QGIS 3 & 4 (Qt6)**：`qgis_process` 无头跑批、PyQGIS 3/4 兼容脚本、`.qgz` 工程检查、Qt6/GBK 乱码/CGCS2000/天地图与高德偏移排错，与 `gisknife` 预处理无缝衔接 |
+| [`gisknife-qgis`](./skills/gisknife-qgis/SKILL.md) | **QGIS 3 & 4 (Qt6)**：`qgis_process` 与 `qgis_python.sh` 无头跑批、PyQGIS 3/4 模板、可复现事实报告（`work_report`）、Qt6/GBK 乱码/CGCS2000/天地图偏移排错，与 `gisknife` 无缝衔接 |
 | [`gisknife-analysis`](./skills/gisknife-analysis/SKILL.md) | **空间分析 & 空间 SQL**：有序连接/缓冲/叠加、多准则选址适宜性、DEM 地形与水文流域、洪水易发性、热点聚类、DuckDB Spatial & PostGIS 索引/查询护栏 |
-| [`gisknife-rs`](./skills/gisknife-rs/SKILL.md) | **遥感与卫星影像**：Sentinel-2（附 Baseline 04.00 偏移校验脚本）、Landsat、Sentinel-1 SAR、STAC、GEE、NDVI/NDWI/NBR/EVI、云掩膜、变化检测、分类精度评估 |
+| [`gisknife-rs`](./skills/gisknife-rs/SKILL.md) | **遥感与卫星影像**：附免账号 Sentinel-2 STAC 检索与波段裁剪下载脚本（`s2_search.py`/`s2_download.py`/`s2_offset_check.py`）、Landsat、SAR、GEE、NDVI/NDWI/NBR/EVI、云掩膜与变化检测 |
 | [`gisknife-detect`](./skills/gisknife-detect/SKILL.md) | **GeoAI 目标检测与图斑提取**：建筑、单木树冠、光伏板、农业大棚、车辆、船舶——GSD 分辨率门槛拦截、16-bit 拉伸、重叠切片、附接缝去重与 IoU 精度打分脚本 |
 | [`gisknife-carto`](./skills/gisknife-carto/SKILL.md) | **制图排版与视觉 QA**：分级设色归一化与色盲友好色带、QGIS 300 DPI 打印布局、MapLibre/Leaflet、可编辑 GeoLibre 地图、`gisknife preview` 与 `gis.taoliapp.com` 协同 |
 
@@ -35,7 +35,7 @@ Claude Code 插件安装：
 
 ## GIS 工具箱
 
-| 想做什么 | npm 0.1.0 的命令 |
+| 想做什么 | CLI 命令 |
 |---|---|
 | 查询坐标系，转换点坐标、CSV 或 GeoJSON | [`crs`](./references/crs.md) |
 | 转换 GeoJSON、CSV、KML、GPX 等矢量格式 | [`convert`](./references/convert-qa.md) |
@@ -49,7 +49,7 @@ GeoPackage、Shapefile、GeoParquet、GeoTIFF 元数据查看和空间 SQL 需�
 
 ## 用三行样例试一下
 
-需要 Node.js 22.12 或以上版本。在空目录里运行下面的命令。`npx` 首次会下载 [npm 的公开版本](https://www.npmjs.com/package/gisknife/v/0.1.0)。这个例子不需要 Python 或 API 密钥。
+需要 Node.js 22.12 或以上版本。在空目录里运行下面的命令。`npx` 首次会下载 [npm 公开包](https://www.npmjs.com/package/gisknife)。这个例子不需要 Python 或 API 密钥。
 
 ```bash
 cat > survey.csv <<'CSV'
@@ -58,9 +58,9 @@ P1,500000,2500000
 P2,501000,2501000
 P3,,2502000
 CSV
-npx --yes gisknife@0.1.0 crs convert --csv survey.csv --from EPSG:4547 --to WGS84 -o survey-wgs84.csv
-npx --yes gisknife@0.1.0 convert survey-wgs84.csv -o survey.geojson
-npx --yes gisknife@0.1.0 preview survey.geojson -o survey.html
+npx --yes gisknife crs convert --csv survey.csv --from EPSG:4547 --to WGS84 -o survey-wgs84.csv
+npx --yes gisknife convert survey-wgs84.csv -o survey.geojson
+npx --yes gisknife preview survey.geojson -o survey.html
 ```
 
 坐标转换会报告 `transformedCount: 2` 和 `skippedCount: 1`。缺坐标的那行保留在 CSV 里，新坐标为空。`survey.geojson` 包含两个点，P1 的坐标为 `[114, 22.5978229]`。打开 `survey.html` 可以查看图层，文件内嵌了要素，显示时会联网加载 MapLibre 和底图。
@@ -72,9 +72,9 @@ npx --yes gisknife@0.1.0 preview survey.geojson -o survey.html
 在刚才的目录继续运行，输入是上一步生成的 `survey.geojson`。
 
 ```bash
-npx --yes gisknife@0.1.0 qa survey.geojson
-npx --yes gisknife@0.1.0 analyze buffer survey.geojson --distance 500 -o buffers.geojson
-npx --yes gisknife@0.1.0 convert buffers.geojson -o buffers.kml
+npx --yes gisknife qa survey.geojson
+npx --yes gisknife analyze buffer survey.geojson --distance 500 -o buffers.geojson
+npx --yes gisknife convert buffers.geojson -o buffers.kml
 ```
 
 几何检查会报告两个有效点。分析命令在每个点周围生成一个 500 米缓冲区，再把两个面导出到 `buffers.kml`。
@@ -82,7 +82,7 @@ npx --yes gisknife@0.1.0 convert buffers.geojson -o buffers.kml
 ## 安装到本机
 
 ```bash
-npm install -g gisknife@0.1.0
+npm install -g gisknife
 ```
 
 运行 `gisknife --help` 查看命令。坐标转换、CSV 和 GeoJSON 互转、几何检查和生成 HTML 预览由 Node 完成。GeoPackage、Shapefile 和空间 SQL 需要 [`uv`](https://docs.astral.sh/uv/) 启动 Python 引擎，首次调用可能需要下载依赖。可以用 `gisknife doctor` 检查引擎是否就绪。
@@ -95,7 +95,7 @@ npx skills add reed-soul/gisknife --agent codex --skill gisknife --global --copy
 
 ## 试用 master 上的新功能
 
-npm 公开版为 `0.1.0`。`crs recommend` 投影推荐、`doctor` 外部工具探测（`qgis_process`/`gdalinfo`/`ogr2ogr`）、路网、可编辑的 GeoLibre 地图和 DEM 地形工具可从 `master` 源码构建后试用。参见 [0.2.0 候选发布说明](docs/release/0.2.0.md)和 [GeoLibre 用法](references/geolibre.md)。联网取数处于 Beta，覆盖与可用性取决于数据源。
+`0.2.1` 包含 `crs recommend` 投影推荐、`doctor` 外部工具探测（`qgis_process`/`gdalinfo`/`ogr2ogr`）、`roadnet` 路网、可编辑 GeoLibre `map` 和 DEM `terrain`。参见 [0.2.1 发布说明](docs/release/0.2.1.md)和 [GeoLibre 用法](references/geolibre.md)。联网取数处于 Beta，覆盖与可用性取决于数据源。
 
 在源码目录使用 Node.js 22.12 或以上版本（推荐 Node 24）和 `pnpm` 构建。涉及 Python 的功能还需要 `uv`。
 

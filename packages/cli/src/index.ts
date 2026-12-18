@@ -23,7 +23,7 @@ export function buildProgram(): Command {
     .description(
       'Local GIS CLI — CRS, convert, QA, preview, GeoLibre map/terrain; online fetch and roadnet are Beta',
     )
-    .version('0.2.0')
+    .version('0.2.1')
 
   registerDoctorCommand(program)
   registerCrsCommand(program)

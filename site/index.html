@@ -127,7 +127,7 @@
             <div class="hero-install" data-hero-install>
               <div class="install-tabs" role="tablist" aria-label="Install method">
                 <button type="button" class="install-tab" role="tab" aria-selected="true" data-install-tab data-cmd="npx skills add reed-soul/gisknife">Agent Skills (All 6)</button>
-                <button type="button" class="install-tab" role="tab" aria-selected="false" data-install-tab data-cmd="npm install -g gisknife@0.1.0">npm CLI</button>
+                <button type="button" class="install-tab" role="tab" aria-selected="false" data-install-tab data-cmd="npm install -g gisknife">npm CLI</button>
                 <button type="button" class="install-tab" role="tab" aria-selected="false" data-install-tab data-cmd="/plugin marketplace add reed-soul/gisknife">Claude Plugin</button>
               </div>
               <div class="cmd-box" data-copy-block>
@@ -716,9 +716,9 @@
             </li>
             <li class="qs-step">
               <div class="qs-step-head"><span class="qs-num">2</span><h3>Install the local CLI</h3></div>
-              <p>Install the public npm package, or build <code>master</code> for <code>crs recommend</code>, GeoLibre, DEM terrain &amp; SUMO roadnet.</p>
+              <p>Install the public npm package (<code>0.2.1</code> includes <code>crs recommend</code>, <code>doctor</code> QGIS/GDAL probes, GeoLibre <code>map</code>, DEM <code>terrain</code> &amp; SUMO <code>roadnet</code>).</p>
               <div class="cmd-box" data-copy-block>
-                <code><span class="cmd-prefix">$</span>npm install -g gisknife@0.1.0</code>
+                <code><span class="cmd-prefix">$</span>npm install -g gisknife</code>
                 <button type="button" class="copy-btn" data-copy><span>Copy</span></button>
               </div>
             </li>
@@ -785,8 +785,8 @@
             <p><code>fetch</code> (administrative boundaries, OSM, Overture) and <code>roadnet</code> (SUMO plain XML) are in Beta. Coverage depends on upstream providers; always check the returned source, CRS, and license terms before reuse.</p>
           </details>
           <details class="faq-item">
-            <summary>Which features need a source build from master?</summary>
-            <p><code>npm 0.1.0</code> ships core <code>crs</code>, <code>convert</code>, <code>qa</code>, <code>analyze</code>, <code>sql</code>, <code>preview</code>, <code>pick</code>, and <code>mcp</code>. Build <a href="https://github.com/reed-soul/gisknife/tree/master" style="color:var(--lime)">master</a> for <code>crs recommend</code>, external QGIS/GDAL probes in <code>doctor</code>, <code>map</code>, <code>terrain</code>, and <code>roadnet</code>.</p>
+            <summary>Which version should I install?</summary>
+            <p>Install the latest package with <code>npm install -g gisknife</code> (or build <a href="https://github.com/reed-soul/gisknife/tree/master" style="color:var(--lime)">master</a>). Version <code>0.2.1</code> includes <code>crs recommend</code>, external QGIS/GDAL probes in <code>doctor</code>, editable GeoLibre <code>map</code>, DEM <code>terrain</code>, and SUMO <code>roadnet</code>.</p>
           </details>
         </div>
       </section>

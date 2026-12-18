@@ -1,6 +1,6 @@
 {
   "name": "@gisknife/core",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Pure TypeScript GIS engine — CRS (EPSG + CGCS2000/GCJ-02/BD-09 + sniffer), multi-source boundary & OSM fetcher, format conversion, geometry QA, Turf spatial ops, and HTML map preview.",
   "license": "MIT",
   "type": "module",

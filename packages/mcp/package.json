@@ -1,6 +1,6 @@
 {
   "name": "@gisknife/mcp",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Gisknife Model Context Protocol (MCP) server with MCP Apps (ui://) interactive GIS widgets.",
   "license": "MIT",
   "type": "module",

@@ -12,7 +12,7 @@ description: >-
 license: MIT
 metadata:
   author: reed-soul
-  version: "0.2.0"
+  version: "0.2.1"
   homepage: "https://gis.taoliapp.com"
 ---
 
@@ -33,7 +33,7 @@ This Skill is policy: when to stop, which `gisknife` command to run, how to veri
 
 If `gisknife` is not on `PATH`, say so and stop. Do not install Node, the CLI, or `uv` unless the user asked. Do not treat a previous file on disk as the result of a failed run.
 
-The public npm CLI is `0.1.0`. Check `gisknife --help` for supported commands. `crs recommend`, `doctor` external tool probes, `roadnet`, `map`, and `terrain` are available from a source build of `master`.
+Check `gisknife --help` and `gisknife --version` for supported commands. `crs recommend`, `doctor` external GIS probes (`qgis_process`/`gdalinfo`/`ogr2ogr`), `roadnet`, `map`, and `terrain` ship in `0.2.1` (or a source build of `master`).
 
 ## Mandatory Spatial Guardrails
 

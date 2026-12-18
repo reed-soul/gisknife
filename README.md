@@ -25,9 +25,9 @@ Claude Code plugin marketplace:
 | Skill | Use it when |
 |---|---|
 | [`gisknife`](./skills/gisknife/SKILL.md) | **Core CLI engine**: CRS search/recommend/convert (WGS84, UTM, CGCS2000 4547/4526, GCJ-02, BD-09), format convert & QA, DuckDB SQL, HTML preview, GeoLibre maps, DEM terrain, SUMO roadnet |
-| [`gisknife-qgis`](./skills/gisknife-qgis/SKILL.md) | **QGIS 3 & 4 (Qt6)**: headless `qgis_process` pipelines, PyQGIS 3/4 scripts, `.qgz` inspection, Qt6/GBK/CGCS2000/basemap troubleshooting paired with `gisknife` data prep |
+| [`gisknife-qgis`](./skills/gisknife-qgis/SKILL.md) | **QGIS 3 & 4 (Qt6)**: headless `qgis_process` & `qgis_python.sh` launcher, PyQGIS 3/4 starter template, factual work reports, Qt6/GBK/CGCS2000/basemap troubleshooting paired with `gisknife` |
 | [`gisknife-analysis`](./skills/gisknife-analysis/SKILL.md) | **Spatial analysis & SQL**: ordered joins, metric buffers, overlays, site suitability, terrain/hydrology, flood screening, hotspots, DuckDB Spatial & PostGIS index/query checks |
-| [`gisknife-rs`](./skills/gisknife-rs/SKILL.md) | **Remote sensing**: Sentinel-2 (Baseline 04.00 offset check script), Landsat, Sentinel-1 SAR, STAC, GEE, NDVI/NDWI/NBR/EVI, cloud masks, change detection, accuracy assessment |
+| [`gisknife-rs`](./skills/gisknife-rs/SKILL.md) | **Remote sensing**: zero-account Sentinel-2 Earth Search STAC search & band download scripts (`s2_search.py`/`s2_download.py`/`s2_offset_check.py`), Landsat, SAR, GEE, indices, cloud masks, change detection |
 | [`gisknife-detect`](./skills/gisknife-detect/SKILL.md) | **GeoAI object detection**: buildings, trees, solar panels, greenhouses, cars, ships — GSD feasibility gates, 16-bit stretch, overlap tiling, tile-seam dedup & IoU scoring script |
 | [`gisknife-carto`](./skills/gisknife-carto/SKILL.md) | **Cartography & visual QA**: choropleth normalization & palettes, QGIS Print Layout (300 DPI), MapLibre/Leaflet, editable GeoLibre maps, `gisknife preview` & `gis.taoliapp.com` handoff |
 
@@ -35,7 +35,7 @@ Each skill includes 5 trap-focused regression prompts in `skills/<name>/evals/ev
 
 ## Toolbox
 
-| What you need to do | Commands in npm 0.1.0 |
+| What you need to do | CLI commands |
 |---|---|
 | Look up coordinate systems and reproject points, CSV or GeoJSON | [`crs`](./references/crs.md) |
 | Convert GeoJSON, CSV, KML, GPX and other vector formats | [`convert`](./references/convert-qa.md) |
@@ -49,7 +49,7 @@ GeoPackage, Shapefile, GeoParquet, GeoTIFF inspection and Spatial SQL require `u
 
 ## Try it with three rows
 
-Use Node.js 22.12 or later. The following example runs the [public npm package](https://www.npmjs.com/package/gisknife/v/0.1.0) in an empty directory. `npx` downloads it on the first run. This example needs neither Python nor an API key.
+Use Node.js 22.12 or later. The following example runs the [public npm package](https://www.npmjs.com/package/gisknife) in an empty directory. `npx` downloads it on the first run. This example needs neither Python nor an API key.
 
 ```bash
 cat > survey.csv <<'CSV'
@@ -58,9 +58,9 @@ P1,500000,2500000
 P2,501000,2501000
 P3,,2502000
 CSV
-npx --yes gisknife@0.1.0 crs convert --csv survey.csv --from EPSG:4547 --to WGS84 -o survey-wgs84.csv
-npx --yes gisknife@0.1.0 convert survey-wgs84.csv -o survey.geojson
-npx --yes gisknife@0.1.0 preview survey.geojson -o survey.html
+npx --yes gisknife crs convert --csv survey.csv --from EPSG:4547 --to WGS84 -o survey-wgs84.csv
+npx --yes gisknife convert survey-wgs84.csv -o survey.geojson
+npx --yes gisknife preview survey.geojson -o survey.html
 ```
 
 The first command reports `transformedCount: 2` and `skippedCount: 1`. The incomplete row stays in the CSV with empty output coordinates. `survey.geojson` contains two points, with P1 at `[114, 22.5978229]`. Open `survey.html` to see the layer. The file embeds the features and loads MapLibre and basemap tiles online.
@@ -72,9 +72,9 @@ To use your own CSV, set `--from` to the coordinate system recorded by the data 
 Run these in the same directory, using the `survey.geojson` you just created.
 
 ```bash
-npx --yes gisknife@0.1.0 qa survey.geojson
-npx --yes gisknife@0.1.0 analyze buffer survey.geojson --distance 500 -o buffers.geojson
-npx --yes gisknife@0.1.0 convert buffers.geojson -o buffers.kml
+npx --yes gisknife qa survey.geojson
+npx --yes gisknife analyze buffer survey.geojson --distance 500 -o buffers.geojson
+npx --yes gisknife convert buffers.geojson -o buffers.kml
 ```
 
 The geometry check reports two valid points. The analysis writes one 500 m buffer around each point, and the export puts both polygons in `buffers.kml`.
@@ -82,7 +82,7 @@ The geometry check reports two valid points. The analysis writes one 500 m buffe
 ## Install for regular use
 
 ```bash
-npm install -g gisknife@0.1.0
+npm install -g gisknife
 ```
 
 Run `gisknife --help` to list the commands. CSV and GeoJSON conversion, coordinate transforms, geometry checks, and HTML preview run in Node. GeoPackage, Shapefile, and Spatial SQL use [`uv`](https://docs.astral.sh/uv/) to run a Python engine. The first call can take time to download dependencies. Check whether the engine is ready with `gisknife doctor`.
@@ -95,7 +95,7 @@ npx skills add reed-soul/gisknife --agent codex --skill gisknife --global --copy
 
 ## Try features on the development branch
 
-The npm package is `0.1.0`. `crs recommend`, `doctor` external GIS probes (`qgis_process`/`gdalinfo`/`ogr2ogr`), `roadnet`, editable GeoLibre maps, and DEM tools are available from a build of `master`. See the [0.2.0 candidate notes](docs/release/0.2.0.md) and the [GeoLibre reference](references/geolibre.md). Fetching boundaries or OSM data is Beta and depends on the upstream provider.
+Release `0.2.1` ships `crs recommend`, `doctor` external GIS probes (`qgis_process`/`gdalinfo`/`ogr2ogr`), `roadnet`, editable GeoLibre `map`, and DEM `terrain`. See the [0.2.1 release notes](docs/release/0.2.1.md) and the [GeoLibre reference](references/geolibre.md). Fetching boundaries or OSM data is Beta and depends on the upstream provider.
 
 From a checkout, use Node.js 22.12+ (Node 24 recommended), `pnpm` and `uv` for Python-backed commands.
 
