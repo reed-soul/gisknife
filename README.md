@@ -1,12 +1,39 @@
 # GISKnife
 
-[Website](https://reed-soul.github.io/gisknife/) · [Agent Skills Suite](#agent-skills-suite) · [Toolbox](#toolbox) · [Try the example](#try-it-with-three-rows) · [简体中文](./README.zh-CN.md)
+<p align="center">
+  <a href="https://reed-soul.github.io/gisknife/">
+    <img src="./site/assets/social.png" alt="GISKnife — Local Dual-Engine GIS CLI & 6-Skill GeoAI Suite" width="100%" />
+  </a>
+</p>
 
-GISKnife is an open-source **AI-native GIS Swiss Army knife**: a deterministic dual-engine CLI (`TS + Python/uv`) paired with a **6-skill GIS & GeoAI analyst suite** covering local vector/raster execution, China CRS (`CGCS2000 4547/4526`, `GCJ-02`, `BD-09`), QGIS 3/4, ordered spatial analysis & PostGIS/DuckDB SQL, remote sensing (Sentinel-2/SAR/STAC), GeoAI object detection, and cartography. Commands write local GIS files and return compact JSON summaries so coding agents never blow their context window.
+<p align="center">
+  <a href="https://www.npmjs.com/package/gisknife"><img src="https://img.shields.io/npm/v/gisknife?color=0ea5e9&label=npm" alt="npm version" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-10b981" alt="MIT License" /></a>
+  <a href="https://reed-soul.github.io/gisknife/"><img src="https://img.shields.io/badge/live%20demo-interactive%20CRS%20%26%20GeoAI-6366f1" alt="Live Demo" /></a>
+  <a href="./EVALS.md"><img src="https://img.shields.io/badge/skills-6%20skills%20%C2%B7%2030%20evals-f59e0b" alt="6 Skills · 30 Evals" /></a>
+</p>
+
+[Live Interactive Website](https://reed-soul.github.io/gisknife/) · [Ask Your AI to Install](#just-ask-your-ai-to-install-it) · [Agent Skills Suite](#agent-skills-suite) · [Toolbox](#toolbox) · [Try the Example](#try-it-with-three-rows) · [简体中文](./README.zh-CN.md)
+
+GISKnife is an open-source, **100% local AI-native GIS engine**: a deterministic dual-engine CLI (`Node/TS + Python/uv + DuckDB + WASM`) paired with a **6-skill GIS & GeoAI analyst suite** covering 6,985+ EPSG projections (`UTM`, `NAD83`, `ETRS89`, `BNG`, plus `CGCS2000`/`GCJ-02`/`BD-09`), QGIS 3/4 (Qt6), ordered spatial analysis & PostGIS/DuckDB SQL, zero-account Sentinel-2 STAC remote sensing, GeoAI aerial object detection QA, DEM terrain, SUMO road networks, and cartography.
+
+**Zero cloud uploads. Zero quotas. Works even without QGIS installed.** Commands write real GIS files to local disk and return compact JSON receipts so coding agents never blow their context window.
+
+## Just Ask Your AI to Install It
+
+Don't want to touch the terminal? Copy and paste this into **Claude Code, Antigravity, Codex, Grok Build, or Gemini CLI**:
+
+```text
+Install GISKnife (Node.js/npm CLI + Agent Skills, not Python pip):
+1. Ensure Node.js 24 LTS (22.12+ minimum) is installed.
+2. Run: npx skills add reed-soul/gisknife
+3. Run: npm install -g gisknife
+4. Run: gisknife doctor and report in plain language which local GIS engines are ready.
+```
 
 ## Agent Skills Suite
 
-Install the entire 6-skill suite (works with Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, and any Agent Skills client):
+Or install the full 6-skill suite manually (works with **Claude Code, Antigravity, Codex, Grok Build, Gemini CLI, GitHub Copilot**, and any Agent Skills client):
 
 ```bash
 npx skills add reed-soul/gisknife
@@ -24,7 +51,7 @@ Claude Code plugin marketplace:
 
 | Skill | Use it when |
 |---|---|
-| [`gisknife`](./skills/gisknife/SKILL.md) | **Core CLI engine**: CRS search/recommend/convert (WGS84, UTM, CGCS2000 4547/4526, GCJ-02, BD-09), format convert & QA, DuckDB SQL, HTML preview, GeoLibre maps, DEM terrain, SUMO roadnet |
+| [`gisknife`](./skills/gisknife/SKILL.md) | **Core CLI engine**: 6,985+ EPSG search/recommend/convert (WGS84, UTM, NAD83, ETRS89, BNG, plus CGCS2000/GCJ-02/BD-09), format convert & QA, DuckDB SQL, HTML preview, GeoLibre maps, DEM terrain, SUMO roadnet |
 | [`gisknife-qgis`](./skills/gisknife-qgis/SKILL.md) | **QGIS 3 & 4 (Qt6)**: headless `qgis_process` & `qgis_python.sh` launcher, PyQGIS 3/4 starter template, factual work reports, Qt6/GBK/CGCS2000/basemap troubleshooting paired with `gisknife` |
 | [`gisknife-analysis`](./skills/gisknife-analysis/SKILL.md) | **Spatial analysis & SQL**: ordered joins, metric buffers, overlays, site suitability, terrain/hydrology, flood screening, hotspots, DuckDB Spatial & PostGIS index/query checks |
 | [`gisknife-rs`](./skills/gisknife-rs/SKILL.md) | **Remote sensing**: zero-account Sentinel-2 Earth Search STAC search & band download scripts (`s2_search.py`/`s2_download.py`/`s2_offset_check.py`), Landsat, SAR, GEE, indices, cloud masks, change detection |
@@ -45,25 +72,25 @@ Each skill includes 5 trap-focused regression prompts in `skills/<name>/evals/ev
 | Preview a layer in HTML or draw an area in a browser | [`preview`, `pick`](./references/hitl-ui.md) |
 | Call GIS tools from an MCP client or send a recipe to the web workbench | [`mcp`, `handoff`](./references/hitl-ui.md) |
 
-GeoPackage, Shapefile, GeoParquet, GeoTIFF inspection and Spatial SQL require `uv`. [Build from source](#try-features-on-the-development-branch) for editable GeoLibre maps, DEM slope/aspect/hillshade and SUMO road networks.
+GeoPackage, Shapefile, GeoParquet, GeoTIFF inspection, Spatial SQL, and DEM `terrain` use [`uv`](https://docs.astral.sh/uv/) to run the Python engine automatically. Editable GeoLibre `map`, DEM `terrain`, and SUMO `roadnet` are included in `gisknife@0.2.1`.
 
 ## Try it with three rows
 
-Use Node.js 22.12 or later. The following example runs the [public npm package](https://www.npmjs.com/package/gisknife) in an empty directory. `npx` downloads it on the first run. This example needs neither Python nor an API key.
+Use **Node.js 24 LTS** (22.12+ minimum). The following example runs the [public npm package](https://www.npmjs.com/package/gisknife) in an empty directory (`EPSG:32610` UTM Zone 10N, San Francisco Bay Area). This example needs neither Python nor an API key.
 
 ```bash
 cat > survey.csv <<'CSV'
 id,x,y
-P1,500000,2500000
-P2,501000,2501000
-P3,,2502000
+P1,551000,4181000
+P2,552000,4182000
+P3,,4183000
 CSV
-npx --yes gisknife crs convert --csv survey.csv --from EPSG:4547 --to WGS84 -o survey-wgs84.csv
+npx --yes gisknife crs convert --csv survey.csv --from EPSG:32610 --to WGS84 -o survey-wgs84.csv
 npx --yes gisknife convert survey-wgs84.csv -o survey.geojson
 npx --yes gisknife preview survey.geojson -o survey.html
 ```
 
-The first command reports `transformedCount: 2` and `skippedCount: 1`. The incomplete row stays in the CSV with empty output coordinates. `survey.geojson` contains two points, with P1 at `[114, 22.5978229]`. Open `survey.html` to see the layer. The file embeds the features and loads MapLibre and basemap tiles online.
+The first command reports `transformedCount: 2` and `skippedCount: 1`. The incomplete row stays in the CSV with empty output coordinates. `survey.geojson` contains two points in San Francisco (`[-122.4209, 37.7751]`). Open `survey.html` to see the layer. The file embeds the features and loads MapLibre and basemap tiles online.
 
 To use your own CSV, set `--from` to the coordinate system recorded by the data provider. If your columns have names such as `easting` and `northing`, you can select them explicitly with `--x-col easting --y-col northing`. See the [coordinate conversion reference](./references/crs.md) for accepted inputs.
 
@@ -145,7 +172,7 @@ gisknife fetch boundary "深圳南山区" --level street -o ./nanshan_streets.ge
 gisknife fetch osm --bbox "-122.18,37.41,-122.14,37.44" --layers roads,buildings -o ./palo_alto.geojson
 gisknife fetch osm --place "Silicon Valley" --layers roads --source overture -o ./sv_roads.parquet
 
-# Requires a build of master: export a road network to SUMO plain XML
+# Export an OSM road network to SUMO plain XML
 gisknife roadnet fetch --bbox "-122.18,37.41,-122.14,37.44" -o ./palo.roadnet.json --plain-dir ./palo_sumo
 gisknife roadnet validate ./palo.roadnet.json
 ```

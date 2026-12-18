@@ -1,12 +1,39 @@
 # GISKnife
 
-[中文官网](https://reed-soul.github.io/gisknife/zh.html) · [Agent Skills 套件](#agent-skills-套件) · [功能索引](#gis-工具箱) · [运行样例](#用三行样例试一下) · [English](./README.md)
+<p align="center">
+  <a href="https://reed-soul.github.io/gisknife/zh.html">
+    <img src="./site/assets/social.png" alt="GISKnife — 本地双引擎 GIS CLI 与 6 大 GeoAI Skill 套件" width="100%" />
+  </a>
+</p>
 
-GISKnife 是一把开源 **AI-Native GIS 瑞士军刀**：既有可直接执行的**双引擎 CLI（Node/TS + Python/`uv`）**，又自带覆盖全链路的 **6 大 GIS & GeoAI 专家 Skill 套件**——打通本地坐标纠偏与格式修复（CGCS2000 `4547`/`4526`、`GCJ-02`、`BD-09`）、QGIS 3/4 无头与脚本开发、有序空间分析与 PostGIS/DuckDB SQL、遥感影像（Sentinel-2/SAR/STAC）、GeoAI 影像目标检测与图斑清洗、以及制图出图 QA。所有命令把结果写入本地文件并返回紧凑 JSON 摘要，绝不撑爆 Agent 上下文窗口。
+<p align="center">
+  <a href="https://www.npmjs.com/package/gisknife"><img src="https://img.shields.io/npm/v/gisknife?color=0ea5e9&label=npm" alt="npm version" /></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-10b981" alt="MIT License" /></a>
+  <a href="https://reed-soul.github.io/gisknife/zh.html"><img src="https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BD%93%E9%AA%8C-CRS%20%E8%AF%95%E7%AE%97%20%26%20GeoAI-6366f1" alt="在线体验" /></a>
+  <a href="./EVALS.md"><img src="https://img.shields.io/badge/skills-6%20Skill%20%C2%B7%2030%20Evals-f59e0b" alt="6 Skill · 30 Evals" /></a>
+</p>
+
+[中文交互官网](https://reed-soul.github.io/gisknife/zh.html) · [发给 AI 一键安装](#直接发给-ai-一键安装) · [Agent Skills 套件](#agent-skills-套件) · [功能索引](#gis-工具箱) · [运行样例](#用三行样例试一下) · [English](./README.md)
+
+GISKnife 是一把开源、**100% 本地运行的 AI-Native GIS 引擎**：既有确定性的**双引擎 CLI（Node/TS + Python/`uv` + DuckDB + WASM）**，又配备覆盖全链路的 **6 大 GIS & GeoAI 专家 Skill 套件**——支持 6,985+ 全球 EPSG 投影（UTM、NAD83、ETRS89、BNG 及中国 CGCS2000 `4547`/`4526`、`GCJ-02`、`BD-09`）、QGIS 3/4 (Qt6) 无头批处理、有序空间分析与 PostGIS/DuckDB SQL、免账号 Sentinel-2 STAC 遥感、GeoAI 航拍目标检测质检、DEM 地形、SUMO 路网与制图出图。
+
+**零云端上传 · 零配额限制 · 无需先装 QGIS 也能跑核心功能。** 所有命令将结果写回本地磁盘并仅返回紧凑 JSON 摘要，绝不撑爆 Agent 上下文窗口。
+
+## 直接发给 AI 一键安装
+
+不熟悉命令行或 Node.js？直接把下面这段话复制给 **Claude Code、Antigravity（反重力）、Codex、Grok Build 或 Gemini CLI**：
+
+```text
+帮我在本机安装 GISKnife（Node.js / npm CLI + Agent Skills，非 Python pip）：
+1. 确保本机已安装 Node.js 24 LTS（最低 22.12+）；
+2. 运行 npx skills add reed-soul/gisknife 安装 6 个 GIS & GeoAI Skill；
+3. 运行 npm install -g gisknife 安装全局 CLI；
+4. 运行 gisknife doctor 检查本地 GIS 环境，并用大白话告诉我哪些能力已就绪。
+```
 
 ## Agent Skills 套件
 
-一键安装全套 6 个 GIS & GeoAI Skill（支持 Claude Code、Codex、Cursor、Gemini CLI、GitHub Copilot 等主流编程助手）：
+也可以手动安装全套 6 个 GIS & GeoAI Skill（支持 **Claude Code、Antigravity、Codex、Grok Build、Gemini CLI、GitHub Copilot** 等主流智能体）：
 
 ```bash
 npx skills add reed-soul/gisknife
@@ -45,11 +72,11 @@ Claude Code 插件安装：
 | 导出 HTML 地图，或在浏览器里选一个范围 | [`preview`、`pick`](./references/hitl-ui.md) |
 | 从 MCP 客户端调用 GIS 工具，或生成网页工作台的操作链接 | [`mcp`、`handoff`](./references/hitl-ui.md) |
 
-GeoPackage、Shapefile、GeoParquet、GeoTIFF 元数据查看和空间 SQL 需要 `uv`。可编辑的 GeoLibre 地图、DEM 坡度／坡向／山体阴影和 SUMO 路网可[从源码构建试用](#试用-master-上的新功能)。
+GeoPackage、Shapefile、GeoParquet、GeoTIFF 查看、空间 SQL 和 DEM `terrain` 通过 [`uv`](https://docs.astral.sh/uv/) 自动拉起 Python 引擎。可编辑 GeoLibre `map`、DEM `terrain` 和 SUMO `roadnet` 已包含在 `gisknife@0.2.1` 中。
 
 ## 用三行样例试一下
 
-需要 Node.js 22.12 或以上版本。在空目录里运行下面的命令。`npx` 首次会下载 [npm 公开包](https://www.npmjs.com/package/gisknife)。这个例子不需要 Python 或 API 密钥。
+需要 **Node.js 24 LTS**（最低兼容 22.12+）。在空目录里运行下面的命令，`npx` 首次会下载 [npm 公开包](https://www.npmjs.com/package/gisknife)，不需要 Python 或 API 密钥。
 
 ```bash
 cat > survey.csv <<'CSV'
@@ -145,7 +172,7 @@ gisknife fetch boundary "深圳南山区" --level street -o ./nanshan_streets.ge
 gisknife fetch osm --bbox "-122.18,37.41,-122.14,37.44" --layers roads,buildings -o ./palo_alto.geojson
 gisknife fetch osm --place "Silicon Valley" --layers roads --source overture -o ./sv_roads.parquet
 
-# 需要 master 源码构建：导出供 SUMO 使用的路网
+# 导出供 SUMO 使用的 OSM 交通路网
 gisknife roadnet fetch --bbox "-122.18,37.41,-122.14,37.44" -o ./palo.roadnet.json --plain-dir ./palo_sumo
 gisknife roadnet validate ./palo.roadnet.json
 ```
