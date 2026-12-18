@@ -25,8 +25,8 @@
     <link rel="alternate" type="text/plain" title="LLMs.txt" href="./llms.txt" />
     <link rel="icon" href="./assets/icon.png" type="image/png" />
     <link rel="preload" href="./assets/chivo.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="./style.css?v=0.2.1e" />
-    <script src="./site.js?v=0.2.1e" defer></script>
+    <link rel="stylesheet" href="./style.css?v=0.2.1f" />
+    <script src="./site.js?v=0.2.1f" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -75,10 +75,10 @@
               },
               {
                 "@type": "Question",
-                "name": "Do I need Python or QGIS installed?",
+                "name": "Do I need to know Node.js, Python, or QGIS?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Node.js 22.12+ runs coordinate transforms, CRS recommendations, CSV/GeoJSON/KML/GPX conversion, geometry QA, and HTML preview. Installing uv adds GeoPackage, Shapefile, GeoParquet, DuckDB Spatial SQL, GeoLibre maps, and DEM terrain. QGIS is optional and auto-detected by gisknife doctor."
+                  "text": "No. Most users simply paste the one-sentence setup prompt into Claude Code, Cursor, Codex, or Gemini CLI and let their AI install everything automatically. Under the hood it runs on Node.js 24 LTS (22.12+ supported), with Python (uv) and QGIS optional for heavy rasters, DuckDB SQL, and headless QGIS layouts."
                 }
               }
             ]
@@ -127,12 +127,13 @@
 
             <div class="hero-install" data-hero-install>
               <div class="install-tabs" role="tablist" aria-label="Install method">
-                <button type="button" class="install-tab" role="tab" aria-selected="true" data-install-tab data-cmd="npx skills add reed-soul/gisknife">Agent Skills (All 6)</button>
-                <button type="button" class="install-tab" role="tab" aria-selected="false" data-install-tab data-cmd="npm install -g gisknife">npm CLI</button>
-                <button type="button" class="install-tab" role="tab" aria-selected="false" data-install-tab data-cmd="/plugin marketplace add reed-soul/gisknife">Claude Plugin</button>
+                <button type="button" class="install-tab" role="tab" aria-selected="true" data-install-tab data-prefix="✨" data-cmd="Install GISKnife (reed-soul/gisknife) and run gisknife doctor to set up my local GIS engine.">Ask Your AI</button>
+                <button type="button" class="install-tab" role="tab" aria-selected="false" data-install-tab data-prefix="$" data-cmd="npx skills add reed-soul/gisknife">Skills CLI</button>
+                <button type="button" class="install-tab" role="tab" aria-selected="false" data-install-tab data-prefix=">" data-cmd="/plugin marketplace add reed-soul/gisknife">Claude Plugin</button>
+                <button type="button" class="install-tab" role="tab" aria-selected="false" data-install-tab data-prefix="$" data-cmd="npm install -g gisknife">npm CLI</button>
               </div>
               <div class="cmd-box" data-copy-block>
-                <code><span class="cmd-prefix">$</span><span data-install-code>npx skills add reed-soul/gisknife</span></code>
+                <code><span class="cmd-prefix" data-install-prefix>✨</span><span data-install-code>Install GISKnife (reed-soul/gisknife) and run gisknife doctor to set up my local GIS engine.</span></code>
                 <button type="button" class="copy-btn" data-copy><span>Copy</span></button>
               </div>
             </div>
@@ -885,16 +886,144 @@
       </section>
 
       <!-- ==================== QUICKSTART & INSTALL ==================== -->
-      <section id="install" class="sec wrap reveal" aria-labelledby="install-title">
+      <section id="install" class="sec wrap reveal" aria-labelledby="install-title" data-install-section>
         <div class="sec-head">
           <div>
-            <span class="eyebrow">GET STARTED IN 30 SECONDS</span>
-            <h2 id="install-title">Install locally and run immediately</h2>
+            <span class="eyebrow">GET STARTED IN 30 SECONDS · NO CODING REQUIRED</span>
+            <h2 id="install-title">Just paste one prompt into your AI</h2>
           </div>
-          <p>Node.js 22.12+ runs core local transforms and HTML previews; add <code>uv</code> for GeoPackage, DuckDB SQL, and DEMs.</p>
+          <p>
+            Don't know what Node.js or a CLI is? You don't have to. Paste the setup prompt below into Claude Code, Cursor, Codex, or Gemini CLI—your AI installs everything automatically, and you just talk to it about your map files.
+          </p>
         </div>
 
-        <div class="qs-grid">
+        <div class="install-mode-bar" role="tablist" aria-label="Setup mode">
+          <button type="button" class="install-mode-btn" role="tab" aria-selected="true" data-install-mode-btn="ai">✨ Let Your AI Install It (Recommended)</button>
+          <button type="button" class="install-mode-btn" role="tab" aria-selected="false" data-install-mode-btn="cli">&gt;_ Manual CLI Install (Developers)</button>
+        </div>
+
+        <!-- Mode 1 (Default): AI-First Zero-Jargon Setup + Everyday Prompts -->
+        <div class="qs-ai-grid" data-install-panel="ai">
+          <div class="ai-panel ai-panel-primary">
+            <div class="ai-panel-head">
+              <span class="qs-num">1</span>
+              <h3>Pick your AI tool &amp; paste this setup prompt</h3>
+            </div>
+            <p class="ai-panel-sub">
+              Your AI agent will install the 6 GISKnife skills + local engine, check if Node.js (24 LTS) or Python tools are missing, and confirm when everything is ready.
+            </p>
+
+            <div class="ai-host-pills" role="group" aria-label="Choose your AI assistant">
+              <button
+                type="button"
+                class="ai-host-pill"
+                aria-pressed="true"
+                data-ai-host="claude"
+                data-note="Paste this into <strong>Claude Code</strong> chat (or run <code>/plugin marketplace add reed-soul/gisknife</code> directly)."
+                data-prompt="Please set up GISKnife on my computer: install all 6 Agent Skills from reed-soul/gisknife (npx skills add reed-soul/gisknife) and the local CLI (npm install -g gisknife, installing Node.js 24 LTS first if I don't have Node 22+ yet). Then run gisknife doctor and tell me in plain English what GIS features are ready."
+              >Claude Code</button>
+              <button
+                type="button"
+                class="ai-host-pill"
+                aria-pressed="false"
+                data-ai-host="cursor"
+                data-note="Open <strong>Cursor Agent</strong> (Cmd+I / Ctrl+I) in your project folder and paste this prompt."
+                data-prompt="Please install the GISKnife 6-skill GIS & GeoAI suite from reed-soul/gisknife (npx skills add reed-soul/gisknife) and install the gisknife CLI globally (install Node.js 24 LTS first if missing). Then run gisknife doctor and summarize what local GIS tools are ready for this workspace."
+              >Cursor</button>
+              <button
+                type="button"
+                class="ai-host-pill"
+                aria-pressed="false"
+                data-ai-host="codex"
+                data-note="Paste this directly into <strong>OpenAI Codex</strong> (CLI or Desktop App) and approve the install steps."
+                data-prompt="Install the GISKnife Agent Skills from reed-soul/gisknife (npx skills add reed-soul/gisknife) and the local gisknife CLI (npm install -g gisknife, ensuring Node.js 24 LTS or 22+ is available). Run gisknife doctor and report which GIS capabilities (CRS, GeoPackage, DuckDB, QGIS, Sentinel-2) are ready."
+              >Codex</button>
+              <button
+                type="button"
+                class="ai-host-pill"
+                aria-pressed="false"
+                data-ai-host="gemini"
+                data-note="Paste into <strong>Gemini CLI</strong> (or install the extension directly from <code>https://github.com/reed-soul/gisknife</code>)."
+                data-prompt="Install GISKnife from https://github.com/reed-soul/gisknife (npx skills add reed-soul/gisknife and npm install -g gisknife, installing Node.js 24 LTS first if needed), then run gisknife doctor and let me know when I can start processing maps locally."
+              >Gemini CLI</button>
+              <button
+                type="button"
+                class="ai-host-pill"
+                aria-pressed="false"
+                data-ai-host="any"
+                data-note="Works in <strong>Windsurf, Antigravity, Copilot</strong>, or any AI coding assistant that can run commands."
+                data-prompt="Read https://reed-soul.github.io/gisknife/llms.txt, install the GISKnife 6-skill suite (npx skills add reed-soul/gisknife) and local CLI (npm install -g gisknife, installing Node.js 24 LTS if missing), then run gisknife doctor and confirm my local GIS environment."
+              >Other AI</button>
+            </div>
+
+            <div class="ai-host-note" data-ai-host-note>
+              Paste this into <strong>Claude Code</strong> chat (or run <code>/plugin marketplace add reed-soul/gisknife</code> directly).
+            </div>
+
+            <div class="prompt-box" data-copy-block>
+              <code data-ai-host-prompt>Please set up GISKnife on my computer: install all 6 Agent Skills from reed-soul/gisknife (npx skills add reed-soul/gisknife) and the local CLI (npm install -g gisknife, installing Node.js 24 LTS first if I don't have Node 22+ yet). Then run gisknife doctor and tell me in plain English what GIS features are ready.</code>
+              <div class="prompt-box-foot">
+                <span class="prompt-box-tag">Zero cloud upload · Free MIT open source</span>
+                <button type="button" class="btn btn-primary" style="padding:.48rem .95rem;font-size:.82rem" data-copy><span>Copy Setup Prompt</span></button>
+              </div>
+            </div>
+
+            <p class="ai-reassure">
+              <strong>Never heard of Node.js or Python?</strong> That's totally fine—your AI agent handles the one-time setup on your machine. Everything runs locally on your own files with zero cloud uploads.
+            </p>
+          </div>
+
+          <div class="ai-panel">
+            <div class="ai-panel-head">
+              <span class="qs-num">2</span>
+              <h3>Then just ask in plain English</h3>
+            </div>
+            <p class="ai-panel-sub">
+              Open the folder containing your Shapefiles, GeoJSON, CSVs, or GeoTIFFs and paste any prompt like these:
+            </p>
+
+            <div class="prompt-examples">
+              <div class="prompt-example" data-copy-block>
+                <div class="prompt-ex-top">
+                  <span class="prompt-ex-tag">Clean &amp; Convert</span>
+                  <button type="button" class="ledger-copy" data-copy><span>Copy</span></button>
+                </div>
+                <code class="prompt-ex-text">Inspect parcels.shp, fix any invalid polygons or broken encoding, convert it to GeoPackage, and open an interactive HTML map preview.</code>
+                <div class="prompt-ex-meta">Runs inspect → qa --fix → convert → preview locally</div>
+              </div>
+
+              <div class="prompt-example" data-copy-block>
+                <div class="prompt-ex-top">
+                  <span class="prompt-ex-tag">Metric Buffers &amp; SQL</span>
+                  <button type="button" class="ledger-copy" data-copy><span>Copy</span></button>
+                </div>
+                <code class="prompt-ex-text">Pick the right metric projection for transit_stops.geojson, build 500m buffers in meters, and count how many buildings fall inside each buffer.</code>
+                <div class="prompt-ex-meta">Runs crs recommend → analyze buffer → DuckDB Spatial SQL</div>
+              </div>
+
+              <div class="prompt-example" data-copy-block>
+                <div class="prompt-ex-top">
+                  <span class="prompt-ex-tag">Sentinel-2 · Zero Account</span>
+                  <button type="button" class="ledger-copy" data-copy><span>Copy</span></button>
+                </div>
+                <code class="prompt-ex-text">Find the clearest recent Sentinel-2 image over my study_area.geojson, verify Baseline 04.00 reflectance scaling, calculate NDVI, and export a summary report.</code>
+                <div class="prompt-ex-meta">Runs s2_search.py → s2_download.py → verified NDVI &amp; work_report.md</div>
+              </div>
+
+              <div class="prompt-example" data-copy-block>
+                <div class="prompt-ex-top">
+                  <span class="prompt-ex-tag">Headless QGIS &amp; DEM</span>
+                  <button type="button" class="ledger-copy" data-copy><span>Copy</span></button>
+                </div>
+                <code class="prompt-ex-text">Generate slope and hillshade GeoTIFFs from dem.tif in meters, style them cleanly in headless QGIS, and export a 300 DPI map layout.</code>
+                <div class="prompt-ex-meta">Runs gisknife terrain → qgis_process / PyQGIS 3 &amp; 4</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode 2: Manual CLI Install for Developers -->
+        <div class="qs-grid" data-install-panel="cli" hidden>
           <ol class="qs-steps">
             <li class="qs-step">
               <div class="qs-step-head"><span class="qs-num">1</span><h3>Install the 6-Skill Agent Suite</h3></div>
@@ -906,7 +1035,7 @@
             </li>
             <li class="qs-step">
               <div class="qs-step-head"><span class="qs-num">2</span><h3>Install the local CLI</h3></div>
-              <p>Install the public npm package (<code>0.2.1</code> includes <code>crs recommend</code>, <code>doctor</code> QGIS/GDAL probes, GeoLibre <code>map</code>, DEM <code>terrain</code> &amp; SUMO <code>roadnet</code>).</p>
+              <p>Works on <strong>Node.js 24 LTS</strong> (minimum <code>22.12+</code>). Includes <code>crs recommend</code>, <code>doctor</code> QGIS/GDAL probes, GeoLibre <code>map</code>, DEM <code>terrain</code> &amp; SUMO <code>roadnet</code>.</p>
               <div class="cmd-box" data-copy-block>
                 <code><span class="cmd-prefix">$</span>npm install -g gisknife</code>
                 <button type="button" class="copy-btn" data-copy><span>Copy</span></button>
@@ -914,7 +1043,7 @@
             </li>
             <li class="qs-step">
               <div class="qs-step-head"><span class="qs-num">3</span><h3>Run a local environment check</h3></div>
-              <p>Verifies Node/TS core, Python <code>uv</code> engine, WASM roadnet, and detects installed <code>qgis_process</code> / GDAL.</p>
+              <p>Verifies local core, optional Python <code>uv</code> engine, WASM roadnet, and detects installed <code>qgis_process</code> / GDAL.</p>
               <div class="cmd-box" data-copy-block>
                 <code><span class="cmd-prefix">$</span>gisknife doctor</code>
                 <button type="button" class="copy-btn" data-copy><span>Copy</span></button>
@@ -924,8 +1053,8 @@
 
           <div class="qs-terminal">
             <div class="chrome-title" style="justify-content:space-between;width:100%">
-              <span>Three-row example · Zero Python required</span>
-              <span class="live-pill">Node.js 22.12+</span>
+              <span>Three-line CLI demo · Zero Python required</span>
+              <span class="live-pill">Node 24 LTS (22.12+)</span>
             </div>
             <pre><code><span class="cm"># 1. Reproject survey CSV from UTM 10N (EPSG:32610) → WGS84 (skips missing rows safely)</span>
 <span class="hl">gisknife crs convert</span> --csv survey.csv --from EPSG:32610 --to WGS84 -o survey-wgs84.csv
@@ -967,8 +1096,8 @@
             <p>Built-in support for 6,985+ EPSG definitions including WGS84, Web Mercator, global UTM zones, US NAD83 / Conus Albers, Europe ETRS89 / Lambert-93, UK British National Grid, Japan JGD2011, Australia GDA2020—plus China CGCS2000 3-degree zones, <code>GCJ-02</code>/<code>BD-09</code> transforms, and legacy Shapefile encoding recovery.</p>
           </details>
           <details class="faq-item">
-            <summary>Do I need Python or QGIS installed?</summary>
-            <p>Not for core tasks: Node.js 22.12+ handles CRS transforms, projection recommendations, CSV/GeoJSON/KML/GPX conversion, QA, and HTML previews. Adding <code>uv</code> enables GPKG/SHP/GeoParquet/DuckDB SQL/GeoLibre/DEM; QGIS is optional and auto-detected by <code>gisknife doctor</code>.</p>
+            <summary>Do I need to know Node.js, Python, or QGIS?</summary>
+            <p>Not at all. Paste the one-sentence setup prompt above into Claude Code, Cursor, Codex, or Gemini CLI and let your AI install everything for you. Under the hood the CLI runs on <strong>Node.js 24 LTS</strong> (minimum <code>22.12+</code>); Python (<code>uv</code>) and QGIS are optional for GPKG/SHP/DuckDB/DEM/layouts and are auto-detected by <code>gisknife doctor</code>.</p>
           </details>
           <details class="faq-item">
             <summary>What can online fetching and SUMO roadnet return?</summary>

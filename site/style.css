@@ -762,6 +762,88 @@ code, pre { font-family: var(--mono); }
 .no-tag { color: var(--ink-muted); }
 
 /* ==================== QUICKSTART & INSTALL ==================== */
+.install-mode-bar {
+  display: inline-flex; flex-wrap: wrap; gap: .35rem; padding: .3rem; margin-bottom: 1.35rem;
+  border-radius: 12px; background: rgba(5, 10, 8, 0.78); border: 1px solid var(--line);
+}
+.install-mode-btn {
+  padding: .52rem 1rem; border-radius: 9px; font-size: .88rem; font-weight: 600;
+  background: transparent; color: var(--ink-soft); border: 1px solid transparent; transition: all .18s;
+}
+.install-mode-btn:hover { color: var(--ink); }
+.install-mode-btn[aria-selected='true'] {
+  background: rgba(184, 242, 77, 0.14); color: var(--lime); border-color: rgba(184, 242, 77, 0.35);
+}
+
+.qs-ai-grid {
+  display: grid; grid-template-columns: minmax(0, .96fr) minmax(0, 1.04fr); gap: 1.35rem; align-items: stretch;
+}
+.ai-panel {
+  border-radius: var(--radius-lg); background: var(--bg-card); border: 1px solid var(--line);
+  padding: clamp(1.15rem, 2.2vw, 1.55rem); display: flex; flex-direction: column; gap: 1rem;
+}
+.ai-panel-primary {
+  background: linear-gradient(155deg, rgba(184, 242, 77, 0.065), rgba(10, 18, 15, 0.92) 48%);
+  border-color: rgba(184, 242, 77, 0.28);
+}
+.ai-panel-head { display: flex; align-items: center; gap: .65rem; }
+.ai-panel-head h3 { font-size: 1.08rem; font-weight: 650; }
+.ai-panel-sub { font-size: .88rem; color: var(--ink-soft); line-height: 1.55; }
+
+.ai-host-pills { display: flex; flex-wrap: wrap; gap: .4rem; }
+.ai-host-pill {
+  padding: .34rem .72rem; border-radius: 999px; font: .76rem var(--mono);
+  border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); color: var(--ink-soft);
+  transition: all .16s;
+}
+.ai-host-pill:hover { color: var(--ink); border-color: var(--line-strong); }
+.ai-host-pill[aria-pressed='true'] {
+  background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.45); color: #e0f5ff;
+}
+.ai-host-note {
+  font-size: .83rem; color: var(--ink-soft); padding: .55rem .78rem; border-radius: 9px;
+  background: rgba(56, 189, 248, 0.07); border: 1px solid rgba(56, 189, 248, 0.2);
+}
+.ai-host-note code { color: #d8f5a2; font-size: .84em; }
+
+.prompt-box {
+  position: relative; border-radius: 12px; background: #050a08;
+  border: 1px solid rgba(184, 242, 77, 0.28); padding: 1rem 1.05rem;
+  display: flex; flex-direction: column; gap: .85rem;
+}
+.prompt-box code {
+  display: block; font: .86rem/1.62 var(--sans); color: #eef7f1; white-space: pre-wrap;
+}
+.prompt-box-foot {
+  display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap;
+  padding-top: .7rem; border-top: 1px solid var(--line);
+}
+.prompt-box-tag { font: .74rem var(--mono); color: var(--ink-muted); }
+.ai-reassure {
+  margin-top: auto; font-size: .82rem; color: var(--ink-muted); line-height: 1.55;
+  padding-top: .65rem; border-top: 1px solid var(--line);
+}
+.ai-reassure strong { color: var(--ink-soft); font-weight: 600; }
+
+.prompt-examples { display: grid; gap: .68rem; }
+.prompt-example {
+  padding: .85rem .95rem; border-radius: 11px; background: rgba(5, 10, 8, 0.72);
+  border: 1px solid var(--line); transition: border-color .18s;
+}
+.prompt-example:hover { border-color: var(--line-strong); }
+.prompt-ex-top {
+  display: flex; align-items: center; justify-content: space-between; gap: .6rem; margin-bottom: .42rem;
+}
+.prompt-ex-tag {
+  font: .7rem var(--mono); letter-spacing: .04em; text-transform: uppercase;
+  padding: .16rem .5rem; border-radius: 5px; color: var(--lime);
+  background: rgba(184, 242, 77, 0.1); border: 1px solid rgba(184, 242, 77, 0.25);
+}
+.prompt-ex-text {
+  display: block; font: .88rem/1.52 var(--sans); color: var(--ink);
+}
+.prompt-ex-meta { font: .74rem var(--mono); color: var(--ink-muted); margin-top: .42rem; }
+
 .qs-grid {
   display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); gap: 1.5rem; align-items: start;
 }
@@ -832,7 +914,7 @@ code, pre { font-family: var(--mono); }
 
 /* ==================== RESPONSIVE ==================== */
 @media (max-width: 66rem) {
-  .hero-grid, .compare-shell, .qs-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-grid, .compare-shell, .qs-grid, .qs-ai-grid { grid-template-columns: minmax(0, 1fr); }
   .bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ledger-row { grid-template-columns: minmax(0, 1fr); gap: .55rem; }
   .ledger-id { flex-direction: row; align-items: center; }

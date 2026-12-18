@@ -9,7 +9,9 @@ for (const block of document.querySelectorAll('[data-copy-block]')) {
   let reset
   button.addEventListener('click', async () => {
     clearTimeout(reset)
-    const text = (command.dataset.copyText || command.textContent || '').trim()
+    const clone = command.cloneNode(true)
+    clone.querySelectorAll('.cmd-prefix').forEach(el => el.remove())
+    const text = (command.dataset.copyText || clone.textContent || '').trim()
     try {
       await navigator.clipboard.writeText(text)
       label.textContent = document.body.dataset.copied || 'Copied'
@@ -34,12 +36,43 @@ const heroInstall = document.querySelector('[data-hero-install]')
 if (heroInstall) {
   const tabs = heroInstall.querySelectorAll('[data-install-tab]')
   const codeEl = heroInstall.querySelector('[data-install-code]')
+  const prefixEl = heroInstall.querySelector('[data-install-prefix]')
   tabs.forEach(tab => {
     tab.addEventListener('click', () => {
       tabs.forEach(t => t.setAttribute('aria-selected', String(t === tab)))
       if (codeEl && tab.dataset.cmd) {
         codeEl.textContent = tab.dataset.cmd
       }
+      if (prefixEl) {
+        prefixEl.textContent = tab.dataset.prefix || '$'
+      }
+    })
+  })
+}
+
+/* ==================== AI-FIRST INSTALL SECTION SWITCHER ==================== */
+const installSection = document.querySelector('[data-install-section]')
+if (installSection) {
+  const modeBtns = installSection.querySelectorAll('[data-install-mode-btn]')
+  const modePanels = installSection.querySelectorAll('[data-install-panel]')
+  modeBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.installModeBtn
+      modeBtns.forEach(b => b.setAttribute('aria-selected', String(b === btn)))
+      modePanels.forEach(p => {
+        p.hidden = p.dataset.installPanel !== target
+      })
+    })
+  })
+
+  const hostBtns = installSection.querySelectorAll('[data-ai-host]')
+  const hostNote = installSection.querySelector('[data-ai-host-note]')
+  const hostPrompt = installSection.querySelector('[data-ai-host-prompt]')
+  hostBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      hostBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)))
+      if (hostNote && btn.dataset.note) hostNote.innerHTML = btn.dataset.note
+      if (hostPrompt && btn.dataset.prompt) hostPrompt.textContent = btn.dataset.prompt
     })
   })
 }
