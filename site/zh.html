@@ -25,8 +25,8 @@
     <link rel="alternate" type="text/plain" title="LLMs.txt" href="./llms.txt" />
     <link rel="icon" href="./assets/icon.png" type="image/png" />
     <link rel="preload" href="./assets/chivo.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="./style.css" />
-    <script src="./site.js" defer></script>
+    <link rel="stylesheet" href="./style.css?v=0.2.1d" />
+    <script src="./site.js?v=0.2.1d" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -663,123 +663,96 @@
           </p>
         </div>
 
-        <div data-cmd-filter>
-          <div class="filter-row" role="group" aria-label="按类别筛选命令">
-            <button type="button" class="filter-pill" aria-pressed="true" data-cat-btn="crs-io">坐标与格式 (5)</button>
-            <button type="button" class="filter-pill" aria-pressed="false" data-cat-btn="analysis">分析与 SQL (3)</button>
-            <button type="button" class="filter-pill" aria-pressed="false" data-cat-btn="rs-dem">遥感与地形 (2)</button>
-            <button type="button" class="filter-pill" aria-pressed="false" data-cat-btn="fetch-road">取数与路网 (2)</button>
-            <button type="button" class="filter-pill" aria-pressed="false" data-cat-btn="ui-agent">可视化与协议 (3)</button>
-            <button type="button" class="filter-pill" aria-pressed="false" data-cat-btn="all">展开全部 (15)</button>
+        <div class="ledger-shell" data-cmd-filter>
+          <div class="ledger-head">
+            <div class="filter-row" role="group" aria-label="按类别筛选命令">
+              <button type="button" class="filter-pill" aria-pressed="true" data-cat-btn="crs-io">坐标与格式 (5)</button>
+              <button type="button" class="filter-pill" aria-pressed="false" data-cat-btn="analysis">分析与 SQL (3)</button>
+              <button type="button" class="filter-pill" aria-pressed="false" data-cat-btn="rs-dem">遥感与地形 (2)</button>
+              <button type="button" class="filter-pill" aria-pressed="false" data-cat-btn="fetch-road">取数与路网 (2)</button>
+              <button type="button" class="filter-pill" aria-pressed="false" data-cat-btn="ui-agent">可视化与协议 (3)</button>
+              <button type="button" class="filter-pill" aria-pressed="false" data-cat-btn="all">展开全部 (15)</button>
+            </div>
+            <span class="ledger-count" data-ledger-count>显示 5 / 15 项</span>
           </div>
 
-          <div class="cmd-grid">
-            <div class="cmd-card" data-cat="crs-io">
-              <div>
-                <div class="cmd-card-top"><span class="cmd-name">crs convert / search</span><span class="eng-tag eng-ts">Node 零依赖</span></div>
-                <p>单点、DMS、WKT、CSV 批量重写与 GeoJSON 重投影；自动嗅探 CGCS2000 4547/4526 带号混用与 XY 轴序颠倒，支持 GCJ-02/BD-09。</p>
-              </div>
-              <div class="cmd-snippet">gisknife crs convert --csv a.csv --from 4547 --to 84 -o out.csv</div>
-            </div>
-            <div class="cmd-card" data-cat="crs-io">
-              <div>
-                <div class="cmd-card-top"><span class="cmd-name">crs recommend</span><span class="eng-tag eng-ts">Node · 0.2.1</span></div>
-                <p>输入任意经纬度或 GeoJSON，推荐最优 UTM 与中国 CGCS2000 3度带 EPSG，并直接拦截 4326/3857/GCJ-02 误量算。</p>
-              </div>
-              <div class="cmd-snippet">gisknife crs recommend "114.05,22.54" --check EPSG:4326</div>
-            </div>
-            <div class="cmd-card" data-cat="crs-io">
-              <div>
-                <div class="cmd-card-top"><span class="cmd-name">convert</span><span class="eng-tag eng-uv">TS + uv</span></div>
-                <p>GeoJSON、CSV、KML、GPX、WKT、TopoJSON 极速互转；装 <code>uv</code> 解锁 SHP（自动修 GBK <code>.cpg</code>）、GPKG、GeoParquet、FGB 与 DXF。</p>
-              </div>
-              <div class="cmd-snippet">gisknife convert legacy_gbk.shp -o clean_utf8.gpkg</div>
-            </div>
-            <div class="cmd-card" data-cat="crs-io">
-              <div>
-                <div class="cmd-card-top"><span class="cmd-name">inspect</span><span class="eng-tag eng-uv">TS + uv</span></div>
-                <p>零爆上下文体检：秒读矢量 CRS、范围、要素数、几何类型与样例属性；配 <code>uv</code> 支持 GeoTIFF 分辨率/波段/NoData 体检。</p>
-              </div>
-              <div class="cmd-snippet">gisknife inspect ./dem.tif</div>
-            </div>
-            <div class="cmd-card" data-cat="crs-io">
-              <div>
-                <div class="cmd-card-top"><span class="cmd-name">qa --fix</span><span class="eng-tag eng-uv">TS + uv</span></div>
-                <p>检测自相交、未闭合环、空几何、退化多边形并一键修复（<code>make_valid</code>），杜绝叠加分析中途崩溃。</p>
-              </div>
-              <div class="cmd-snippet">gisknife qa ./parcels.geojson --fix -o ./clean.geojson</div>
-            </div>
-            <div class="cmd-card" data-cat="analysis">
-              <div>
-                <div class="cmd-card-top"><span class="cmd-name">analyze</span><span class="eng-tag eng-uv">Turf + GeoPandas</span></div>
-                <p>按米安全缓冲、量测面积/长度、裁剪、求交、差集、融合、空间连接与六边形/方形渔网生成，自动米制投影防失真。</p>
-              </div>
-              <div class="cmd-snippet">gisknife analyze buffer sites.geojson --distance 500 -o buf.geojson</div>
-            </div>
-            <div class="cmd-card" data-cat="analysis">
-              <div>
-                <div class="cmd-card-top"><span class="cmd-name">sql</span><span class="eng-tag eng-uv">DuckDB Spatial</span></div>
-                <p>直接用标准空间 SQL 查询本地 GeoJSON/GPKG/SHP/GeoParquet 及远程 Overture S3 数据，支持 <code>ST_Area_Spheroid</code>。</p>
-              </div>
-              <div class="cmd-snippet">gisknife sql "SELECT name, ST_Area_Spheroid(geom) FROM ST_Read('a.gpkg')"</div>
-            </div>
-            <div class="cmd-card" data-cat="analysis">
-              <div>
-                <div class="cmd-card-top"><span class="cmd-name">doctor</span><span class="eng-tag eng-ts">Node · 0.2.1</span></div>
-                <p>一键诊断 TS 内核、Python <code>uv</code>、GeoLibre、WASM 路网，以及本机已安装的 <code>qgis_process</code> / <code>gdalinfo</code> / <code>ogr2ogr</code>。</p>
-              </div>
-              <div class="cmd-snippet">gisknife doctor</div>
-            </div>
-            <div class="cmd-card" data-cat="rs-dem">
-              <div>
-                <div class="cmd-card-top"><span class="cmd-name">terrain</span><span class="eng-tag eng-uv">GeoLibre · uv</span></div>
-                <p>从米制投影 DEM GeoTIFF 一键生成坡度（slope）、坡向（aspect）与山体阴影（hillshade）栅格，直接用于地形分析与出图。</p>
-              </div>
-              <div class="cmd-snippet">gisknife terrain hillshade ./dem_4547.tif -o ./hillshade.tif</div>
-            </div>
-            <div class="cmd-card" data-cat="rs-dem">
-              <div>
-                <div class="cmd-card-top"><span class="cmd-name">s2_search / download</span><span class="eng-tag eng-proto">STAC 零账号</span></div>
-                <p>免注册查询公开 Earth Search Sentinel-2 L2A 影像，自动判定 Baseline 04.00 偏移公式，支持按波段/范围 HTTP Range 裁剪下载。</p>
-              </div>
-              <div class="cmd-snippet">python3 skills/gisknife-rs/scripts/s2_search.py --bbox ... --max-clouds 15</div>
-            </div>
-            <div class="cmd-card" data-cat="fetch-road">
-              <div>
-                <div class="cmd-card-top"><span class="cmd-name">fetch (Beta)</span><span class="eng-tag eng-uv">Multi-Source</span></div>
-                <p>多源拉取全球/中国行政区与街道边界（含重名消歧）、OpenStreetMap 建筑/路网与 Overture Parquet，强制标注来源与合规信息。</p>
-              </div>
-              <div class="cmd-snippet">gisknife fetch boundary "深圳南山区" --level street -o nanshan.geojson</div>
-            </div>
-            <div class="cmd-card" data-cat="fetch-road">
-              <div>
-                <div class="cmd-card-top"><span class="cmd-name">roadnet (Beta)</span><span class="eng-tag eng-wasm">WASM · SUMO</span></div>
-                <p>自托管 <code>roadnet-core</code> WASM 交通路网引擎：解析信号灯与禁转关系、拓扑校验并导出 SUMO plain XML 仿真路网。</p>
-              </div>
-              <div class="cmd-snippet">gisknife roadnet fetch --bbox "-122.18,37.41,-122.14,37.44" --plain-dir ./sumo</div>
-            </div>
-            <div class="cmd-card" data-cat="ui-agent">
-              <div>
-                <div class="cmd-card-top"><span class="cmd-name">preview / map</span><span class="eng-tag eng-ts">MapLibre · GeoLibre</span></div>
-                <p><code>preview</code> 一键吐出内嵌数据的防 XSS 单文件 HTML 交互预览图；<code>map</code> 生成可编辑分层设色 GeoLibre 项目 JSON。</p>
-              </div>
-              <div class="cmd-snippet">gisknife preview ./parcels.geojson -o ./preview.html --open</div>
-            </div>
-            <div class="cmd-card" data-cat="ui-agent">
-              <div>
-                <div class="cmd-card-top"><span class="cmd-name">pick</span><span class="eng-tag eng-ts">HITL 框选器</span></div>
-                <p>拉起本地临时浏览器地图，让用户手动画 BBox 或多边形选区并直接回传 GeoJSON 给 Agent，解决模糊地名消歧。</p>
-              </div>
-              <div class="cmd-snippet">gisknife pick -o ./study_area.geojson</div>
-            </div>
-            <div class="cmd-card" data-cat="ui-agent">
-              <div>
-                <div class="cmd-card-top"><span class="cmd-name">mcp / handoff</span><span class="eng-tag eng-proto">MCP · A2UI · WebMCP</span></div>
-                <p>启动本地 stdio MCP 服务（含 15 工具 + <code>ui://</code> 交互小组件），或生成 <code>#wf=</code> 链接将本地流程交接给 <code>gis.taoliapp.com</code> 工作台。</p>
-              </div>
-              <div class="cmd-snippet">gisknife mcp</div>
-            </div>
-          </div>
+          <ul class="ledger-list">
+            <li class="ledger-row" data-cat="crs-io">
+              <div class="ledger-id"><span class="cmd-name">crs convert / search</span><span class="eng-tag eng-ts">Node 零依赖</span></div>
+              <p class="ledger-desc">单点、DMS、WKT、CSV 批量重写与 GeoJSON 重投影；自动嗅探 CGCS2000 4547/4526 带号混用与 XY 轴序颠倒，支持 GCJ-02/BD-09。</p>
+              <div class="ledger-cmd" data-copy-block><code>gisknife crs convert --csv a.csv --from 4547 --to 84 -o out.csv</code><button type="button" class="ledger-copy" data-copy><span>复制</span></button></div>
+            </li>
+            <li class="ledger-row" data-cat="crs-io">
+              <div class="ledger-id"><span class="cmd-name">crs recommend</span><span class="eng-tag eng-ts">Node · 0.2.1</span></div>
+              <p class="ledger-desc">输入任意经纬度或 GeoJSON，自动推荐最优 UTM 与中国 CGCS2000 3度带 EPSG，并拦截 4326/3857/GCJ-02 误量算。</p>
+              <div class="ledger-cmd" data-copy-block><code>gisknife crs recommend "114.05,22.54" --check EPSG:4326</code><button type="button" class="ledger-copy" data-copy><span>复制</span></button></div>
+            </li>
+            <li class="ledger-row" data-cat="crs-io">
+              <div class="ledger-id"><span class="cmd-name">convert</span><span class="eng-tag eng-uv">TS + uv</span></div>
+              <p class="ledger-desc">GeoJSON、CSV、KML、GPX、WKT、TopoJSON 极速互转；装 <code>uv</code> 解锁 SHP（自动修 GBK <code>.cpg</code>）、GPKG、GeoParquet、FGB 与 DXF。</p>
+              <div class="ledger-cmd" data-copy-block><code>gisknife convert legacy_gbk.shp -o clean_utf8.gpkg</code><button type="button" class="ledger-copy" data-copy><span>复制</span></button></div>
+            </li>
+            <li class="ledger-row" data-cat="crs-io">
+              <div class="ledger-id"><span class="cmd-name">inspect</span><span class="eng-tag eng-uv">TS + uv</span></div>
+              <p class="ledger-desc">零爆上下文体检：秒读矢量 CRS、范围、要素数、几何类型与样例属性；配 <code>uv</code> 支持 GeoTIFF 分辨率/波段/NoData 体检。</p>
+              <div class="ledger-cmd" data-copy-block><code>gisknife inspect ./dem.tif</code><button type="button" class="ledger-copy" data-copy><span>复制</span></button></div>
+            </li>
+            <li class="ledger-row" data-cat="crs-io">
+              <div class="ledger-id"><span class="cmd-name">qa --fix</span><span class="eng-tag eng-uv">TS + uv</span></div>
+              <p class="ledger-desc">检测自相交、未闭合环、空几何、退化多边形并一键修复（<code>make_valid</code>），杜绝叠加分析中途崩溃。</p>
+              <div class="ledger-cmd" data-copy-block><code>gisknife qa ./parcels.geojson --fix -o ./clean.geojson</code><button type="button" class="ledger-copy" data-copy><span>复制</span></button></div>
+            </li>
+            <li class="ledger-row" data-cat="analysis">
+              <div class="ledger-id"><span class="cmd-name">analyze</span><span class="eng-tag eng-uv">Turf + GeoPandas</span></div>
+              <p class="ledger-desc">按米安全缓冲、量测面积/长度、裁剪、求交、差集、融合、空间连接与六边形/方形渔网生成，自动米制投影防失真。</p>
+              <div class="ledger-cmd" data-copy-block><code>gisknife analyze buffer sites.geojson --distance 500 -o buf.geojson</code><button type="button" class="ledger-copy" data-copy><span>复制</span></button></div>
+            </li>
+            <li class="ledger-row" data-cat="analysis">
+              <div class="ledger-id"><span class="cmd-name">sql</span><span class="eng-tag eng-uv">DuckDB Spatial</span></div>
+              <p class="ledger-desc">直接用标准空间 SQL 查询本地 GeoJSON/GPKG/SHP/GeoParquet 及远程 Overture S3 数据，支持 <code>ST_Area_Spheroid</code>。</p>
+              <div class="ledger-cmd" data-copy-block><code>gisknife sql "SELECT name, ST_Area_Spheroid(geom) FROM ST_Read('a.gpkg')"</code><button type="button" class="ledger-copy" data-copy><span>复制</span></button></div>
+            </li>
+            <li class="ledger-row" data-cat="analysis">
+              <div class="ledger-id"><span class="cmd-name">doctor</span><span class="eng-tag eng-ts">Node · 0.2.1</span></div>
+              <p class="ledger-desc">一键诊断 TS 内核、Python <code>uv</code>、GeoLibre、WASM 路网，以及本机已安装的 <code>qgis_process</code> / <code>gdalinfo</code> / <code>ogr2ogr</code>。</p>
+              <div class="ledger-cmd" data-copy-block><code>gisknife doctor</code><button type="button" class="ledger-copy" data-copy><span>复制</span></button></div>
+            </li>
+            <li class="ledger-row" data-cat="rs-dem">
+              <div class="ledger-id"><span class="cmd-name">terrain</span><span class="eng-tag eng-uv">GeoLibre · uv</span></div>
+              <p class="ledger-desc">从米制投影 DEM GeoTIFF 一键生成坡度（slope）、坡向（aspect）与山体阴影（hillshade）栅格，直接用于地形分析与出图。</p>
+              <div class="ledger-cmd" data-copy-block><code>gisknife terrain hillshade ./dem_4547.tif -o ./hillshade.tif</code><button type="button" class="ledger-copy" data-copy><span>复制</span></button></div>
+            </li>
+            <li class="ledger-row" data-cat="rs-dem">
+              <div class="ledger-id"><span class="cmd-name">s2_search / download</span><span class="eng-tag eng-proto">STAC 零账号</span></div>
+              <p class="ledger-desc">免注册查询公开 Earth Search Sentinel-2 L2A 影像，自动判定 Baseline 04.00 偏移公式，支持按波段/范围 HTTP Range 裁剪下载。</p>
+              <div class="ledger-cmd" data-copy-block><code>python3 s2_search.py --bbox 113.85 22.45 114.15 22.65 --max-clouds 15</code><button type="button" class="ledger-copy" data-copy><span>复制</span></button></div>
+            </li>
+            <li class="ledger-row" data-cat="fetch-road">
+              <div class="ledger-id"><span class="cmd-name">fetch (Beta)</span><span class="eng-tag eng-uv">Multi-Source</span></div>
+              <p class="ledger-desc">多源拉取全球/中国行政区与街道边界（含重名消歧）、OpenStreetMap 建筑/路网与 Overture Parquet，强制标注来源与合规信息。</p>
+              <div class="ledger-cmd" data-copy-block><code>gisknife fetch boundary "深圳南山区" --level street -o nanshan.geojson</code><button type="button" class="ledger-copy" data-copy><span>复制</span></button></div>
+            </li>
+            <li class="ledger-row" data-cat="fetch-road">
+              <div class="ledger-id"><span class="cmd-name">roadnet (Beta)</span><span class="eng-tag eng-wasm">WASM · SUMO</span></div>
+              <p class="ledger-desc">自托管 <code>roadnet-core</code> WASM 交通路网引擎：解析信号灯与禁转关系、拓扑校验并导出 SUMO plain XML 仿真路网。</p>
+              <div class="ledger-cmd" data-copy-block><code>gisknife roadnet fetch --bbox "-122.18,37.41,-122.14,37.44" --plain-dir ./sumo</code><button type="button" class="ledger-copy" data-copy><span>复制</span></button></div>
+            </li>
+            <li class="ledger-row" data-cat="ui-agent">
+              <div class="ledger-id"><span class="cmd-name">preview / map</span><span class="eng-tag eng-ts">MapLibre · GeoLibre</span></div>
+              <p class="ledger-desc"><code>preview</code> 一键吐出内嵌数据的防 XSS 单文件 HTML 交互预览图；<code>map</code> 生成可编辑分层设色 GeoLibre 项目 JSON。</p>
+              <div class="ledger-cmd" data-copy-block><code>gisknife preview ./parcels.geojson -o ./preview.html --open</code><button type="button" class="ledger-copy" data-copy><span>复制</span></button></div>
+            </li>
+            <li class="ledger-row" data-cat="ui-agent">
+              <div class="ledger-id"><span class="cmd-name">pick</span><span class="eng-tag eng-ts">HITL 框选器</span></div>
+              <p class="ledger-desc">拉起本地临时浏览器地图，让用户手动画 BBox 或多边形选区并直接回传 GeoJSON 给 Agent，解决模糊地名消歧。</p>
+              <div class="ledger-cmd" data-copy-block><code>gisknife pick -o ./study_area.geojson</code><button type="button" class="ledger-copy" data-copy><span>复制</span></button></div>
+            </li>
+            <li class="ledger-row" data-cat="ui-agent">
+              <div class="ledger-id"><span class="cmd-name">mcp / handoff</span><span class="eng-tag eng-proto">MCP · A2UI · WebMCP</span></div>
+              <p class="ledger-desc">启动本地 stdio MCP 服务（含 15 工具 + <code>ui://</code> 交互小组件），或生成 <code>#wf=</code> 链接将本地流程交接给 <code>gis.taoliapp.com</code> 工作台。</p>
+              <div class="ledger-cmd" data-copy-block><code>gisknife mcp</code><button type="button" class="ledger-copy" data-copy><span>复制</span></button></div>
+            </li>
+          </ul>
         </div>
       </section>
 

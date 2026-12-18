@@ -289,20 +289,20 @@ if (pg) {
     }
 
     if (srcCrs === 'EPSG:4326') {
+      alertEl.className = 'pg-alert pg-alert-ok'
+      alertEl.textContent = isZh
+        ? `✓ 坐标有效（WGS84 经纬度）。上方已为你推荐对应米制投影——需要计算面积、距离或缓冲区时直接切换到 ${utm.code}${inCn ? ` 或 ${cnVal.textContent.split(' / ')[0]}` : ''} 即可。`
+        : `✓ Valid WGS84 coordinates. Metric projections are recommended above—switch to ${utm.code}${inCn ? ` or ${cnVal.textContent.split(' / ')[0]}` : ''} when computing areas, distances, or buffers.`
+    } else if (srcCrs === 'EPSG:3857') {
       alertEl.className = 'pg-alert pg-alert-info'
       alertEl.textContent = isZh
-        ? `💡 专家建议：WGS84 经纬度适合数据存储与全球定位；如果你要计算面积、距离或做缓冲区，请先投影到 ${utm.code}${inCn ? ` 或中国测绘 ${cnVal.textContent.split(' / ')[0]}` : ''}（避免按“度”算错）。`
-        : `💡 Projection tip: WGS84 (degrees) is great for storage & GPS; reproject to ${utm.code}${inCn ? ` or ${cnVal.textContent.split(' / ')[0]}` : ''} before measuring areas, distances, or buffers.`
-    } else if (srcCrs === 'EPSG:3857') {
-      alertEl.className = 'pg-alert pg-alert-warn'
-      alertEl.textContent = isZh
-        ? `💡 专家建议：EPSG:3857（Web 墨卡托）适合网页瓦片展示，但在中高纬度面积误差超过 70%——做精准量算请先转到 ${utm.code}。`
-        : `💡 Projection tip: EPSG:3857 (Web Mercator) is for web tiles only and distorts area away from the equator—switch to ${utm.code} for measurements.`
+        ? `ℹ Web 墨卡托（EPSG:3857）适合地图瓦片展示；需要精准计算面积或距离时，请切换为上方推荐的 ${utm.code}。`
+        : `ℹ Web Mercator (EPSG:3857) is ideal for map tiles; use ${utm.code} above for accurate area and distance math.`
     } else {
-      alertEl.className = 'pg-alert pg-alert-warn'
+      alertEl.className = 'pg-alert pg-alert-ok'
       alertEl.textContent = isZh
-        ? `💡 纠偏完成：${srcCrs} 含国内 50–700m 非线性偏移，已在下方自动反算为 WGS84 坐标；如需量算请继续投影到 ${utm.code}${inCn ? ` 或 ${cnVal.textContent.split(' / ')[0]}` : ''}。`
-        : `💡 Offset converted: ${srcCrs} carries a 50–700m nonlinear China offset. Converted to WGS84 below; project to ${utm.code}${inCn ? ` or ${cnVal.textContent.split(' / ')[0]}` : ''} for metric math.`
+        ? `✓ 已完成 ${srcCrs} 偏移反算（WGS84 结果见上方右侧卡片）。如需做面积或缓冲区分析，可继续投影到 ${utm.code}${inCn ? ` 或 ${cnVal.textContent.split(' / ')[0]}` : ''}。`
+        : `✓ ${srcCrs} offset converted to WGS84 (shown above). Project to ${utm.code}${inCn ? ` or ${cnVal.textContent.split(' / ')[0]}` : ''} for metric analysis.`
     }
 
     const cliCmd =
@@ -329,12 +329,20 @@ if (pg) {
 const cmdFilter = document.querySelector('[data-cmd-filter]')
 if (cmdFilter) {
   const pills = cmdFilter.querySelectorAll('[data-cat-btn]')
-  const cards = cmdFilter.querySelectorAll('[data-cat]')
+  const rows = cmdFilter.querySelectorAll('[data-cat]')
+  const countEl = cmdFilter.querySelector('[data-ledger-count]')
+  const isZh = document.documentElement.lang.startsWith('zh')
   function applyCat(cat) {
+    let shown = 0
     pills.forEach(p => p.setAttribute('aria-pressed', String(p.dataset.catBtn === cat)))
-    cards.forEach(card => {
-      card.hidden = cat !== 'all' && card.dataset.cat !== cat
+    rows.forEach(row => {
+      const visible = cat === 'all' || row.dataset.cat === cat
+      row.hidden = !visible
+      if (visible) shown += 1
     })
+    if (countEl) {
+      countEl.textContent = isZh ? `显示 ${shown} / ${rows.length} 项` : `Showing ${shown} of ${rows.length}`
+    }
   }
   pills.forEach(pill => {
     pill.addEventListener('click', () => applyCat(pill.dataset.catBtn))

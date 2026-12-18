@@ -25,8 +25,8 @@
     <link rel="alternate" type="text/plain" title="LLMs.txt" href="./llms.txt" />
     <link rel="icon" href="./assets/icon.png" type="image/png" />
     <link rel="preload" href="./assets/chivo.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="./style.css" />
-    <script src="./site.js" defer></script>
+    <link rel="stylesheet" href="./style.css?v=0.2.1d" />
+    <script src="./site.js?v=0.2.1d" defer></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -645,123 +645,96 @@
           </p>
         </div>
 
-        <div data-cmd-filter>
-          <div class="filter-row" role="group" aria-label="Filter commands by category">
-            <button type="button" class="filter-pill" aria-pressed="true" data-cat-btn="crs-io">CRS &amp; Formats (5)</button>
-            <button type="button" class="filter-pill" aria-pressed="false" data-cat-btn="analysis">Analysis &amp; SQL (3)</button>
-            <button type="button" class="filter-pill" aria-pressed="false" data-cat-btn="rs-dem">RS &amp; Terrain (2)</button>
-            <button type="button" class="filter-pill" aria-pressed="false" data-cat-btn="fetch-road">Fetch &amp; Roadnet (2)</button>
-            <button type="button" class="filter-pill" aria-pressed="false" data-cat-btn="ui-agent">UI &amp; Protocols (3)</button>
-            <button type="button" class="filter-pill" aria-pressed="false" data-cat-btn="all">Show All (15)</button>
+        <div class="ledger-shell" data-cmd-filter>
+          <div class="ledger-head">
+            <div class="filter-row" role="group" aria-label="Filter commands by category">
+              <button type="button" class="filter-pill" aria-pressed="true" data-cat-btn="crs-io">CRS &amp; Formats (5)</button>
+              <button type="button" class="filter-pill" aria-pressed="false" data-cat-btn="analysis">Analysis &amp; SQL (3)</button>
+              <button type="button" class="filter-pill" aria-pressed="false" data-cat-btn="rs-dem">RS &amp; Terrain (2)</button>
+              <button type="button" class="filter-pill" aria-pressed="false" data-cat-btn="fetch-road">Fetch &amp; Roadnet (2)</button>
+              <button type="button" class="filter-pill" aria-pressed="false" data-cat-btn="ui-agent">UI &amp; Protocols (3)</button>
+              <button type="button" class="filter-pill" aria-pressed="false" data-cat-btn="all">Show All (15)</button>
+            </div>
+            <span class="ledger-count" data-ledger-count>Showing 5 of 15</span>
           </div>
 
-          <div class="cmd-grid">
-            <div class="cmd-card" data-cat="crs-io">
-              <div>
-                <div class="cmd-card-top"><span class="cmd-name">crs convert / search</span><span class="eng-tag eng-ts">Node Core</span></div>
-                <p>Points, DMS, WKT, CSV batch rewrite &amp; GeoJSON reprojection; sniffs CGCS2000 4547/4526 zone prefixes, X/Y swaps, and GCJ-02/BD-09.</p>
-              </div>
-              <div class="cmd-snippet">gisknife crs convert --csv a.csv --from 4547 --to 84 -o out.csv</div>
-            </div>
-            <div class="cmd-card" data-cat="crs-io">
-              <div>
-                <div class="cmd-card-top"><span class="cmd-name">crs recommend</span><span class="eng-tag eng-ts">Node · 0.2.1</span></div>
-                <p>Recommends optimal UTM &amp; China CGCS2000 3-degree EPSG from coordinates or GeoJSON, blocking 4326/3857/GCJ-02 measurement traps.</p>
-              </div>
-              <div class="cmd-snippet">gisknife crs recommend "114.05,22.54" --check EPSG:4326</div>
-            </div>
-            <div class="cmd-card" data-cat="crs-io">
-              <div>
-                <div class="cmd-card-top"><span class="cmd-name">convert</span><span class="eng-tag eng-uv">TS + uv</span></div>
-                <p>Converts GeoJSON, CSV, KML, GPX, WKT, TopoJSON; add <code>uv</code> for Shapefile (GBK <code>.cpg</code> recovery), GPKG, GeoParquet, FGB &amp; DXF.</p>
-              </div>
-              <div class="cmd-snippet">gisknife convert legacy_gbk.shp -o clean_utf8.gpkg</div>
-            </div>
-            <div class="cmd-card" data-cat="crs-io">
-              <div>
-                <div class="cmd-card-top"><span class="cmd-name">inspect</span><span class="eng-tag eng-uv">TS + uv</span></div>
-                <p>Compact metadata envelope (CRS, bbox, feature count, geometry types, sample attributes) plus GeoTIFF pixel size, bands &amp; NoData.</p>
-              </div>
-              <div class="cmd-snippet">gisknife inspect ./dem.tif</div>
-            </div>
-            <div class="cmd-card" data-cat="crs-io">
-              <div>
-                <div class="cmd-card-top"><span class="cmd-name">qa --fix</span><span class="eng-tag eng-uv">TS + uv</span></div>
-                <p>Flags self-intersections, unclosed rings, and invalid polygons, repairing geometries with <code>make_valid</code> before overlays.</p>
-              </div>
-              <div class="cmd-snippet">gisknife qa ./parcels.geojson --fix -o ./clean.geojson</div>
-            </div>
-            <div class="cmd-card" data-cat="analysis">
-              <div>
-                <div class="cmd-card-top"><span class="cmd-name">analyze</span><span class="eng-tag eng-uv">Turf + GeoPandas</span></div>
-                <p>Unit-safe metric buffers, measurements, clip, intersect, difference, dissolve, spatial-join, and hex/square grids.</p>
-              </div>
-              <div class="cmd-snippet">gisknife analyze buffer sites.geojson --distance 500 -o buf.geojson</div>
-            </div>
-            <div class="cmd-card" data-cat="analysis">
-              <div>
-                <div class="cmd-card-top"><span class="cmd-name">sql</span><span class="eng-tag eng-uv">DuckDB Spatial</span></div>
-                <p>Run DuckDB Spatial SQL directly on local GeoJSON/GPKG/SHP/GeoParquet or remote Overture S3 datasets with compact file output.</p>
-              </div>
-              <div class="cmd-snippet">gisknife sql "SELECT name, ST_Area_Spheroid(geom) FROM ST_Read('a.gpkg')"</div>
-            </div>
-            <div class="cmd-card" data-cat="analysis">
-              <div>
-                <div class="cmd-card-top"><span class="cmd-name">doctor</span><span class="eng-tag eng-ts">Node · 0.2.1</span></div>
-                <p>Verifies Node/TS core, Python <code>uv</code> engine, GeoLibre scripts, WASM roadnet, and probes local <code>qgis_process</code> / GDAL.</p>
-              </div>
-              <div class="cmd-snippet">gisknife doctor</div>
-            </div>
-            <div class="cmd-card" data-cat="rs-dem">
-              <div>
-                <div class="cmd-card-top"><span class="cmd-name">terrain</span><span class="eng-tag eng-uv">GeoLibre · uv</span></div>
-                <p>Derives slope, aspect, and hillshade GeoTIFFs from projected DEM rasters for terrain modeling and cartography.</p>
-              </div>
-              <div class="cmd-snippet">gisknife terrain hillshade ./dem_4547.tif -o ./hillshade.tif</div>
-            </div>
-            <div class="cmd-card" data-cat="rs-dem">
-              <div>
-                <div class="cmd-card-top"><span class="cmd-name">s2_search / download</span><span class="eng-tag eng-proto">Zero-Account STAC</span></div>
-                <p>Searches public Earth Search Sentinel-2 L2A scenes, detects Baseline 04.00 reflectance offsets, and downloads or HTTP-Range crops bands.</p>
-              </div>
-              <div class="cmd-snippet">python3 skills/gisknife-rs/scripts/s2_search.py --bbox ... --max-clouds 15</div>
-            </div>
-            <div class="cmd-card" data-cat="fetch-road">
-              <div>
-                <div class="cmd-card-top"><span class="cmd-name">fetch (Beta)</span><span class="eng-tag eng-uv">Multi-Source</span></div>
-                <p>Multi-source administrative boundaries (with place disambiguation), OSM buildings/roads, and Overture Parquet with provenance metadata.</p>
-              </div>
-              <div class="cmd-snippet">gisknife fetch boundary "Washington, D.C." -o dc.geojson</div>
-            </div>
-            <div class="cmd-card" data-cat="fetch-road">
-              <div>
-                <div class="cmd-card-top"><span class="cmd-name">roadnet (Beta)</span><span class="eng-tag eng-wasm">WASM · SUMO</span></div>
-                <p>Self-hosted <code>roadnet-core</code> WASM engine: parses traffic signals &amp; turn restrictions, validates topology, exports SUMO plain XML.</p>
-              </div>
-              <div class="cmd-snippet">gisknife roadnet fetch --bbox "-122.18,37.41,-122.14,37.44" --plain-dir ./sumo</div>
-            </div>
-            <div class="cmd-card" data-cat="ui-agent">
-              <div>
-                <div class="cmd-card-top"><span class="cmd-name">preview / map</span><span class="eng-tag eng-ts">MapLibre · GeoLibre</span></div>
-                <p><code>preview</code> builds XSS-safe standalone HTML QA maps; <code>map</code> creates editable classified GeoLibre JSON projects.</p>
-              </div>
-              <div class="cmd-snippet">gisknife preview ./parcels.geojson -o ./preview.html --open</div>
-            </div>
-            <div class="cmd-card" data-cat="ui-agent">
-              <div>
-                <div class="cmd-card-top"><span class="cmd-name">pick</span><span class="eng-tag eng-ts">HITL Picker</span></div>
-                <p>Opens a local browser map so humans can draw a bounding box or polygon and pass exact GeoJSON back to an agent.</p>
-              </div>
-              <div class="cmd-snippet">gisknife pick -o ./study_area.geojson</div>
-            </div>
-            <div class="cmd-card" data-cat="ui-agent">
-              <div>
-                <div class="cmd-card-top"><span class="cmd-name">mcp / handoff</span><span class="eng-tag eng-proto">MCP · A2UI · WebMCP</span></div>
-                <p>Runs a local stdio MCP server (15 tools + <code>ui://</code> widgets) or generates <code>#wf=</code> deep links into <code>gis.taoliapp.com</code>.</p>
-              </div>
-              <div class="cmd-snippet">gisknife mcp</div>
-            </div>
-          </div>
+          <ul class="ledger-list">
+            <li class="ledger-row" data-cat="crs-io">
+              <div class="ledger-id"><span class="cmd-name">crs convert / search</span><span class="eng-tag eng-ts">Node Core</span></div>
+              <p class="ledger-desc">Points, DMS, WKT, CSV batch rewrite &amp; GeoJSON reprojection; sniffs CGCS2000 4547/4526 zone prefixes, X/Y swaps, and GCJ-02/BD-09.</p>
+              <div class="ledger-cmd" data-copy-block><code>gisknife crs convert --csv a.csv --from 4547 --to 84 -o out.csv</code><button type="button" class="ledger-copy" data-copy><span>Copy</span></button></div>
+            </li>
+            <li class="ledger-row" data-cat="crs-io">
+              <div class="ledger-id"><span class="cmd-name">crs recommend</span><span class="eng-tag eng-ts">Node · 0.2.1</span></div>
+              <p class="ledger-desc">Recommends optimal UTM &amp; China CGCS2000 3-degree EPSG from coordinates or GeoJSON, blocking 4326/3857/GCJ-02 measurement traps.</p>
+              <div class="ledger-cmd" data-copy-block><code>gisknife crs recommend "114.05,22.54" --check EPSG:4326</code><button type="button" class="ledger-copy" data-copy><span>Copy</span></button></div>
+            </li>
+            <li class="ledger-row" data-cat="crs-io">
+              <div class="ledger-id"><span class="cmd-name">convert</span><span class="eng-tag eng-uv">TS + uv</span></div>
+              <p class="ledger-desc">Converts GeoJSON, CSV, KML, GPX, WKT, TopoJSON; add <code>uv</code> for Shapefile (GBK <code>.cpg</code> recovery), GPKG, GeoParquet, FGB &amp; DXF.</p>
+              <div class="ledger-cmd" data-copy-block><code>gisknife convert legacy_gbk.shp -o clean_utf8.gpkg</code><button type="button" class="ledger-copy" data-copy><span>Copy</span></button></div>
+            </li>
+            <li class="ledger-row" data-cat="crs-io">
+              <div class="ledger-id"><span class="cmd-name">inspect</span><span class="eng-tag eng-uv">TS + uv</span></div>
+              <p class="ledger-desc">Compact metadata envelope (CRS, bbox, feature count, geometry types, sample attributes) plus GeoTIFF pixel size, bands &amp; NoData.</p>
+              <div class="ledger-cmd" data-copy-block><code>gisknife inspect ./dem.tif</code><button type="button" class="ledger-copy" data-copy><span>Copy</span></button></div>
+            </li>
+            <li class="ledger-row" data-cat="crs-io">
+              <div class="ledger-id"><span class="cmd-name">qa --fix</span><span class="eng-tag eng-uv">TS + uv</span></div>
+              <p class="ledger-desc">Flags self-intersections, unclosed rings, and invalid polygons, repairing geometries with <code>make_valid</code> before overlays.</p>
+              <div class="ledger-cmd" data-copy-block><code>gisknife qa ./parcels.geojson --fix -o ./clean.geojson</code><button type="button" class="ledger-copy" data-copy><span>Copy</span></button></div>
+            </li>
+            <li class="ledger-row" data-cat="analysis">
+              <div class="ledger-id"><span class="cmd-name">analyze</span><span class="eng-tag eng-uv">Turf + GeoPandas</span></div>
+              <p class="ledger-desc">Unit-safe metric buffers, measurements, clip, intersect, difference, dissolve, spatial-join, and hex/square grids.</p>
+              <div class="ledger-cmd" data-copy-block><code>gisknife analyze buffer sites.geojson --distance 500 -o buf.geojson</code><button type="button" class="ledger-copy" data-copy><span>Copy</span></button></div>
+            </li>
+            <li class="ledger-row" data-cat="analysis">
+              <div class="ledger-id"><span class="cmd-name">sql</span><span class="eng-tag eng-uv">DuckDB Spatial</span></div>
+              <p class="ledger-desc">Run DuckDB Spatial SQL directly on local GeoJSON/GPKG/SHP/GeoParquet or remote Overture S3 datasets with compact file output.</p>
+              <div class="ledger-cmd" data-copy-block><code>gisknife sql "SELECT name, ST_Area_Spheroid(geom) FROM ST_Read('a.gpkg')"</code><button type="button" class="ledger-copy" data-copy><span>Copy</span></button></div>
+            </li>
+            <li class="ledger-row" data-cat="analysis">
+              <div class="ledger-id"><span class="cmd-name">doctor</span><span class="eng-tag eng-ts">Node · 0.2.1</span></div>
+              <p class="ledger-desc">Verifies Node/TS core, Python <code>uv</code> engine, GeoLibre scripts, WASM roadnet, and probes local <code>qgis_process</code> / GDAL.</p>
+              <div class="ledger-cmd" data-copy-block><code>gisknife doctor</code><button type="button" class="ledger-copy" data-copy><span>Copy</span></button></div>
+            </li>
+            <li class="ledger-row" data-cat="rs-dem">
+              <div class="ledger-id"><span class="cmd-name">terrain</span><span class="eng-tag eng-uv">GeoLibre · uv</span></div>
+              <p class="ledger-desc">Derives slope, aspect, and hillshade GeoTIFFs from projected DEM rasters for terrain modeling and cartography.</p>
+              <div class="ledger-cmd" data-copy-block><code>gisknife terrain hillshade ./dem_4547.tif -o ./hillshade.tif</code><button type="button" class="ledger-copy" data-copy><span>Copy</span></button></div>
+            </li>
+            <li class="ledger-row" data-cat="rs-dem">
+              <div class="ledger-id"><span class="cmd-name">s2_search / download</span><span class="eng-tag eng-proto">Zero-Account STAC</span></div>
+              <p class="ledger-desc">Searches public Earth Search Sentinel-2 L2A scenes, detects Baseline 04.00 reflectance offsets, and downloads or HTTP-Range crops bands.</p>
+              <div class="ledger-cmd" data-copy-block><code>python3 s2_search.py --bbox 113.85 22.45 114.15 22.65 --max-clouds 15</code><button type="button" class="ledger-copy" data-copy><span>Copy</span></button></div>
+            </li>
+            <li class="ledger-row" data-cat="fetch-road">
+              <div class="ledger-id"><span class="cmd-name">fetch (Beta)</span><span class="eng-tag eng-uv">Multi-Source</span></div>
+              <p class="ledger-desc">Multi-source administrative boundaries (with place disambiguation), OSM buildings/roads, and Overture Parquet with provenance metadata.</p>
+              <div class="ledger-cmd" data-copy-block><code>gisknife fetch boundary "Washington, D.C." -o dc.geojson</code><button type="button" class="ledger-copy" data-copy><span>Copy</span></button></div>
+            </li>
+            <li class="ledger-row" data-cat="fetch-road">
+              <div class="ledger-id"><span class="cmd-name">roadnet (Beta)</span><span class="eng-tag eng-wasm">WASM · SUMO</span></div>
+              <p class="ledger-desc">Self-hosted <code>roadnet-core</code> WASM engine: parses traffic signals &amp; turn restrictions, validates topology, exports SUMO plain XML.</p>
+              <div class="ledger-cmd" data-copy-block><code>gisknife roadnet fetch --bbox "-122.18,37.41,-122.14,37.44" --plain-dir ./sumo</code><button type="button" class="ledger-copy" data-copy><span>Copy</span></button></div>
+            </li>
+            <li class="ledger-row" data-cat="ui-agent">
+              <div class="ledger-id"><span class="cmd-name">preview / map</span><span class="eng-tag eng-ts">MapLibre · GeoLibre</span></div>
+              <p class="ledger-desc"><code>preview</code> builds XSS-safe standalone HTML QA maps; <code>map</code> creates editable classified GeoLibre JSON projects.</p>
+              <div class="ledger-cmd" data-copy-block><code>gisknife preview ./parcels.geojson -o ./preview.html --open</code><button type="button" class="ledger-copy" data-copy><span>Copy</span></button></div>
+            </li>
+            <li class="ledger-row" data-cat="ui-agent">
+              <div class="ledger-id"><span class="cmd-name">pick</span><span class="eng-tag eng-ts">HITL Picker</span></div>
+              <p class="ledger-desc">Opens a local browser map so humans can draw a bounding box or polygon and pass exact GeoJSON back to an agent.</p>
+              <div class="ledger-cmd" data-copy-block><code>gisknife pick -o ./study_area.geojson</code><button type="button" class="ledger-copy" data-copy><span>Copy</span></button></div>
+            </li>
+            <li class="ledger-row" data-cat="ui-agent">
+              <div class="ledger-id"><span class="cmd-name">mcp / handoff</span><span class="eng-tag eng-proto">MCP · A2UI · WebMCP</span></div>
+              <p class="ledger-desc">Runs a local stdio MCP server (15 tools + <code>ui://</code> widgets) or generates <code>#wf=</code> deep links into <code>gis.taoliapp.com</code>.</p>
+              <div class="ledger-cmd" data-copy-block><code>gisknife mcp</code><button type="button" class="ledger-copy" data-copy><span>Copy</span></button></div>
+            </li>
+          </ul>
         </div>
       </section>
 
