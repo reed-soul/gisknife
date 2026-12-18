@@ -179,9 +179,12 @@ code, pre { font-family: var(--mono); }
 }
 .hero-copy h1 {
   margin-top: 1.15rem;
-  font-size: clamp(2.15rem, 1rem + 2.65vw, 3.45rem);
-  font-weight: 700; line-height: 1.12; letter-spacing: -.035em;
-  text-wrap: balance;
+  font-size: clamp(2rem, .85rem + 2.35vw, 3.15rem);
+  font-weight: 700; line-height: 1.14; letter-spacing: -.035em;
+}
+.hero-copy h1 .line { display: block; white-space: nowrap; }
+@media (max-width: 34rem) {
+  .hero-copy h1 .line { white-space: normal; }
 }
 .hero-copy h1 .grad {
   background: linear-gradient(110deg, #ffffff 15%, var(--lime) 62%, var(--emerald) 100%);
@@ -414,19 +417,19 @@ code, pre { font-family: var(--mono); }
 
 /* Theater Scenario Tabs */
 .theater-tabs {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
   border-top: 1px solid var(--line); background: rgba(10, 18, 15, 0.9);
 }
 .theater-tab {
   position: relative; border: 0; background: transparent;
-  padding: .72rem .65rem; text-align: left; color: var(--ink-muted);
+  padding: .68rem .52rem; text-align: left; color: var(--ink-muted);
   border-right: 1px solid var(--line); transition: background .2s, color .2s;
 }
 .theater-tab:last-child { border-right: 0; }
 .theater-tab:hover { background: rgba(255, 255, 255, 0.03); color: var(--ink-soft); }
 .theater-tab[aria-selected='true'] { background: rgba(184, 242, 77, 0.07); color: var(--ink); }
-.theater-tab strong { display: block; font-size: .8rem; font-weight: 600; }
-.theater-tab span { display: block; font: .68rem var(--mono); color: var(--ink-muted); margin-top: .15rem; }
+.theater-tab strong { display: block; font-size: .74rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.theater-tab span { display: block; font: .65rem var(--mono); color: var(--ink-muted); margin-top: .15rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .theater-tab[aria-selected='true'] span { color: var(--lime); }
 .theater-tab::after {
   content: ''; position: absolute; left: 0; top: 0; height: 2px; width: 0;
@@ -436,6 +439,63 @@ code, pre { font-family: var(--mono); }
   width: 100%; transition: width 6s linear;
 }
 .theater.is-paused .theater-tab[aria-selected='true']::after { transition: none; width: 100%; }
+
+/* ==================== IMPACT METRICS STRIP ==================== */
+.stats-bar {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .75rem;
+}
+.stat-cell {
+  padding: 1rem 1.1rem; border-radius: var(--radius);
+  background: var(--bg-card); border: 1px solid var(--line);
+}
+.stat-val { font: 700 clamp(1.25rem, 1rem + .8vw, 1.65rem) var(--mono); color: var(--ink); letter-spacing: -.03em; }
+.stat-val em { font-style: normal; color: var(--lime); }
+.stat-lbl { font-size: .8rem; color: var(--ink-muted); margin-top: .22rem; }
+
+/* ==================== FULL CAPABILITIES MATRIX ==================== */
+.filter-row { display: flex; flex-wrap: wrap; gap: .45rem; margin-bottom: 1.35rem; }
+.filter-pill {
+  padding: .42rem .85rem; border-radius: 999px; font: .8rem var(--mono);
+  border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); color: var(--ink-soft);
+  transition: all .18s;
+}
+.filter-pill:hover { color: var(--ink); border-color: rgba(255, 255, 255, 0.22); }
+.filter-pill[aria-pressed='true'] {
+  background: rgba(184, 242, 77, 0.14); border-color: rgba(184, 242, 77, 0.45); color: var(--lime);
+}
+.cmd-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; }
+.cmd-card {
+  padding: 1.1rem 1.15rem; border-radius: var(--radius);
+  background: var(--bg-card); border: 1px solid var(--line);
+  display: flex; flex-direction: column; justify-content: space-between; gap: .75rem;
+  transition: border-color .2s, transform .2s;
+}
+.cmd-card:hover { border-color: rgba(184, 242, 77, 0.3); transform: translateY(-2px); }
+.cmd-card-top { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.cmd-name { font: 600 .95rem var(--mono); color: var(--lime); }
+.eng-tag {
+  font: .68rem var(--mono); padding: .16rem .46rem; border-radius: 999px;
+  border: 1px solid var(--line); background: rgba(255, 255, 255, 0.04); color: var(--ink-soft);
+}
+.eng-ts { color: var(--emerald); border-color: rgba(52, 211, 153, 0.3); background: rgba(52, 211, 153, 0.09); }
+.eng-uv { color: var(--cyan); border-color: rgba(56, 189, 248, 0.3); background: rgba(56, 189, 248, 0.09); }
+.eng-wasm { color: var(--amber); border-color: rgba(251, 191, 36, 0.3); background: rgba(251, 191, 36, 0.09); }
+.eng-proto { color: var(--violet); border-color: rgba(167, 139, 250, 0.3); background: rgba(167, 139, 250, 0.1); }
+.cmd-card p { font-size: .86rem; color: var(--ink-soft); line-height: 1.55; }
+.cmd-snippet {
+  font: .73rem var(--mono); color: #cde2d8; background: #050a08;
+  border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 7px;
+  padding: .42rem .6rem; overflow-x: auto; white-space: nowrap;
+}
+
+/* Scene 1 (Sentinel-2 NDVI Spectral Sweep) */
+.ndvi-sweep {
+  position: absolute; inset: 0;
+  background: linear-gradient(125deg, rgba(16, 185, 129, 0.42) 0%, rgba(163, 230, 53, 0.34) 48%, rgba(56, 189, 248, 0.38) 100%);
+  mix-blend-mode: color;
+  animation: demWipe 5.2s ease-in-out infinite;
+}
 
 /* ==================== SECTION HEADERS ==================== */
 .sec { padding-block: clamp(3.8rem, 7.5vw, 6.5rem); }
@@ -719,13 +779,15 @@ code, pre { font-family: var(--mono); }
 /* ==================== RESPONSIVE ==================== */
 @media (max-width: 66rem) {
   .hero-grid, .compare-shell, .qs-grid { grid-template-columns: minmax(0, 1fr); }
-  .bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bento-grid, .cmd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .arch-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 46rem) {
   .site-header nav { display: none; }
-  .bento-grid, .pg-inputs, .pg-results, .arch-flow, .faq-grid { grid-template-columns: minmax(0, 1fr); }
+  .bento-grid, .cmd-grid, .pg-inputs, .pg-results, .arch-flow, .faq-grid { grid-template-columns: minmax(0, 1fr); }
+  .stats-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .bento-card-featured { grid-column: span 1; }
   .theater-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .theater-tab { border-bottom: 1px solid var(--line); }

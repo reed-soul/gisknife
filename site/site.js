@@ -322,6 +322,22 @@ if (pg) {
   compute()
 }
 
+/* ==================== CAPABILITIES CATEGORY FILTER ==================== */
+const cmdFilter = document.querySelector('[data-cmd-filter]')
+if (cmdFilter) {
+  const pills = cmdFilter.querySelectorAll('[data-cat-btn]')
+  const cards = cmdFilter.querySelectorAll('[data-cat]')
+  pills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      pills.forEach(p => p.setAttribute('aria-pressed', String(p === pill)))
+      const cat = pill.dataset.catBtn
+      cards.forEach(card => {
+        card.hidden = cat !== 'all' && card.dataset.cat !== cat
+      })
+    })
+  })
+}
+
 /* ==================== SCROLL REVEAL ==================== */
 const revealEls = document.querySelectorAll('.reveal')
 if ('IntersectionObserver' in window && revealEls.length) {

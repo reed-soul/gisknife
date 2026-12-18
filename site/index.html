@@ -100,8 +100,8 @@
         <nav aria-label="Main navigation">
           <a href="#compare">Compare</a>
           <a href="#skills">6 Skills</a>
+          <a href="#toolbox">15 Commands</a>
           <a href="#playground">Live Tool</a>
-          <a href="#architecture">Architecture</a>
           <a href="#install">Install</a>
         </nav>
         <div class="header-links">
@@ -118,7 +118,8 @@
           <div class="hero-copy">
             <span class="eyebrow"><i class="eyebrow-dot" aria-hidden="true"></i>MIT Open Source · 100% Local · 6 GeoAI Skills</span>
             <h1 id="hero-title">
-              Give your AI agent<br /><span class="grad">a real local GIS engine.</span>
+              <span class="line">Give your AI agent</span>
+              <span class="line grad">a real local GIS engine.</span>
             </h1>
             <p class="hero-lead">
               Not just another prompt pack—a <strong>deterministic dual-engine GIS CLI paired with a 6-skill GeoAI analyst suite</strong>. Reproject global UTM &amp; China CGCS2000/GCJ-02, repair geometries, run DuckDB/PostGIS SQL, drive QGIS 3/4, and QA satellite or drone detections locally.
@@ -196,10 +197,26 @@
                 <div class="hud-bl">22.5978°N · 114.0000°E · Compact Envelope</div>
               </div>
 
-              <!-- Scene 1: GeoAI Detection Scanner -->
+              <!-- Scene 1: Sentinel-2 STAC Zero-Account Search + NDVI Sweep -->
               <div
                 class="scene"
                 data-scene="1"
+                data-title="gisknife-rs · Zero-Account Sentinel-2 STAC Search + NDVI Offset Fix"
+                data-cmd="$ python3 s2_search.py --bbox 113.85 22.45 114.15 22.65 --max-clouds 15"
+                data-json='{ "ok": <b>true</b>, "scene": <b>"S2C_T50QKL_20251129"</b>, "cloudPct": <b>0.01</b>, "baseline": 5.11, "formula": <span class="warn">"DN * 0.0001 + (-0.1)"</span> }'
+              >
+                <img class="scene-bg" src="./assets/aerial-ortho.jpg" alt="Sentinel-2 imagery and NDVI spectral sweep" style="filter:saturate(1.15) contrast(1.05)" />
+                <div class="ndvi-sweep" aria-hidden="true"></div>
+                <div class="dem-wipe-line" aria-hidden="true"></div>
+                <div class="hud-tl">S2C_T50QKL · 0.01% Cloud · Zero-Account STAC</div>
+                <div class="hud-tr">Baseline 5.11 ✓</div>
+                <div class="hud-bl">Auto Offset (DN-1000)/10000 · SCL Mask · NDVI/NDWI</div>
+              </div>
+
+              <!-- Scene 2: GeoAI Detection Scanner -->
+              <div
+                class="scene"
+                data-scene="2"
                 data-title="gisknife-detect · Aerial Building/Solar Extraction &amp; Seam NMS"
                 data-cmd="$ uv run python score_and_clean.py clean --input preds.geojson --min-area 15 --dedup-iou 0.4"
                 data-json='{ "ok": <b>true</b>, "gsd_m": <b>0.20</b>, "keptBuildings": <b>42</b>, "droppedTileSeamDups": <span class="warn">7</span>, "F1@IoU0.5": <b>0.942</b> }'
@@ -231,10 +248,10 @@
                 <div class="hud-bl">42 Building Footprints · 6 Solar Arrays · GPKG</div>
               </div>
 
-              <!-- Scene 2: DEM Terrain Wipe -->
+              <!-- Scene 3: DEM Terrain Wipe -->
               <div
                 class="scene"
-                data-scene="2"
+                data-scene="3"
                 data-title="terrain · DEM Slope, Aspect &amp; Hillshade Derivatives"
                 data-cmd="$ gisknife terrain slope ./dem_4547.tif -o ./slope.tif && gisknife terrain hillshade ./dem_4547.tif -o ./hillshade.tif"
                 data-json='{ "ok": <b>true</b>, "engine": "geolibre-uv", "crs": <b>"EPSG:4547"</b>, "minSlopeDeg": 0.0, "maxSlopeDeg": <b>38.4</b>, "output": "slope.tif" }'
@@ -249,10 +266,10 @@
                 <div class="hud-bl">Metric CRS Enforced · Local GeoTIFF</div>
               </div>
 
-              <!-- Scene 3: QGIS + Metric Buffer -->
+              <!-- Scene 4: QGIS + Metric Buffer -->
               <div
                 class="scene"
-                data-scene="3"
+                data-scene="4"
                 data-title="gisknife-qgis · Headless qgis_process + Metric Buffer &amp; QA"
                 data-cmd="$ gisknife qa parcels.geojson --fix -o clean.gpkg && gisknife analyze buffer stations.geojson --distance 500 -o buf.geojson"
                 data-json='{ "ok": <b>true</b>, "repairedGeoms": <b>3</b>, "metricCrs": <b>"EPSG:32650"</b>, "bufferM": 500, "affectedAreaM2": <b>785398.2</b> }'
@@ -283,7 +300,11 @@
             <div class="theater-tabs" role="tablist" aria-label="Demo scenarios">
               <button type="button" class="theater-tab" role="tab" aria-selected="true" data-theater-tab>
                 <strong>CRS Sniffer</strong>
-                <span>4547/4526 · GCJ-02</span>
+                <span>4547 · GCJ-02</span>
+              </button>
+              <button type="button" class="theater-tab" role="tab" aria-selected="false" data-theater-tab>
+                <strong>Sentinel-2</strong>
+                <span>STAC · NDVI</span>
               </button>
               <button type="button" class="theater-tab" role="tab" aria-selected="false" data-theater-tab>
                 <strong>GeoAI Vision</strong>
@@ -291,14 +312,23 @@
               </button>
               <button type="button" class="theater-tab" role="tab" aria-selected="false" data-theater-tab>
                 <strong>DEM Terrain</strong>
-                <span>Hillshade ↔ Slope</span>
+                <span>Slope · Shade</span>
               </button>
               <button type="button" class="theater-tab" role="tab" aria-selected="false" data-theater-tab>
                 <strong>QGIS + Buffer</strong>
-                <span>Metric Safe · QA</span>
+                <span>Metric · QA</span>
               </button>
             </div>
           </div>
+        </div>
+
+        <!-- Telemetry Impact Strip -->
+        <div class="stats-bar" aria-label="Key metrics">
+          <div class="stat-cell"><div class="stat-val">6,985<em>+</em></div><div class="stat-lbl">EPSG + China CRS Definitions</div></div>
+          <div class="stat-cell"><div class="stat-val">15<em> cmds</em></div><div class="stat-lbl">Deterministic Local CLI Commands</div></div>
+          <div class="stat-cell"><div class="stat-val">6 <em>/ 30</em></div><div class="stat-lbl">Specialist Skills · Regression Evals</div></div>
+          <div class="stat-cell"><div class="stat-val">4<em> specs</em></div><div class="stat-lbl">Skills · MCP · A2UI · WebMCP</div></div>
+          <div class="stat-cell"><div class="stat-val"><em>0 KB</em></div><div class="stat-lbl">Forced Cloud Upload · MIT Free</div></div>
         </div>
       </section>
 
@@ -324,6 +354,18 @@
                 data-m2k="Validated Score"
                 data-m2v="F1 0.942 · GPKG"
               >GeoAI Building &amp; Solar</button>
+              <button
+                type="button"
+                class="mode-pill"
+                aria-pressed="false"
+                data-compare-mode="gcj"
+                data-left="Unfixed: GCJ-02 Shifted ~520m"
+                data-right="Fixed: WGS84/CGCS2000 Locked"
+                data-m1k="Datum Fix"
+                data-m1v="GCJ-02 → WGS84"
+                data-m2k="Convergence"
+                data-m2v="< 1 mm · Local"
+              >GCJ-02 Shift ↔ Aligned</button>
               <button
                 type="button"
                 class="mode-pill"
@@ -368,6 +410,32 @@
                     <rect x="342" y="202" width="112" height="42" rx="2" />
                     <rect x="778" y="114" width="36" height="82" rx="2" />
                     <rect x="342" y="318" width="118" height="42" rx="2" />
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <div class="ba-layer" data-ba-view="gcj" hidden>
+              <img src="./assets/aerial-ortho.jpg" alt="Misaligned GCJ-02 footprints" loading="lazy" style="filter:brightness(.78)" />
+              <svg class="scene-svg" viewBox="0 0 1000 562.5" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <g fill="rgba(251,113,133,0.22)" stroke="#fb7185" stroke-width="2.4" stroke-dasharray="7 4">
+                  <rect x="228" y="76" width="132" height="142" rx="4" />
+                  <rect x="392" y="76" width="135" height="142" rx="4" />
+                  <rect x="584" y="76" width="132" height="142" rx="4" />
+                  <rect x="230" y="280" width="130" height="58" rx="4" />
+                  <rect x="392" y="280" width="132" height="58" rx="4" />
+                </g>
+              </svg>
+              <div class="ba-layer ba-after">
+                <img src="./assets/aerial-ortho.jpg" alt="WGS84 aligned footprints" loading="lazy" style="filter:brightness(.82)" />
+                <svg class="scene-svg" viewBox="0 0 1000 562.5" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <g fill="rgba(52,211,153,0.22)" stroke="#34d399" stroke-width="2.5">
+                    <rect x="172" y="108" width="132" height="142" rx="4" />
+                    <rect x="335" y="108" width="135" height="142" rx="4" />
+                    <rect x="528" y="108" width="132" height="142" rx="4" />
+                    <rect x="690" y="108" width="128" height="138" rx="4" />
+                    <rect x="174" y="312" width="130" height="58" rx="4" />
+                    <rect x="335" y="312" width="132" height="58" rx="4" />
                   </g>
                 </svg>
               </div>
@@ -438,13 +506,13 @@
               </div>
               <h3>gisknife-qgis</h3>
               <p>
-                Headless <code>qgis_process</code> pipelines, PyQGIS 3 → 4 (Qt6) migration, <code>.qgz</code> inspection, and desktop troubleshooting paired with <code>gisknife</code> GBK &amp; CRS prep.
+                Headless <code>qgis_process</code> &amp; <code>qgis_python.sh</code> launcher, PyQGIS 3 → 4 (Qt6) template, numbered step scripts &amp; factual <code>work_report.md</code>, paired with <code>gisknife</code> GBK &amp; CRS prep.
               </p>
               <div class="micro-chips">
-                <span>qgis_process</span>
+                <span>qgis_python.sh</span>
                 <span>Qt6 Migration</span>
+                <span>work_report.md</span>
                 <span>GBK → GPKG</span>
-                <span>Basemap Offset</span>
               </div>
             </div>
             <div class="bento-foot">
@@ -487,11 +555,12 @@
               </div>
               <h3>gisknife-rs</h3>
               <p>
-                Sentinel-2 (with Baseline 04.00 radiometric offset checker), Landsat C2, Sentinel-1 SAR linear-vs-dB rules, STAC, GEE, NDVI/NDWI/NBR/EVI, and accuracy assessment.
+                Zero-account Sentinel-2 Earth Search STAC search &amp; band download scripts (<code>s2_search.py</code> / <code>s2_download.py</code>), Baseline 04.00 offset checker, Landsat C2, SAR linear rules, GEE, and accuracy assessment.
               </p>
               <div class="micro-chips">
-                <span>(DN-1000)/10000</span>
-                <span>s2_offset_check.py</span>
+                <span>s2_search.py</span>
+                <span>s2_download.py</span>
+                <span>Baseline 04.00</span>
                 <span>SAR Linear</span>
               </div>
             </div>
@@ -546,6 +615,138 @@
               <span class="bento-meta">5 evals</span>
             </div>
           </article>
+        </div>
+      </section>
+
+      <!-- ==================== FULL 15-COMMAND CAPABILITIES MATRIX ==================== -->
+      <section id="toolbox" class="sec wrap reveal" aria-labelledby="toolbox-title">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow">COMPLETE CLI MATRIX · ALL 15 COMMANDS</span>
+            <h2 id="toolbox-title">Every daily GIS job in one local toolkit</h2>
+          </div>
+          <p>
+            Fast-path commands run in pure Node.js with zero Python dependencies; heavy formats, DuckDB SQL, and DEMs route to <code>uv</code>; SUMO roadnets run in self-hosted WASM.
+          </p>
+        </div>
+
+        <div data-cmd-filter>
+          <div class="filter-row" role="group" aria-label="Filter commands by category">
+            <button type="button" class="filter-pill" aria-pressed="true" data-cat-btn="all">All (15)</button>
+            <button type="button" class="filter-pill" aria-pressed="false" data-cat-btn="crs-io">CRS &amp; Formats (5)</button>
+            <button type="button" class="filter-pill" aria-pressed="false" data-cat-btn="analysis">Analysis &amp; SQL (3)</button>
+            <button type="button" class="filter-pill" aria-pressed="false" data-cat-btn="rs-dem">RS &amp; Terrain (2)</button>
+            <button type="button" class="filter-pill" aria-pressed="false" data-cat-btn="fetch-road">Fetch &amp; Roadnet (2)</button>
+            <button type="button" class="filter-pill" aria-pressed="false" data-cat-btn="ui-agent">UI &amp; Protocols (3)</button>
+          </div>
+
+          <div class="cmd-grid">
+            <div class="cmd-card" data-cat="crs-io">
+              <div>
+                <div class="cmd-card-top"><span class="cmd-name">crs convert / search</span><span class="eng-tag eng-ts">Node Core</span></div>
+                <p>Points, DMS, WKT, CSV batch rewrite &amp; GeoJSON reprojection; sniffs CGCS2000 4547/4526 zone prefixes, X/Y swaps, and GCJ-02/BD-09.</p>
+              </div>
+              <div class="cmd-snippet">gisknife crs convert --csv a.csv --from 4547 --to 84 -o out.csv</div>
+            </div>
+            <div class="cmd-card" data-cat="crs-io">
+              <div>
+                <div class="cmd-card-top"><span class="cmd-name">crs recommend</span><span class="eng-tag eng-ts">Node · 0.2.1</span></div>
+                <p>Recommends optimal UTM &amp; China CGCS2000 3-degree EPSG from coordinates or GeoJSON, blocking 4326/3857/GCJ-02 measurement traps.</p>
+              </div>
+              <div class="cmd-snippet">gisknife crs recommend "114.05,22.54" --check EPSG:4326</div>
+            </div>
+            <div class="cmd-card" data-cat="crs-io">
+              <div>
+                <div class="cmd-card-top"><span class="cmd-name">convert</span><span class="eng-tag eng-uv">TS + uv</span></div>
+                <p>Converts GeoJSON, CSV, KML, GPX, WKT, TopoJSON; add <code>uv</code> for Shapefile (GBK <code>.cpg</code> recovery), GPKG, GeoParquet, FGB &amp; DXF.</p>
+              </div>
+              <div class="cmd-snippet">gisknife convert legacy_gbk.shp -o clean_utf8.gpkg</div>
+            </div>
+            <div class="cmd-card" data-cat="crs-io">
+              <div>
+                <div class="cmd-card-top"><span class="cmd-name">inspect</span><span class="eng-tag eng-uv">TS + uv</span></div>
+                <p>Compact metadata envelope (CRS, bbox, feature count, geometry types, sample attributes) plus GeoTIFF pixel size, bands &amp; NoData.</p>
+              </div>
+              <div class="cmd-snippet">gisknife inspect ./dem.tif</div>
+            </div>
+            <div class="cmd-card" data-cat="crs-io">
+              <div>
+                <div class="cmd-card-top"><span class="cmd-name">qa --fix</span><span class="eng-tag eng-uv">TS + uv</span></div>
+                <p>Flags self-intersections, unclosed rings, and invalid polygons, repairing geometries with <code>make_valid</code> before overlays.</p>
+              </div>
+              <div class="cmd-snippet">gisknife qa ./parcels.geojson --fix -o ./clean.geojson</div>
+            </div>
+            <div class="cmd-card" data-cat="analysis">
+              <div>
+                <div class="cmd-card-top"><span class="cmd-name">analyze</span><span class="eng-tag eng-uv">Turf + GeoPandas</span></div>
+                <p>Unit-safe metric buffers, measurements, clip, intersect, difference, dissolve, spatial-join, and hex/square grids.</p>
+              </div>
+              <div class="cmd-snippet">gisknife analyze buffer sites.geojson --distance 500 -o buf.geojson</div>
+            </div>
+            <div class="cmd-card" data-cat="analysis">
+              <div>
+                <div class="cmd-card-top"><span class="cmd-name">sql</span><span class="eng-tag eng-uv">DuckDB Spatial</span></div>
+                <p>Run DuckDB Spatial SQL directly on local GeoJSON/GPKG/SHP/GeoParquet or remote Overture S3 datasets with compact file output.</p>
+              </div>
+              <div class="cmd-snippet">gisknife sql "SELECT name, ST_Area_Spheroid(geom) FROM ST_Read('a.gpkg')"</div>
+            </div>
+            <div class="cmd-card" data-cat="analysis">
+              <div>
+                <div class="cmd-card-top"><span class="cmd-name">doctor</span><span class="eng-tag eng-ts">Node · 0.2.1</span></div>
+                <p>Verifies Node/TS core, Python <code>uv</code> engine, GeoLibre scripts, WASM roadnet, and probes local <code>qgis_process</code> / GDAL.</p>
+              </div>
+              <div class="cmd-snippet">gisknife doctor</div>
+            </div>
+            <div class="cmd-card" data-cat="rs-dem">
+              <div>
+                <div class="cmd-card-top"><span class="cmd-name">terrain</span><span class="eng-tag eng-uv">GeoLibre · uv</span></div>
+                <p>Derives slope, aspect, and hillshade GeoTIFFs from projected DEM rasters for terrain modeling and cartography.</p>
+              </div>
+              <div class="cmd-snippet">gisknife terrain hillshade ./dem_4547.tif -o ./hillshade.tif</div>
+            </div>
+            <div class="cmd-card" data-cat="rs-dem">
+              <div>
+                <div class="cmd-card-top"><span class="cmd-name">s2_search / download</span><span class="eng-tag eng-proto">Zero-Account STAC</span></div>
+                <p>Searches public Earth Search Sentinel-2 L2A scenes, detects Baseline 04.00 reflectance offsets, and downloads or HTTP-Range crops bands.</p>
+              </div>
+              <div class="cmd-snippet">python3 skills/gisknife-rs/scripts/s2_search.py --bbox ... --max-clouds 15</div>
+            </div>
+            <div class="cmd-card" data-cat="fetch-road">
+              <div>
+                <div class="cmd-card-top"><span class="cmd-name">fetch (Beta)</span><span class="eng-tag eng-uv">Multi-Source</span></div>
+                <p>Multi-source administrative boundaries (with place disambiguation), OSM buildings/roads, and Overture Parquet with provenance metadata.</p>
+              </div>
+              <div class="cmd-snippet">gisknife fetch boundary "Washington, D.C." -o dc.geojson</div>
+            </div>
+            <div class="cmd-card" data-cat="fetch-road">
+              <div>
+                <div class="cmd-card-top"><span class="cmd-name">roadnet (Beta)</span><span class="eng-tag eng-wasm">WASM · SUMO</span></div>
+                <p>Self-hosted <code>roadnet-core</code> WASM engine: parses traffic signals &amp; turn restrictions, validates topology, exports SUMO plain XML.</p>
+              </div>
+              <div class="cmd-snippet">gisknife roadnet fetch --bbox "-122.18,37.41,-122.14,37.44" --plain-dir ./sumo</div>
+            </div>
+            <div class="cmd-card" data-cat="ui-agent">
+              <div>
+                <div class="cmd-card-top"><span class="cmd-name">preview / map</span><span class="eng-tag eng-ts">MapLibre · GeoLibre</span></div>
+                <p><code>preview</code> builds XSS-safe standalone HTML QA maps; <code>map</code> creates editable classified GeoLibre JSON projects.</p>
+              </div>
+              <div class="cmd-snippet">gisknife preview ./parcels.geojson -o ./preview.html --open</div>
+            </div>
+            <div class="cmd-card" data-cat="ui-agent">
+              <div>
+                <div class="cmd-card-top"><span class="cmd-name">pick</span><span class="eng-tag eng-ts">HITL Picker</span></div>
+                <p>Opens a local browser map so humans can draw a bounding box or polygon and pass exact GeoJSON back to an agent.</p>
+              </div>
+              <div class="cmd-snippet">gisknife pick -o ./study_area.geojson</div>
+            </div>
+            <div class="cmd-card" data-cat="ui-agent">
+              <div>
+                <div class="cmd-card-top"><span class="cmd-name">mcp / handoff</span><span class="eng-tag eng-proto">MCP · A2UI · WebMCP</span></div>
+                <p>Runs a local stdio MCP server (15 tools + <code>ui://</code> widgets) or generates <code>#wf=</code> deep links into <code>gis.taoliapp.com</code>.</p>
+              </div>
+              <div class="cmd-snippet">gisknife mcp</div>
+            </div>
+          </div>
         </div>
       </section>
 

@@ -100,8 +100,8 @@
         <nav aria-label="主导航">
           <a href="#compare">效果对比</a>
           <a href="#skills">6 大 Skill</a>
+          <a href="#toolbox">15 大命令</a>
           <a href="#playground">在线试算</a>
-          <a href="#architecture">双引擎架构</a>
           <a href="#install">安装</a>
         </nav>
         <div class="header-links">
@@ -118,7 +118,8 @@
           <div class="hero-copy">
             <span class="eyebrow"><i class="eyebrow-dot" aria-hidden="true"></i>MIT 开源 · 100% 本机运行 · 6 大 GeoAI Skill</span>
             <h1 id="hero-title">
-              让 AI 真正懂地图，<br /><span class="grad">把 GIS 脏活交给本机。</span>
+              <span class="line">让 AI 真正懂地图，</span>
+              <span class="line grad">把 GIS 脏活交给本机。</span>
             </h1>
             <p class="hero-lead">
               不止是提示词手册，更是一套<strong>真刀真枪的双引擎本地 GIS CLI + 6 大专家 Skill 套件</strong>。原生攻克中国 CGCS2000 4547/4526 嗅探、GCJ-02 纠偏与 GBK 乱码，无缝驱动 DuckDB SQL、QGIS 3/4、遥感影像与 GeoAI 图斑提取。
@@ -199,10 +200,26 @@
                 <div class="hud-bl">22.5978°N · 114.0000°E · Compact Envelope</div>
               </div>
 
-              <!-- Scene 1: GeoAI Aerial Building & Solar Detection Scanner -->
+              <!-- Scene 1: Sentinel-2 STAC Zero-Account Search + NDVI Sweep -->
               <div
                 class="scene"
                 data-scene="1"
+                data-title="gisknife-rs · 免账号 Sentinel-2 STAC 拉图 + NDVI 反射率自动校正"
+                data-cmd="$ python3 s2_search.py --bbox 113.85 22.45 114.15 22.65 --max-clouds 15"
+                data-json='{ "ok": <b>true</b>, "scene": <b>"S2C_T50QKL_20251129"</b>, "cloudPct": <b>0.01</b>, "baseline": 5.11, "formula": <span class="warn">"DN * 0.0001 + (-0.1)"</span> }'
+              >
+                <img class="scene-bg" src="./assets/aerial-ortho.jpg" alt="Sentinel-2 深圳海岸线影像与 NDVI 分级扫描" style="filter:saturate(1.15) contrast(1.05)" />
+                <div class="ndvi-sweep" aria-hidden="true"></div>
+                <div class="dem-wipe-line" aria-hidden="true"></div>
+                <div class="hud-tl">S2C_T50QKL · 云量 0.01% · 免账号直连</div>
+                <div class="hud-tr">Baseline 5.11 ✓</div>
+                <div class="hud-bl">自动校正 (DN-1000)/10000 · SCL 云掩膜 · NDVI/NDWI</div>
+              </div>
+
+              <!-- Scene 2: GeoAI Aerial Building & Solar Detection Scanner -->
+              <div
+                class="scene"
+                data-scene="2"
                 data-title="gisknife-detect · 无人机 DOM 建筑/光伏提取与接缝去重"
                 data-cmd="$ uv run python score_and_clean.py clean --input preds.geojson --min-area 15 --dedup-iou 0.4"
                 data-json='{ "ok": <b>true</b>, "gsd_m": <b>0.20</b>, "keptBuildings": <b>42</b>, "droppedTileSeamDups": <span class="warn">7</span>, "F1@IoU0.5": <b>0.942</b> }'
@@ -237,10 +254,10 @@
                 <div class="hud-bl">42 栋建筑轮廓 · 6 组屋顶光伏 · GeoPackage</div>
               </div>
 
-              <!-- Scene 2: DEM Terrain Hillshade <-> Slope Wipe -->
+              <!-- Scene 3: DEM Terrain Hillshade <-> Slope Wipe -->
               <div
                 class="scene"
-                data-scene="2"
+                data-scene="3"
                 data-title="terrain · DEM 坡度 / 坡向 / 山体阴影一键衍算"
                 data-cmd="$ gisknife terrain slope ./dem_4547.tif -o ./slope.tif && gisknife terrain hillshade ./dem_4547.tif -o ./hillshade.tif"
                 data-json='{ "ok": <b>true</b>, "engine": "geolibre-uv", "crs": <b>"EPSG:4547"</b>, "minSlopeDeg": 0.0, "maxSlopeDeg": <b>38.4</b>, "output": "slope.tif" }'
@@ -255,10 +272,10 @@
                 <div class="hud-bl">米制投影强制校验 · GeoTIFF 本地输出</div>
               </div>
 
-              <!-- Scene 3: QGIS 3/4 + Spatial Buffer & QA -->
+              <!-- Scene 4: QGIS 3/4 + Spatial Buffer & QA -->
               <div
                 class="scene"
-                data-scene="3"
+                data-scene="4"
                 data-title="gisknife-qgis · 无头 qgis_process + 按米缓冲与拓扑修复"
                 data-cmd="$ gisknife qa parcels.geojson --fix -o clean.gpkg && gisknife analyze buffer stations.geojson --distance 500 -o buf.geojson"
                 data-json='{ "ok": <b>true</b>, "repairedGeoms": <b>3</b>, "metricCrs": <b>"EPSG:32650"</b>, "bufferM": 500, "affectedAreaM2": <b>785398.2</b> }'
@@ -290,23 +307,36 @@
 
             <div class="theater-tabs" role="tablist" aria-label="演示场景切换">
               <button type="button" class="theater-tab" role="tab" aria-selected="true" data-theater-tab>
-                <strong>CRS 纠偏嗅探</strong>
-                <span>4547/4526 · GCJ-02</span>
+                <strong>CRS 纠偏</strong>
+                <span>4547 · GCJ-02</span>
               </button>
               <button type="button" class="theater-tab" role="tab" aria-selected="false" data-theater-tab>
-                <strong>GeoAI 影像提取</strong>
-                <span>建筑 · 光伏 · NMS</span>
+                <strong>Sentinel-2</strong>
+                <span>STAC · NDVI</span>
               </button>
               <button type="button" class="theater-tab" role="tab" aria-selected="false" data-theater-tab>
-                <strong>DEM 地形衍算</strong>
-                <span>Hillshade ↔ Slope</span>
+                <strong>GeoAI 提取</strong>
+                <span>建筑 · 光伏</span>
               </button>
               <button type="button" class="theater-tab" role="tab" aria-selected="false" data-theater-tab>
-                <strong>QGIS + 空间缓冲</strong>
-                <span>米制安全 · 拓扑修复</span>
+                <strong>DEM 地形</strong>
+                <span>坡度 · 阴影</span>
+              </button>
+              <button type="button" class="theater-tab" role="tab" aria-selected="false" data-theater-tab>
+                <strong>QGIS 缓冲</strong>
+                <span>无头 · 核验</span>
               </button>
             </div>
           </div>
+        </div>
+
+        <!-- Telemetry Impact Strip -->
+        <div class="stats-bar" aria-label="核心规模指标">
+          <div class="stat-cell"><div class="stat-val">6,985<em>+</em></div><div class="stat-lbl">内置 EPSG + 中国坐标系</div></div>
+          <div class="stat-cell"><div class="stat-val">15<em> cmds</em></div><div class="stat-lbl">确定性本地 CLI 命令</div></div>
+          <div class="stat-cell"><div class="stat-val">6 <em>/ 30</em></div><div class="stat-lbl">专家 Skill · 回归评测用例</div></div>
+          <div class="stat-cell"><div class="stat-val">4<em> 协议</em></div><div class="stat-lbl">Skills · MCP · A2UI · WebMCP</div></div>
+          <div class="stat-cell"><div class="stat-val"><em>0 KB</em></div><div class="stat-lbl">强制云端上传 · MIT 零配额</div></div>
         </div>
       </section>
 
@@ -332,6 +362,18 @@
                 data-m2k="清洗后精度"
                 data-m2v="F1 0.942 · GPKG"
               >GeoAI 建筑 &amp; 光伏提取</button>
+              <button
+                type="button"
+                class="mode-pill"
+                aria-pressed="false"
+                data-compare-mode="gcj"
+                data-left="未纠偏：高德 GCJ-02 偏移 ~520m"
+                data-right="已纠偏：WGS84/CGCS2000 精准贴合"
+                data-m1k="偏移诊断"
+                data-m1v="GCJ-02 → WGS84"
+                data-m2k="反算精度"
+                data-m2v="< 1 mm · 零上传"
+              >GCJ-02 偏移 ↔ 精准对齐</button>
               <button
                 type="button"
                 class="mode-pill"
@@ -382,7 +424,35 @@
               </div>
             </div>
 
-            <!-- Mode 2: Real DEM Hillshade / Slope -->
+            <!-- Mode 2: China GCJ-02 Offset vs WGS84/CGCS2000 Locked -->
+            <div class="ba-layer" data-ba-view="gcj" hidden>
+              <img src="./assets/aerial-ortho.jpg" alt="未纠偏 GCJ-02 宗地偏移对比" loading="lazy" style="filter:brightness(.78)" />
+              <svg class="scene-svg" viewBox="0 0 1000 562.5" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <!-- Misaligned shifted footprints (shifted ~55px right, ~30px up) -->
+                <g fill="rgba(251,113,133,0.22)" stroke="#fb7185" stroke-width="2.4" stroke-dasharray="7 4">
+                  <rect x="228" y="76" width="132" height="142" rx="4" />
+                  <rect x="392" y="76" width="135" height="142" rx="4" />
+                  <rect x="584" y="76" width="132" height="142" rx="4" />
+                  <rect x="230" y="280" width="130" height="58" rx="4" />
+                  <rect x="392" y="280" width="132" height="58" rx="4" />
+                </g>
+              </svg>
+              <div class="ba-layer ba-after">
+                <img src="./assets/aerial-ortho.jpg" alt="已纠偏 WGS84 精准贴合建筑" loading="lazy" style="filter:brightness(.82)" />
+                <svg class="scene-svg" viewBox="0 0 1000 562.5" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <g fill="rgba(52,211,153,0.22)" stroke="#34d399" stroke-width="2.5">
+                    <rect x="172" y="108" width="132" height="142" rx="4" />
+                    <rect x="335" y="108" width="135" height="142" rx="4" />
+                    <rect x="528" y="108" width="132" height="142" rx="4" />
+                    <rect x="690" y="108" width="128" height="138" rx="4" />
+                    <rect x="174" y="312" width="130" height="58" rx="4" />
+                    <rect x="335" y="312" width="132" height="58" rx="4" />
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Mode 3: Real DEM Hillshade / Slope -->
             <div class="ba-layer" data-ba-view="terrain" hidden>
               <img src="./assets/hillshade.webp" alt="GISKnife 生成的 DEM 山体阴影" loading="lazy" />
               <div class="ba-layer ba-after">
@@ -450,13 +520,13 @@
               </div>
               <h3>gisknife-qgis</h3>
               <p>
-                <code>qgis_process</code> 无头跑批、PyQGIS 3 → 4 (Qt6) 迁移、<code>.qgz</code> 工程检查，与 <code>gisknife</code> 预处理无缝闭环，根治 GBK 中文乱码与底图偏移。
+                <code>qgis_process</code> + <code>qgis_python.sh</code> 跨平台无头跑批、PyQGIS 3 → 4 (Qt6) 模板、编号脚本与事实核验报告（<code>work_report</code>），无缝衔接 <code>gisknife</code> 根治 GBK 乱码与底图偏移。
               </p>
               <div class="micro-chips">
-                <span>qgis_process</span>
-                <span>Qt6 枚举迁移</span>
+                <span>qgis_python.sh</span>
+                <span>Qt6 迁移</span>
+                <span>work_report.md</span>
                 <span>GBK → GPKG</span>
-                <span>天地图对齐</span>
               </div>
             </div>
             <div class="bento-foot">
@@ -501,11 +571,12 @@
               </div>
               <h3>gisknife-rs</h3>
               <p>
-                Sentinel-2（附 Baseline 04.00 偏移校验脚本）、Landsat C2、Sentinel-1 SAR 线性功率/dB 规则、STAC、GEE、光谱指数、云掩膜与变化检测。
+                内置免账号 Sentinel-2 STAC 搜图与波段裁剪脚本（<code>s2_search.py</code> / <code>s2_download.py</code>）、Baseline 04.00 偏移校验、Landsat、SAR 线性滤波、GEE、云掩膜与变化检测。
               </p>
               <div class="micro-chips">
-                <span>(DN-1000)/10000</span>
-                <span>s2_offset_check.py</span>
+                <span>s2_search.py</span>
+                <span>s2_download.py</span>
+                <span>Baseline 04.00</span>
                 <span>SAR 线性滤波</span>
               </div>
             </div>
@@ -562,6 +633,138 @@
               <span class="bento-meta">5 条评测</span>
             </div>
           </article>
+        </div>
+      </section>
+
+      <!-- ==================== FULL 15-COMMAND CAPABILITIES MATRIX ==================== -->
+      <section id="toolbox" class="sec wrap reveal" aria-labelledby="toolbox-title">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow">COMPLETE CLI MATRIX · 15 大确定性命令全览</span>
+            <h2 id="toolbox-title">一把刀装下 GIS 全链路日常脏活</h2>
+          </div>
+          <p>
+            轻量命令靠 Node.js 零依赖毫秒级执行；重型矢量、空间 SQL 与地形自动路由到 <code>uv</code> Python 引擎；SUMO 路网由自托管 WASM 驱动。
+          </p>
+        </div>
+
+        <div data-cmd-filter>
+          <div class="filter-row" role="group" aria-label="按类别筛选命令">
+            <button type="button" class="filter-pill" aria-pressed="true" data-cat-btn="all">全部 (15)</button>
+            <button type="button" class="filter-pill" aria-pressed="false" data-cat-btn="crs-io">坐标与格式 (5)</button>
+            <button type="button" class="filter-pill" aria-pressed="false" data-cat-btn="analysis">分析与 SQL (3)</button>
+            <button type="button" class="filter-pill" aria-pressed="false" data-cat-btn="rs-dem">遥感与地形 (2)</button>
+            <button type="button" class="filter-pill" aria-pressed="false" data-cat-btn="fetch-road">取数与路网 (2)</button>
+            <button type="button" class="filter-pill" aria-pressed="false" data-cat-btn="ui-agent">可视化与协议 (3)</button>
+          </div>
+
+          <div class="cmd-grid">
+            <div class="cmd-card" data-cat="crs-io">
+              <div>
+                <div class="cmd-card-top"><span class="cmd-name">crs convert / search</span><span class="eng-tag eng-ts">Node 零依赖</span></div>
+                <p>单点、DMS、WKT、CSV 批量重写与 GeoJSON 重投影；自动嗅探 CGCS2000 4547/4526 带号混用与 XY 轴序颠倒，支持 GCJ-02/BD-09。</p>
+              </div>
+              <div class="cmd-snippet">gisknife crs convert --csv a.csv --from 4547 --to 84 -o out.csv</div>
+            </div>
+            <div class="cmd-card" data-cat="crs-io">
+              <div>
+                <div class="cmd-card-top"><span class="cmd-name">crs recommend</span><span class="eng-tag eng-ts">Node · 0.2.1</span></div>
+                <p>输入任意经纬度或 GeoJSON，推荐最优 UTM 与中国 CGCS2000 3度带 EPSG，并直接拦截 4326/3857/GCJ-02 误量算。</p>
+              </div>
+              <div class="cmd-snippet">gisknife crs recommend "114.05,22.54" --check EPSG:4326</div>
+            </div>
+            <div class="cmd-card" data-cat="crs-io">
+              <div>
+                <div class="cmd-card-top"><span class="cmd-name">convert</span><span class="eng-tag eng-uv">TS + uv</span></div>
+                <p>GeoJSON、CSV、KML、GPX、WKT、TopoJSON 极速互转；装 <code>uv</code> 解锁 SHP（自动修 GBK <code>.cpg</code>）、GPKG、GeoParquet、FGB 与 DXF。</p>
+              </div>
+              <div class="cmd-snippet">gisknife convert legacy_gbk.shp -o clean_utf8.gpkg</div>
+            </div>
+            <div class="cmd-card" data-cat="crs-io">
+              <div>
+                <div class="cmd-card-top"><span class="cmd-name">inspect</span><span class="eng-tag eng-uv">TS + uv</span></div>
+                <p>零爆上下文体检：秒读矢量 CRS、范围、要素数、几何类型与样例属性；配 <code>uv</code> 支持 GeoTIFF 分辨率/波段/NoData 体检。</p>
+              </div>
+              <div class="cmd-snippet">gisknife inspect ./dem.tif</div>
+            </div>
+            <div class="cmd-card" data-cat="crs-io">
+              <div>
+                <div class="cmd-card-top"><span class="cmd-name">qa --fix</span><span class="eng-tag eng-uv">TS + uv</span></div>
+                <p>检测自相交、未闭合环、空几何、退化多边形并一键修复（<code>make_valid</code>），杜绝叠加分析中途崩溃。</p>
+              </div>
+              <div class="cmd-snippet">gisknife qa ./parcels.geojson --fix -o ./clean.geojson</div>
+            </div>
+            <div class="cmd-card" data-cat="analysis">
+              <div>
+                <div class="cmd-card-top"><span class="cmd-name">analyze</span><span class="eng-tag eng-uv">Turf + GeoPandas</span></div>
+                <p>按米安全缓冲、量测面积/长度、裁剪、求交、差集、融合、空间连接与六边形/方形渔网生成，自动米制投影防失真。</p>
+              </div>
+              <div class="cmd-snippet">gisknife analyze buffer sites.geojson --distance 500 -o buf.geojson</div>
+            </div>
+            <div class="cmd-card" data-cat="analysis">
+              <div>
+                <div class="cmd-card-top"><span class="cmd-name">sql</span><span class="eng-tag eng-uv">DuckDB Spatial</span></div>
+                <p>直接用标准空间 SQL 查询本地 GeoJSON/GPKG/SHP/GeoParquet 及远程 Overture S3 数据，支持 <code>ST_Area_Spheroid</code>。</p>
+              </div>
+              <div class="cmd-snippet">gisknife sql "SELECT name, ST_Area_Spheroid(geom) FROM ST_Read('a.gpkg')"</div>
+            </div>
+            <div class="cmd-card" data-cat="analysis">
+              <div>
+                <div class="cmd-card-top"><span class="cmd-name">doctor</span><span class="eng-tag eng-ts">Node · 0.2.1</span></div>
+                <p>一键诊断 TS 内核、Python <code>uv</code>、GeoLibre、WASM 路网，以及本机已安装的 <code>qgis_process</code> / <code>gdalinfo</code> / <code>ogr2ogr</code>。</p>
+              </div>
+              <div class="cmd-snippet">gisknife doctor</div>
+            </div>
+            <div class="cmd-card" data-cat="rs-dem">
+              <div>
+                <div class="cmd-card-top"><span class="cmd-name">terrain</span><span class="eng-tag eng-uv">GeoLibre · uv</span></div>
+                <p>从米制投影 DEM GeoTIFF 一键生成坡度（slope）、坡向（aspect）与山体阴影（hillshade）栅格，直接用于地形分析与出图。</p>
+              </div>
+              <div class="cmd-snippet">gisknife terrain hillshade ./dem_4547.tif -o ./hillshade.tif</div>
+            </div>
+            <div class="cmd-card" data-cat="rs-dem">
+              <div>
+                <div class="cmd-card-top"><span class="cmd-name">s2_search / download</span><span class="eng-tag eng-proto">STAC 零账号</span></div>
+                <p>免注册查询公开 Earth Search Sentinel-2 L2A 影像，自动判定 Baseline 04.00 偏移公式，支持按波段/范围 HTTP Range 裁剪下载。</p>
+              </div>
+              <div class="cmd-snippet">python3 skills/gisknife-rs/scripts/s2_search.py --bbox ... --max-clouds 15</div>
+            </div>
+            <div class="cmd-card" data-cat="fetch-road">
+              <div>
+                <div class="cmd-card-top"><span class="cmd-name">fetch (Beta)</span><span class="eng-tag eng-uv">Multi-Source</span></div>
+                <p>多源拉取全球/中国行政区与街道边界（含重名消歧）、OpenStreetMap 建筑/路网与 Overture Parquet，强制标注来源与合规信息。</p>
+              </div>
+              <div class="cmd-snippet">gisknife fetch boundary "深圳南山区" --level street -o nanshan.geojson</div>
+            </div>
+            <div class="cmd-card" data-cat="fetch-road">
+              <div>
+                <div class="cmd-card-top"><span class="cmd-name">roadnet (Beta)</span><span class="eng-tag eng-wasm">WASM · SUMO</span></div>
+                <p>自托管 <code>roadnet-core</code> WASM 交通路网引擎：解析信号灯与禁转关系、拓扑校验并导出 SUMO plain XML 仿真路网。</p>
+              </div>
+              <div class="cmd-snippet">gisknife roadnet fetch --bbox "-122.18,37.41,-122.14,37.44" --plain-dir ./sumo</div>
+            </div>
+            <div class="cmd-card" data-cat="ui-agent">
+              <div>
+                <div class="cmd-card-top"><span class="cmd-name">preview / map</span><span class="eng-tag eng-ts">MapLibre · GeoLibre</span></div>
+                <p><code>preview</code> 一键吐出内嵌数据的防 XSS 单文件 HTML 交互预览图；<code>map</code> 生成可编辑分层设色 GeoLibre 项目 JSON。</p>
+              </div>
+              <div class="cmd-snippet">gisknife preview ./parcels.geojson -o ./preview.html --open</div>
+            </div>
+            <div class="cmd-card" data-cat="ui-agent">
+              <div>
+                <div class="cmd-card-top"><span class="cmd-name">pick</span><span class="eng-tag eng-ts">HITL 框选器</span></div>
+                <p>拉起本地临时浏览器地图，让用户手动画 BBox 或多边形选区并直接回传 GeoJSON 给 Agent，解决模糊地名消歧。</p>
+              </div>
+              <div class="cmd-snippet">gisknife pick -o ./study_area.geojson</div>
+            </div>
+            <div class="cmd-card" data-cat="ui-agent">
+              <div>
+                <div class="cmd-card-top"><span class="cmd-name">mcp / handoff</span><span class="eng-tag eng-proto">MCP · A2UI · WebMCP</span></div>
+                <p>启动本地 stdio MCP 服务（含 15 工具 + <code>ui://</code> 交互小组件），或生成 <code>#wf=</code> 链接将本地流程交接给 <code>gis.taoliapp.com</code> 工作台。</p>
+              </div>
+              <div class="cmd-snippet">gisknife mcp</div>
+            </div>
+          </div>
         </div>
       </section>
 
